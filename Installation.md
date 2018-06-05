@@ -56,7 +56,7 @@ set PATH=%PATH%:%MPC_ROOT%/bin:%BOOST_ROOT%/stage/lib:%MADARA_ROOT%/lib:
 git clone https://github.com/DOCGroup/MPC.git %PROJECTS_ROOT%\MPC
 
 :: Do a git clone of MADARA into a directory you want MADARA installed into
-git clone https://github.com/jredmondson/madara %PROJECTS_ROOT%\madara
+git clone -b aceless https://github.com/jredmondson/madara %PROJECTS_ROOT%\madara
 
 :: Generate MADARA build files with whatever features you want for the toolset you want to build with
 :: toolset recommendations: vs2017 or vc14 (VS 2015)

@@ -50,7 +50,7 @@ set BOOST_STATIC_LIB_PREFIX=lib
 set PROJECTS_ROOT=C:\code
 set MADARA_ROOT=%PROJECTS_ROOT%\madara
 set MPC_ROOT=%PROJECTS_ROOT%\MPC
-set PATH=%PATH%:%MPC_ROOT%/bin:%BOOST_ROOT/stage/lib:%MADARA_ROOT%/lib:
+set PATH=%PATH%:%MPC_ROOT%/bin:%BOOST_ROOT%/stage/lib:%MADARA_ROOT%/lib:
 
 :: Download MPC (the build system we're currently using for MADARA)
 git clone https://github.com/DOCGroup/MPC.git %PROJECTS_ROOT%\MPC

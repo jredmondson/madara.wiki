@@ -67,7 +67,8 @@ MADARA.sln
 
 :: The above should open MADARA.sln. It is recommended that you build the main MADARA project in Debug and Release
 :: and that you build all tests for Release. All projects should likely be 64 bit on the target. Building for 32 bit
-:: will require setting %BOOST_ARCH% to x32 on the command line BEFORE you call mwc.pl above.
+:: will require setting %BOOST_ARCH% to x32 on the command line BEFORE you call mwc.pl above. Also, definitely
+:: enable Multi-processor Compilation. This will use all of your processor cores to compile.
 
 ```
 

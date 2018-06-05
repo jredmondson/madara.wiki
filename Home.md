@@ -2,6 +2,6 @@ This is a replication of the MADARA Sourceforge project. If Sourceforge continue
 
 For now, consult the Wiki pages at madara.sourceforge.net.
 
-[Install from Scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts) | [Install From Source](https://sourceforge.net/p/madara/wiki/InstallationFromSource/)
+[Installation](Installation)
 
 [C++ API](http://jredmondson.github.io/madara/) | [Wiki](https://sourceforge.net/p/madara/wiki) | [Guide](https://sourceforge.net/p/madara/wiki/MadaraArchitecture/)

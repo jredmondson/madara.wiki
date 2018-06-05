@@ -61,6 +61,7 @@ git clone https://github.com/jredmondson/madara %PROJECTS_ROOT%\madara
 :: Generate MADARA build files with whatever features you want for the toolset you want to build with
 :: toolset recommendations: vs2017 or vc14 (VS 2015)
 :: See the default features file at %MADARA_ROOT%\default.features for all supported features
+cd %MADARA_ROOT%
 %MPC_ROOT%\mwc.pl -type vs2017 -features tests=1 MADARA.mwc
 MADARA.sln
 

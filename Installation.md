@@ -1,4 +1,18 @@
-# Linux Installation
+
+# Contents
+
+**Linux Build Options**
+* [Linux Build Scripts](#linux)
+
+**Mac Build Options**
+* [Mac Build Scripts](#mac)
+
+**Windows Build Options**
+* [Windows MPC Build](#windows)  
+
+***
+
+# Linux
 
 It is highly recommended that for Ubuntu Linux, you use the [GAMS Linux build scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts). They have been designed to make MADARA installation on Linux as easy as possible. For instance, if you download and use the GAMS scripts, you can essentially build all of MADARA with the following:
 
@@ -8,7 +22,7 @@ We can potentially update this Wiki to advise how to do this by hand, but right 
 
 ***
 
-# Mac Installation
+# Mac
 
 It is highly recommended that for Mac, you use the [GAMS Mac build scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts). They have been designed to make MADARA installation on Mac as easy as possible. For instance, if you download and use the GAMS scripts, you can essentially build all of MADARA with the following (after installing Homebrew on Mac):
 
@@ -16,7 +30,7 @@ It is highly recommended that for Mac, you use the [GAMS Mac build scripts](http
 
 ***
 
-# Windows Installation
+# Windows
 
 To install on Windows, you should understand that the old build instructions at Sourceforge are slightly wrong. We are moving away from ACE (from the CORBA/ACE+TAO world) and are instead using STL and Boost where possible for threading, OS functionality, etc. The new requirements for installing base MADARA on Windows are the following:
 

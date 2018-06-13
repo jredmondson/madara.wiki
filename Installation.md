@@ -18,7 +18,7 @@ It is highly recommended that for Mac, you use the [GAMS Mac build scripts](http
 
 # Windows Installation
 
-To install on Windows in the current aceless branch (should be rolled into master soon), you should understand that the old build instructions at Sourceforge are slightly wrong. We are moving away from ACE (from the CORBA/ACE+TAO world) and are instead using STL and Boost where possible for threading, OS functionality, etc. The new requirements for installing base MADARA on Windows are the following:
+To install on Windows, you should understand that the old build instructions at Sourceforge are slightly wrong. We are moving away from ACE (from the CORBA/ACE+TAO world) and are instead using STL and Boost where possible for threading, OS functionality, etc. The new requirements for installing base MADARA on Windows are the following:
 
 ***
 
@@ -56,7 +56,7 @@ set PATH=%PATH%:%MPC_ROOT%/bin:%BOOST_ROOT%/stage/lib:%MADARA_ROOT%/lib:
 git clone https://github.com/DOCGroup/MPC.git %PROJECTS_ROOT%\MPC
 
 :: Do a git clone of MADARA into a directory you want MADARA installed into
-git clone -b aceless https://github.com/jredmondson/madara %PROJECTS_ROOT%\madara
+git clone -b master --single-branch https://github.com/jredmondson/madara %PROJECTS_ROOT%\madara
 
 :: Generate MADARA build files with whatever features you want for the toolset you want to build with
 :: toolset recommendations: vs2017 or vc14 (VS 2015)

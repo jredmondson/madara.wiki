@@ -4,4 +4,4 @@ For now, consult the Wiki pages at madara.sourceforge.net.
 
 [Installation](Installation)
 
-[C++ API](http://jredmondson.github.io/madara/) | [Wiki](https://sourceforge.net/p/madara/wiki) | [Guide](https://sourceforge.net/p/madara/wiki/MadaraArchitecture/)
+[C++ API](http://madara.readthedocs.io/en/latest/cpp/) | [Wiki](https://sourceforge.net/p/madara/wiki) | [Guide](https://sourceforge.net/p/madara/wiki/MadaraArchitecture/)

@@ -14,8 +14,8 @@ To keep coding consistent, legible and easy-to-read, please use the following st
 
 # Documentation
 
-1. **Header files** should be documented with @file, @author and a brief description for the file. This aids in finding useful information and implementations.
-1. **Classes** should be documented in the header file with an @class and a @brief just above the class.
+1. **Header files** should be documented with `@file`, `@author` and a brief description for the file. This aids in finding useful information and implementations.
+1. **Classes** should be documented in the header file with an `@class` and a `@brief` just above the class.
 1. **Members** should be documented with comments with either a triple slash `///` or a multi-line comment `/** member docs **/`
 1. **Functions** should be documented with active descriptions about what the function does. Functions should always use multi-line comments `/** Describes the function actions **/` and should have all parameters documented with `@param` and if there is a return value, it has to be documented with `@return`.
 1. **Internal Documentation**

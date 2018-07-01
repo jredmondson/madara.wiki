@@ -22,4 +22,4 @@ To keep coding consistent, legible and easy-to-read, please use the following st
 1. **Internal Documentation**
   * All variable names should be descriptive and in snake_case. The more descriptive the variable names, the easier to follow the code and logic of the implementation
   * All if/else statements and while/for loops more than 4-5 lines long should have the opening and closing braces documented about what the section/control flow is doing. This is especially important for if/else if/else control flows to help the reader understand what previous control segments were.
-  * In general, legibility should be preferred over code succinctness 
+  * In general, legibility should be preferred over code succinctness. Please put comments on their own lines and not in the same line as code. The latter is very easy to miss. 

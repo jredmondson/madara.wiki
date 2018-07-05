@@ -1,4 +1,4 @@
-<b>C++ Guide Series</b>
+<b>C++ Guide Series</b>\
 Architecture | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing)
 
 ----

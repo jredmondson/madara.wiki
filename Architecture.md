@@ -180,7 +180,7 @@ knowledge.wait (
 
 Two transports (Open Splice DDS and RTI DDS) do provide "reliable" delivery, but each has different semantics for what happens when queue lengths run out (e.g. due to overpublishing, disconnected operations between agents, etc.) You should seek the documentation of these transports' "reliable" transports to get a better grasp of what that means. In general, on a wireless network, reliability is a gradient of support and not an absolute guarantee of arrival. However, both DDS implementations will block your application if you send too many packets during a disconnected operation. For this reason, most real-time systems are built to prioritize the most recent information over stale resends and to only use acks on important information and not every single piece of information sent over the network.
 
-Transports are configured with the [QoSTransportSettings class](http://madara.sourceforge.net/docs/cpp/d5/d48/classmadara_1_1transport_1_1QoSTransportSettings.html) (preferred) or the [base transport::Settings class](http://madara.sourceforge.net/docs/cpp/df/db5/classmadara_1_1transport_1_1Settings.html), which does not provide some advanced features like packet filtering, monitoring, etc. These classes are passed to the [KnowledgeBase](http://madara.sourceforge.net/docs/cpp/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) class constructor or through the attach methods, available via the [KnowledgeBase](http://madara.sourceforge.net/docs/cpp/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) class.
+Transports are configured with the [QoSTransportSettings class](http://madara.readthedocs.io/en/latest/d5/d48/classmadara_1_1transport_1_1QoSTransportSettings.html) (preferred) or the [base transport::Settings class](http://madara.readthedocs.io/en/latest/d1/d4e/classmadara_1_1transport_1_1TransportSettings.html), which does not provide some advanced features like packet filtering, monitoring, etc. These classes are passed to the [KnowledgeBase](http://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) class constructor or through the attach methods, available via the [KnowledgeBase](http://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) class.
 
 Among the more interesting settings available to the transports are the ips and ports to include in the network, how deep of a queue to use (in bytes), and whether to request reliable transport (not checked in the UDP, Multicast, and Broadcast transports). Additionally, these settings classes allow the user to specify whether or not to attempt to rebroadcast packets.
 
@@ -364,7 +364,7 @@ User callbacks can also be inserted into the transport layer to modify payloads.
 
 The filter can add data to the payload by pushing a variable name (string) followed by a value, which can be a double, string, integer, byte array, or array of integers or doubles, just as you would do with a set operation. This can be useful if other reasoners in the network are expecting additional meta data for the update (which they are free to strip out or ignore in a receive filter, if they don't need the information).
 
-The filter can also access any variable in the [KnowledgeBase](http://madara.sourceforge.net/docs/cpp/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) through the [Variables](http://madara.sourceforge.net/docs/cpp/d8/d75/classmadara_1_1knowledge_1_1Variables.html) facade. With the arguments and variables interfaces, developers can respond to transport events in highly dynamic and extensible ways.
+The filter can also access any variable in the [KnowledgeBase](http://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) through the [Variables](http://madara.readthedocs.io/en/latest/d8/d75/classmadara_1_1knowledge_1_1Variables.html) facade. With the arguments and variables interfaces, developers can respond to transport events in highly dynamic and extensible ways.
 
 The above example creates a filter that strips any file payloads that are larger than 1KB before sending the updates over a multicast network.
 
@@ -448,7 +448,7 @@ MADARA provides developers with bandwidth monitoring and deadline enforcement th
 
 The above example checks the send and receive bandwidth used over the transport and only sends new updates if neither the send nor receive bandwidth has exceeded 100KB. Depending on how the transport operates, the send bandwidth check may not be necessary as most transports (e.g. DDS and multicast) deliver updates to the person who sent the update (though this is discarded thanks to consistency checks within the transport). The receive bandwidth is updated appropriately, even if a message is rejected (e.g., someone else is using the same multicast IP and sending us packets with the wrong header).
 
-If you'd like to see additional information on filters for bandwidth monitoring and deadline enforcement, see the [Bandwidth Filtering](https://sourceforge.net/p/madara/code/ci/master/tree/tutorials/advanced/bandwidth_filtering.cpp) tutorial or the [Deadline Filtering](https://sourceforge.net/p/madara/code/ci/master/tree/tutorials/advanced/deadline_filtering.cpp) tutorial.
+If you'd like to see additional information on filters for bandwidth monitoring and deadline enforcement, see the [Bandwidth Filtering](https://github.com/jredmondson/madara/blob/master/tutorials/advanced/bandwidth_filtering.cpp) tutorial or the [Deadline Filtering](https://github.com/jredmondson/madara/blob/master/tutorials/advanced/deadline_filtering.cpp) tutorial.
 
 ----
 
@@ -503,7 +503,7 @@ There are two major functionalities needed for providing a new transport type to
 
 ## Sending
 
-The [transport::Base](http://madara.sourceforge.net/docs/cpp/d0/d08/classmadara_1_1transport_1_1Base.html) class has a virtual method called send_data that should be overridden. This method takes one parameter, a map of variable names to Knowledge_Record locations, called [KnowledgeRecords](http://madara.sourceforge.net/docs/cpp/df/d43/namespacemadara_1_1knowledge.html#abba4d9e7ade3f0317d45b1ff3ba61089), within the context that called the send_data method. The contents of this method should be a call to prep_send, which will perform consistency checks and filtering, and then martial the updates to a scoped character array stored within your transport called buffer_.
+The [transport::Base](http://madara.readthedocs.io/en/latest/d0/d08/classmadara_1_1transport_1_1Base.html) class has a virtual method called send_data that should be overridden. This method takes one parameter, a map of variable names to KnowledgeRecord locations, called [KnowledgeRecords](http://madara.readthedocs.io/en/latest/df/d43/namespacemadara_1_1knowledge.html#abba4d9e7ade3f0317d45b1ff3ba61089), within the context that called the send_data method. The contents of this method should be a call to prep_send, which will perform consistency checks and filtering, and then martial the updates to a scoped character array stored within your transport called buffer_.
 
 To show you how easy this is for transport implementers, here is the actual implementation of the MADARA multicast transport send_data function with logging and commenting stripped out.
 
@@ -533,11 +533,11 @@ The other function you will want to override is the setup () and close () method
 
 ## Receiving
 
-There is no set way of creating a receiver for the transport layer. You can create a thread and poll the medium for updates, or you can insert a callback or condition into transport libraries that support that functionality. However, we do have recommendations on how to handle received data. We would recommend usage of the Madara::Transport::process_received_update static method (see [Developer documentation](http://madara.sourceforge.net/docs/cpp)) to filter and apply updates from a character buffer according to the user-provided !Transport_Settings.
+There is no set way of creating a receiver for the transport layer. You can create a thread and poll the medium for updates, or you can insert a callback or condition into transport libraries that support that functionality. However, we do have recommendations on how to handle received data. We would recommend usage of the Madara::Transport::process_received_update static method (see [Developer documentation](http://madara.readthedocs.org)) to filter and apply updates from a character buffer according to the user-provided !Transport_Settings.
 
 If your transport can't support buffer martialling/demartialling process we provide, then you won't be able to use the process_received_update method to apply these settings automatically for you. There is no requirement that your transport does honor the transport settings classes. We just ask that you document such functionality for others (or even yourself two years down the road) who might use the transport in your code base.
 
-Anyway, to provide an example of what the service loop of a thread might look like, here's code taken from the [MulticastTransportReadThread](http://madara.sourceforge.net/docs/cpp/da/de1/classmadara_1_1transport_1_1MulticastTransportReadThread.html) class:
+Anyway, to provide an example of what the service loop of a thread might look like, here's code taken from the [MulticastTransportReadThread](http://madara.readthedocs.io/en/latest/da/de1/classmadara_1_1transport_1_1MulticastTransportReadThread.html) class:
 
 _Example_
 
@@ -616,15 +616,15 @@ madara::transport::MulticastTransportReadThread::rebroadcast (
 
 Again, there is no requirement that you do rebroadcasts or honor anything in the settings classes, whether that be related to reliability, queue length, or whatever. A custom transport that you maintain is not something we plan to regulate. However, users of your transport probably would appreciate implementations of the various QoS features we've defined in the QoS_Transport_Settings class.
 
-If you'd like to see a complete tutorial that creates a custom multicast transport, see the [Creating Transports](https://sourceforge.net/p/madara/code/ci/master/tree/tutorials/creating_transports/) tutorial code files.
+If you'd like to see a complete tutorial that creates a custom multicast transport, see the GAMS gpc.pl tutorial.
 
 ----
 
 # More Information
 
-If you are looking for code examples and guides, your best bet would be to start with the [tutorials]((https://sourceforge.net/p/madara/code/ci/master/tree/tutorials/)) (located in the tutorials directory of the MADARA root directory--see the [README.txt]((https://sourceforge.net/p/madara/code/ci/master/tree/tutorials/README.txt) file for descriptions). After that, there are many dozens of [tests](https://sourceforge.net/p/madara/code/ci/master/tree/tests/) that showcase and profile the many functions, classes, and functionalities available to MADARA users.
+If you are looking for code examples and guides, your best bet would be to start with the [tutorials](https://github.com/jredmondson/madara/tree/master/tutorials) (located in the tutorials directory of the MADARA root directory--see the [README.txt](https://github.com/jredmondson/madara/blob/master/tutorials/README.txt) file for descriptions). After that, there are many dozens of [tests](https://github.com/jredmondson/madara/tree/master/tests) that showcase and profile the many functions, classes, and functionalities available to MADARA users.
 
-Users may also browse the [Library Documentation](http://madara.sourceforge.net/docs/cpp) for all MADARA functions, classes, etc. and the [Wiki pages](https://sourceforge.net/p/madara/wiki/Home/) on this website.
+Users may also browse the [Library Documentation](http://madara.readthedocs.org) for all MADARA functions, classes, etc. and the [Wiki pages](https://github.com/jredmondson/madara/wiki) on this website.
 
 ----
 

@@ -556,14 +556,5 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 
 ## Video Tutorials
 
-<b>First Steps in MADARA</b>
-
-[[embed url=http://www.youtube.com/watch?v=TS3y1a3yX1E&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=1]]
-
-Covers installation and a Hello World program.
-
-<b>Intro to Networking</b>
-
-[[embed url=http://www.youtube.com/watch?v=kThUlBxzIQw&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=2]]
-
-Covers creating a multicast transport and coordination and image sharing between multiple agents.
+[First Steps in MADARA](http://www.youtube.com/watch?v=TS3y1a3yX1E&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=1): Covers installation and a Hello World program.\
+[Intro to Networking](http://www.youtube.com/watch?v=kThUlBxzIQw&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=2): Covers creating a multicast transport and coordination and image sharing between multiple agents.

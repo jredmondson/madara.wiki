@@ -721,20 +721,12 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 
 ----
 
-## Guide Series
-
-
-* [MadaraArchitecture](MadaraArchitecture) - An overview of the MADARA architecture
-* [InteractingWithTheKnowledgeBase](InteractingWithTheKnowledgeBase) - Discusses how to use the Knowledge Base
-* [InteractingWithTheTransport](InteractingWithTheTransport) - Discusses how to work with the transport layer
-* [KnowledgeContainers](KnowledgeContainers) - Discusses the MADARA containers for object-oriented access to variables within a Knowledge_Base
-* [OptimizingKaRL](OptimizingKaRL) - Discusses some common optimizations to speed up the KaRL engine further
-* [WorkingWithThreads](WorkingWithThreads) - Discusses how to use MADARA-enabled threads
-* [WhereToUseMadara] - Discusses where MADARA is currently being used and what types of projects would benefit from MADARA.
-
-----
-
 ## Video Tutorials
 
 [First Steps in MADARA](http://www.youtube.com/watch?v=TS3y1a3yX1E&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=1): Covers installation and a Hello World program.\
 [Intro to Networking](http://www.youtube.com/watch?v=kThUlBxzIQw&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=2): Covers creating a multicast transport and coordination and image sharing between multiple agents.
+
+----
+
+<b>C++ Guide Series</b>\
+Architecture | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing)

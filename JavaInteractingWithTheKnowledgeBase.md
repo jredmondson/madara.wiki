@@ -463,5 +463,6 @@ knowledge.loadContext("agent1_context.kkb", false);
 The Java module is fully documented with standard java documentation. Please use the API at [JavaDocs](https://www.javadoc.io/doc/ai.madara/madara) or tell your editor of choice to load source files from the Git repository.
 
 ----
-<b>Java Guide Series</b>
+
+<b>Java Guide Series</b>\
 [Architecture](JavaMadaraArchitecture) | Knowledge Base | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)

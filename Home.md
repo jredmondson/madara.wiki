@@ -3,7 +3,8 @@
 ***
 
 # C++
-[API Docs](http://madara.readthedocs.io/)\
+[API Docs](http://madara.readthedocs.io/)
+
 **C++ Programming Guide**:\
 [Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing)
 
@@ -11,7 +12,8 @@
 ***
 
 # Java
-[API Docs](https://www.javadoc.io/doc/ai.madara/madara)\
+[API Docs](https://www.javadoc.io/doc/ai.madara/madara)
+
 **Java Programming Guide**\
 [Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
 

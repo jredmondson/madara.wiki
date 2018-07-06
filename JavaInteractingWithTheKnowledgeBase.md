@@ -1,4 +1,4 @@
-<b>Java Guide Series</b>\
+**Java Guide Series**\
 [Architecture](JavaMadaraArchitecture) | Knowledge Base | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
 ----
 

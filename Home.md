@@ -1,4 +1,4 @@
-# High Level
+Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource Allocation project!
 
 [Main Page](http://madara.ai) | [Installation](Installation) | [Style and Coding Guide](Style-and-Coding-Guide)
 

@@ -1,7 +1,13 @@
-This is a replication of the MADARA Sourceforge project. If Sourceforge continues to have problems and is down for significant periods of time, we will likely migrate the entire repository here.
+[Main Page](http://madara.ai) | [Installation](Installation) | [Style and Coding Guide](Style-and-Coding-Guide)
 
-For now, consult the Wiki pages at madara.sourceforge.net.
+***
 
-[Main Page](http://madara.ai) | [Installation](Installation) | [Wiki](https://sourceforge.net/p/madara/wiki) | [Style and Coding Guide](Style-and-Coding-Guide)
+# C++
+[API Docs](http://madara.readthedocs.io/)\
+**C++ Guide**: [MadaraArchitecture](MadaraArchitecture) | 
 
-[C++ API](http://madara.readthedocs.io/) | [C++ Guide](https://sourceforge.net/p/madara/wiki/MadaraArchitecture/)
+***
+
+# Java
+[API Docs](https://www.javadoc.io/doc/ai.madara/madara)\
+**Java Guide**: [JavaMadaraArchitecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)

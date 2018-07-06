@@ -134,12 +134,12 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 
 ## Guide Series
 
-* [MadaraArchitecture] - An overview of the MADARA architecture
-* [InteractingWithTheKnowledgeBase] - Discusses how to use the Knowledge Base
-* InteractingWithTheTransport - Discusses how to work with the transport layer
-* [KnowledgeContainers] - Discusses the MADARA containers for object-oriented access to variables within a Knowledge_Base
-* [OptimizingKaRL] - Discusses some common optimizations to speed up the KaRL engine further
-* [WorkingWithThreads] - Discusses how to use MADARA-enabled threads
+* [MadaraArchitecture](MadaraArchitecture) - An overview of the MADARA architecture
+* [InteractingWithTheKnowledgeBase](InteractingWithTheKnowledgeBase) - Discusses how to use the Knowledge Base
+* [InteractingWithTheTransport](InteractingWithTheTransport) - Discusses how to work with the transport layer
+* [KnowledgeContainers](KnowledgeContainers) - Discusses the MADARA containers for object-oriented access to variables within a Knowledge_Base
+* [OptimizingKaRL](OptimizingKaRL) - Discusses some common optimizations to speed up the KaRL engine further
+* [WorkingWithThreads](WorkingWithThreads) - Discusses how to use MADARA-enabled threads
 * [WhereToUseMadara] - Discusses where MADARA is currently being used and what types of projects would benefit from MADARA.
 
 ----

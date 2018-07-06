@@ -13,7 +13,7 @@ The main entry point into the MADARA transport layer is the [QoSTransportSetting
 
 # Table of Contents
 * [Understanding the QoS Transport Settings class](JavaInteractingWithTheTransport#understanding-the-qos-transport-settings-class)
-* ..[1. Creating Networked Transports](JavaInteractingWithTheTransport#1-creating-networked-transports)
+* > [1. Creating Networked Transports](JavaInteractingWithTheTransport#1-creating-networked-transports)
 
 ----
 

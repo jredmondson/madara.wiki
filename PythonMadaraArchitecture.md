@@ -470,7 +470,5 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 
 ## Guide Series
 
-* [PythonMadaraArchitecture](PythonMadaraArchitecture) - An overview of the MADARA architecture
-* [PythonInteractingWithTheKnowledgeBase](PythonInteractingWithTheKnowledgeBase) - Discusses how to use the Knowledge Base
-* [PythonInteractingWithTheTransport](PythonInteractingWithTheTransport) - Discusses how to work with the transport layer
-* [WhereToUseMadara](WhereToUseMadara) - Discusses where MADARA is currently being used and what types of projects would benefit from MADARA.
+<b>Python Guide Series</b>\
+Architecture | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport)

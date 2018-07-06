@@ -4,10 +4,14 @@
 
 # C++
 [API Docs](http://madara.readthedocs.io/)\
-**C++ Guide**: [MadaraArchitecture](MadaraArchitecture) | 
+**C++ Guide**: [Architecture](MadaraArchitecture) | 
 
 ***
 
 # Java
 [API Docs](https://www.javadoc.io/doc/ai.madara/madara)\
-**Java Guide**: [JavaMadaraArchitecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
+**Java Guide**: [Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
+
+***
+
+# Python

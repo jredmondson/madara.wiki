@@ -19,11 +19,16 @@ The main entry point into the MADARA transport layer is the [QoSTransportSetting
    * [3.a Bandwidth Enforcement](JavaInteractingWithTheTransport#3a-bandwidth-enforcement)
    * [3.b. Deadline enforcement](JavaInteractingWithTheTransport#3b-deadline-enforcement)
 * [4. Filters](JavaInteractingWithTheTransport#4-filters)
-   * [4.a Individual Record Filters](JavaInteractingWithTheTransport#3b-individual-record-filters)
+   * [4.a Individual Record Filters](JavaInteractingWithTheTransport#4a-individual-record-filters)
       * [4.a.1 Bandwidth Filters](JavaInteractingWithTheTransport#4a1-bandwidth-filters)
       * [4.a.2 Deadline Filters](JavaInteractingWithTheTransport#4a2-deadline-filters)
       * [4.a.3 Payload Shaping Filters](JavaInteractingWithTheTransport#4a3-payload-shaping-filters)
    * [4.b Aggregate Record Filters](JavaInteractingWithTheTransport#4b-aggregate-record-filters)
+* [5. Trusted and Banned Peer Lists](JavaInteractingWithTheTransport#5-trusted-and-banned-peer-lists)
+* [6. Simulating Packet Loss](JavaInteractingWithTheTransport#6-simulating-packet-loss)
+   * [6.a. Deterministic Packet Loss](JavaInteractingWithTheTransport#6a-deterministic-packet-loss)
+   * [6.b. Probablistic Packet Loss](JavaInteractingWithTheTransport#6b-probablistic-packet-loss)
+* [More Information](JavaInteractingWithTheTransport#more-information)
 
 ----
 

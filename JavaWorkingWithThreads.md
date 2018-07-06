@@ -520,5 +520,5 @@ The Java module is fully documented with standard java documentation. Please use
 
 ----
 
-<b>Java Guide Series</b>
+<b>Java Guide Series</b>\
 [Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | Threads

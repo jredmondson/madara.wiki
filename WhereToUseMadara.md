@@ -1,4 +1,4 @@
-<b>C++ Guide Series</b>
+<b>C++ Guide Series</b>\
 [Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL)
 
 ----

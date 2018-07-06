@@ -12,8 +12,18 @@ The main entry point into the MADARA transport layer is the [QoSTransportSetting
 ----
 
 # Table of Contents
-* [Understanding the QoS Transport Settings class](JavaInteractingWithTheTransport#understanding-the-qos-transport-settings-class)
-* > [1. Creating Networked Transports](JavaInteractingWithTheTransport#1-creating-networked-transports)
+[Understanding the QoS Transport Settings class](JavaInteractingWithTheTransport#understanding-the-qos-transport-settings-class)
+* [1. Creating Networked Transports](JavaInteractingWithTheTransport#1-creating-networked-transports)
+* [2. Rebroadcasting](JavaInteractingWithTheTransport#2-rebroadcasting)
+* [3. Basic Bandwidth and Deadline Enforcement](JavaInteractingWithTheTransport#3-basic-bandwidth-and-deadline-enforcement)
+   * [3.a Bandwidth Enforcement](JavaInteractingWithTheTransport#3a-bandwidth-enforcement)
+   * [3.b. Deadline enforcement](JavaInteractingWithTheTransport#3b-deadline-enforcement)
+* [4. Filters](JavaInteractingWithTheTransport#4-filters)
+   * [4.a Individual Record Filters](JavaInteractingWithTheTransport#3b-individual-record-filters)
+      * [4.a.1 Bandwidth Filters](JavaInteractingWithTheTransport#4a1-bandwidth-filters)
+      * [4.a.2 Deadline Filters](JavaInteractingWithTheTransport#4a2-deadline-filters)
+      * [4.a.3 Payload Shaping Filters](JavaInteractingWithTheTransport#4a3-payload-shaping-filters)
+   * [4.b Aggregate Record Filters](JavaInteractingWithTheTransport#4b-aggregate-record-filters)
 
 ----
 

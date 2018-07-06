@@ -1,4 +1,4 @@
-<b>Python Guide Series</b>
+<b>Python Guide Series</b>\
 [Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | Networking
 
 ----

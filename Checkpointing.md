@@ -1,0 +1,201 @@
+<b>C++ Guide Series</b>\
+[Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | Checkpointing
+
+----
+# Overview
+
+Checkpointing is the process of saving state so that it might be rolled back later. MADARA provides very powerful checkpointing features to help systems quickly recover, restart, or replay state that was previously recorded. In this guide, we'll discuss the text and binary checkpointing options.
+
+----
+
+[TOC]
+
+----
+# 1. Text Checkpointing
+There are two text checkpointing mechanisms with direct support in the KnowledgeBase. The first is `KnowledgeBase::save_as_karl`, and the other is `KnowledgeBase::save_as_json`. We're only going to cover the `save_as_karl` function, but the json functions work similarly except this format is primarily useful for people who want to use JSON reading external tools that do not interact with the KnowledgeBase.
+
+`save_as_karl` saves into the KaRL format, sometimes called the "MADARA format" because the KaRL language is often saved into files with ".mf" extensions. KaRL stands for the Knowledge and Reasoning Language. It is a powerful, optimized scripting language written for real-time systems. However, it can also be used as an easy-to-read configuration language.
+
+When you call save_as_karl, the KnowledgeBase will save its variables in a `var1='var1 value';` format that can be evaluated later in the KnowledgeBase with `KnowledgeBase::evaluate` or `KnowledgeBase::wait`.  To load this type of text checkpoint, you can use a function like `madara::utility::file_to_string` to read the text file in, and then feed the contents of the file into `KnowledgeBase::evaluate`.  A code example is below.
+
+
+**Saving and loading the entire KnowledgeBase to/from text file**
+~~~~~~ 
+#include "madara/knowledge/KnowledgeBase.h"
+#include "madara/utility/Utility.h"
+
+namespace knowledge = madara::knowledge;
+namespace filters = madara::filters;
+
+int main (int argc, char ** argv)
+{
+  knowledge::KnowledgeBase saver, loader;
+  knowledge::CheckpointSettings settings;
+  
+  // create some variables in the KB we're saving from
+  saver.set ("int_var", knowledge::KnowledgeRecord::Integer (15));
+  saver.set ("str_var", std::string ("some string"));
+  saver.set ("double_var", 3.14159);
+
+  // setup a file to save to
+  settings.filename = "my_database.mf";
+
+  // save the context with the settings
+  saver.save_as_karl (settings);
+
+  // load the context
+  loader.evaluate (madara::utility::file_to_string (settings.filename));
+  
+  // print the variables in the loaded configuration
+  loader.print ();
+  
+  return 0;
+}
+~~~~~~ 
+
+We'll discuss the usage of [CheckpointSettings](http://madara.readthedocs.io/en/latest/df/dc0/classmadara_1_1knowledge_1_1CheckpointSettings.html) later. In the above, we just use the filename member of this class.
+
+
+----
+
+# 2. Binary Checkpointing
+There are two binary checkpointing mechanisms with direct support in the KnowledgeBase. The first is `KnowledgeBase::save_context`. This function saves the entire context into a binary format. The second function for binary saving is `KnowledgeBase::save_checkpoint`, which saves a diff since the last time `save_checkpoint` or `save_context` was called. To load either saved format, the KnowledgeBase provides the `KnowledgeBase::load_context` function.
+
+A demonstration of this optimized saving and loading format is shown below. `save_context` first.
+
+**Saving and loading the entire KnowledgeBase to/from binary file**
+~~~~~~ 
+#include "madara/knowledge/KnowledgeBase.h"
+#include "madara/utility/Utility.h"
+
+namespace knowledge = madara::knowledge;
+namespace filters = madara::filters;
+
+int main (int argc, char ** argv)
+{
+  knowledge::KnowledgeBase saver, loader;
+  knowledge::CheckpointSettings settings;
+  
+  // create some variables in the KB we're saving from
+  saver.set ("int_var", knowledge::KnowledgeRecord::Integer (15));
+  saver.set ("str_var", std::string ("some string"));
+  saver.set ("double_var", 3.14159);
+
+  // setup a file to save to
+  settings.filename = "my_database.kb";
+
+  // save the context with the settings
+  saver.save_context (settings);
+
+  // load the checkpoint
+  loader.load_context (settings.filename);
+  
+  // print the variables in the loaded configuration
+  loader.print ();
+  
+  return 0;
+}
+~~~~~~ 
+
+
+A demonstration of this optimized diff-based saving and loading is shown below. Note that you can layer checkpoints on the same file by simply saving to the same file location, as shown below, or you can also save each diff to a different file. If you save to the same file, you can load a single checkpoint in that file or even a range of checkpoints from the file. We'll discuss the usage of [CheckpointSettings](http://madara.readthedocs.io/en/latest/df/dc0/classmadara_1_1knowledge_1_1CheckpointSettings.html) later.
+
+**Saving and loading diffs to/from binary file**
+~~~~~~ 
+#include "madara/knowledge/KnowledgeBase.h"
+#include "madara/utility/Utility.h"
+
+namespace knowledge = madara::knowledge;
+namespace filters = madara::filters;
+
+int main (int argc, char ** argv)
+{
+  knowledge::KnowledgeBase saver, loader;
+  knowledge::CheckpointSettings settings;
+  
+  // create some variables in the KB we're saving from
+  saver.set ("int_var", knowledge::KnowledgeRecord::Integer (15));
+  saver.set ("str_var", std::string ("some string"));
+  saver.set ("double_var", 3.14159);
+
+  // setup a file to save to
+  settings.filename = "my_database.kb";
+
+  // save a diff of everything that has changed
+  saver.save_checkpoint (settings);
+
+  saver.set ("str_var", std::string ("some other string"));
+  
+  // save a diff of the changes to the knowledge base (just contains str_var)
+  saver.save_checkpoint (settings);
+
+  // load the checkpoint
+  loader.load_context (settings.filename);
+  
+  // print the variables in the loaded configuration
+  loader.print ();
+  
+  return 0;
+}
+~~~~~~ 
+
+
+----
+
+# 3. Configuring with CheckpointSettings
+[CheckpointSettings](http://madara.readthedocs.io/en/latest/df/dc0/classmadara_1_1knowledge_1_1CheckpointSettings.html) is the preferred configuration mechanism for saving and loading checkpoints. CheckpointSettings has a host of options that are not going to be covered in this section. However, it is worth noting some of the important ones and to also understand that the load_context function will actually fill in useful metadata from the checkpoint into the CheckpointSettings class you pass in. One of the most powerful features is BufferFilters, but that is covered a bit in the [Encryption](Encryption) Wiki. The other powerful feature you'll want to know about is `CheckpointSettings::prefixes`.
+
+The `CheckpointSettings::prefixes` is an STL vector of strings that holds a list of prefixes that you are interested in saving or loading from the KnowledgeBase. If the prefixes are empty, this means save and load all variables in the context. If the prefixes have a variable prefix, then only variables that begin with that prefix will be saved or loaded to/from checkpoints. This is a powerful feature that allows developers to quickly sculpt data. We have seen MADARA checkpoints with hundreds of thousands of variables in them, and this kind of feature can be invaluable in helping people find knowledge quickly.
+
+To see some helpful examples of ways to use prefixes, check out the [test_checkpointing](https://github.com/jredmondson/madara/blob/master/tests/test_checkpointing.cpp) MADARA test.
+
+----
+
+# 4. Debugging Checkpoints
+Need to see what you've saved without writing code with `KnowledgeBase::load_context`. Need to just quickly inspect binary or text checkpointings? The KaRL interpreter has you covered. `karl` is located in the `$MADARA_ROOT/bin`  directory on your file system, and it's so useful for debugging that we recommend people add `$MADARA_ROOT/bin` to their PATH variable, just so they can run `karl` from the command line instead of `$MADARA_ROOT/bin/karl` (which can be annoying).
+
+Anyway, here's how to load a text checkpoint (the results of `save_as_karl`) and print out the knowledge.
+
+**Loading and Printing Knowledge in a KaRL file**
+~~~~~~ 
+karl -i my_database.mf -k
+~~~~~~ 
+
+The above tells the KaRL interpreter to load a text-based KaRL file called my_database.mf and then print the resulting, final knowledge.
+
+**Loading and Printing Knowledge in a binary checkpoint**
+~~~~~~ 
+karl -0b my_database.kb -k
+~~~~~~ 
+
+The above tells the KaRL interpreter to load an initial binary checkpoint located at my_database.kb and then to print the resulting, final knowledge
+
+This is just the tip of the iceberg with the KaRL interpreter. The interpreter is actually network transport capable, and can be configured with UDP unicast, broadcast, or multicast or even 0MQ to listen to or even send knowledge to other agents using MADARA. It's a great tool for debugging. To see all of the powerful options, simply pass in `-h` or `--help` to get detailed usage information.
+
+----
+
+# More Information
+
+If you are looking for code examples and guides, your best bet would be to start with the [tutorials](https://github.com/jredmondson/madara/tree/master/tutorials) (located in the tutorials directory of the MADARA root directory--see the [README.txt](https://github.com/jredmondson/madara/blob/master/tutorials/README.txt) file for descriptions). After that, there are many dozens of [tests](https://github.com/jredmondson/madara/tree/master/tests) that showcase and profile the many functions, classes, and functionalities available to MADARA users.
+
+Users may also browse the [Library Documentation](http://madara.readthedocs.org) for all MADARA functions, classes, etc. and the [Wiki pages](https://github.com/jredmondson/madara/wiki) on this website.
+
+----
+
+## Guide Series
+
+
+* [MadaraArchitecture](MadaraArchitecture) - An overview of the MADARA architecture
+* [InteractingWithTheKnowledgeBase](InteractingWithTheKnowledgeBase) - Discusses how to use the Knowledge Base
+* [InteractingWithTheTransport](InteractingWithTheTransport) - Discusses how to work with the transport layer
+* [KnowledgeContainers](KnowledgeContainers) - Discusses the MADARA containers for object-oriented access to variables within a Knowledge_Base
+* [OptimizingKaRL](OptimizingKaRL) - Discusses some common optimizations to speed up the KaRL engine further
+* [WorkingWithThreads](WorkingWithThreads) - Discusses how to use MADARA-enabled threads
+* [WhereToUseMadara](WhereToUseMadara) - Discusses where MADARA is currently being used and what types of projects would benefit from MADARA.
+
+----
+
+## Video Tutorials
+
+[First Steps in MADARA](http://www.youtube.com/watch?v=TS3y1a3yX1E&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=1): Covers installation and a Hello World program.\
+[Intro to Networking](http://www.youtube.com/watch?v=kThUlBxzIQw&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=2): Covers creating a multicast transport and coordination and image sharing between multiple agents.

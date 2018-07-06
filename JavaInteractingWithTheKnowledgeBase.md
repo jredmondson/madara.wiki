@@ -1,5 +1,6 @@
 <b>Java Guide Series</b> \
 [Architecture](JavaMadaraArchitecture) | Knowledge Base | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
+
 ----
 
 # The MADARA Knowledge Base

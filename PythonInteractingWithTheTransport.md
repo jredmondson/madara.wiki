@@ -11,7 +11,27 @@ The main entry point into the MADARA transport layer is the [QoSTransportSetting
 
 ----
 
-[TOC]
+
+# Table of Contents
+* [MADARA Transport Layer](PythonInteractingWithTheTransport#madara-transport-layer)
+* [Understanding the QoS Transport Settings class](PythonInteractingWithTheTransport#understanding-the-qos-transport-settings-class)
+* [1. Creating Networked Transports](PythonInteractingWithTheTransport#1-creating-networked-transports)
+* [2. Rebroadcasting](PythonInteractingWithTheTransport#2-rebroadcasting)
+* [3. Basic Bandwidth and Deadline Enforcement](PythonInteractingWithTheTransport#3-basic-bandwidth-and-deadline-enforcement)
+   * [3.a Bandwidth Enforcement](PythonInteractingWithTheTransport#3a-bandwidth-enforcement)
+   * [3.b. Deadline enforcement](PythonInteractingWithTheTransport#3b-deadline-enforcement)
+* [4. Filters](PythonInteractingWithTheTransport#4-filters)
+   * [4.a Individual Record Filters](PythonInteractingWithTheTransport#4a-individual-record-filters)
+      * [4.a.1 Bandwidth Filters](PythonInteractingWithTheTransport#4a1-bandwidth-filters)
+      * [4.a.2 Deadline Filters](PythonInteractingWithTheTransport#4a2-deadline-filters)
+      * [4.a.3 Payload Shaping Filters](PythonInteractingWithTheTransport#4a3-payload-shaping-filters)
+   * [4.b Aggregate Record Filters](PythonInteractingWithTheTransport#4b-aggregate-record-filters)
+* [5. Trusted and Banned Peer Lists](PythonInteractingWithTheTransport#5-trusted-and-banned-peer-lists)
+* [6. Simulating Packet Loss](PythonInteractingWithTheTransport#6-simulating-packet-loss)
+   * [6.a. Deterministic Packet Loss](PythonInteractingWithTheTransport#6a-deterministic-packet-loss)
+   * [6.b. Probablistic Packet Loss](PythonInteractingWithTheTransport#6b-probablistic-packet-loss)
+* [More Information](PythonInteractingWithTheTransport#more-information)
+
 
 ----
 

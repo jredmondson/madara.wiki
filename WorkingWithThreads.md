@@ -571,13 +571,33 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 
 ## Guide Series
 
-* [MadaraArchitecture] - An overview of the MADARA architecture
-* [InteractingWithTheKnowledgeBase] - Discusses how to use the Knowledge Base
-* InteractingWithTheTransport - Discusses how to work with the transport layer
-* [KnowledgeContainers] - Discusses the MADARA containers for object-oriented access to variables within a Knowledge_Base
-* [OptimizingKaRL] - Discusses some common optimizations to speed up the KaRL engine further
-* [WorkingWithThreads] - Discusses how to use MADARA-enabled threads
-* [WhereToUseMadara] - Discusses where MADARA is currently being used and what types of projects would benefit from MADARA.
+
+----
+
+# More Information
+
+If you are looking for code examples and guides, your best bet would be to start with the [tutorials](https://github.com/jredmondson/madara/tree/master/tutorials) (located in the tutorials directory of the MADARA root directory--see the [README.txt](https://github.com/jredmondson/madara/blob/master/tutorials/README.txt) file for descriptions). After that, there are many dozens of [tests](https://github.com/jredmondson/madara/tree/master/tests) that showcase and profile the many functions, classes, and functionalities available to MADARA users.
+
+Users may also browse the [Library Documentation](http://madara.readthedocs.org) for all MADARA functions, classes, etc. and the [Wiki pages](https://github.com/jredmondson/madara/wiki) on this website.
+
+----
+
+## Guide Series
+
+* [MadaraArchitecture](MadaraArchitecture) - An overview of the MADARA architecture
+* [InteractingWithTheKnowledgeBase](InteractingWithTheKnowledgeBase) - Discusses how to use the Knowledge Base
+* [InteractingWithTheTransport](InteractingWithTheTransport) - Discusses how to work with the transport layer
+* [KnowledgeContainers](KnowledgeContainers) - Discusses the MADARA containers for object-oriented access to variables within a Knowledge_Base
+* [OptimizingKaRL](OptimizingKaRL) - Discusses some common optimizations to speed up the KaRL engine further
+* [WorkingWithThreads](WorkingWithThreads) - Discusses how to use MADARA-enabled threads
+* [WhereToUseMadara](WhereToUseMadara) - Discusses where MADARA is currently being used and what types of projects would benefit from MADARA.
+
+----
+
+## Video Tutorials
+
+[First Steps in MADARA](http://www.youtube.com/watch?v=TS3y1a3yX1E&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=1): Covers installation and a Hello World program.\
+[Intro to Networking](http://www.youtube.com/watch?v=kThUlBxzIQw&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=2): Covers creating a multicast transport and coordination and image sharing between multiple agents.
 
 ----
 

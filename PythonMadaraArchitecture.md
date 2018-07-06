@@ -468,7 +468,5 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 
 ----
 
-## Guide Series
-
 <b>Python Guide Series</b>\
 Architecture | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport)

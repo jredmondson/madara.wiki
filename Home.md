@@ -4,7 +4,8 @@
 
 # C++
 [API Docs](http://madara.readthedocs.io/)\
-**C++ Guide**: [Architecture](MadaraArchitecture) | 
+**C++ Guide**: [Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing)
+
 
 ***
 

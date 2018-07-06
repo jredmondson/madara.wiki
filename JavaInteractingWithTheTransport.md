@@ -12,7 +12,8 @@ The main entry point into the MADARA transport layer is the [QoSTransportSetting
 ----
 
 # Table of Contents
-[Understanding the QoS Transport Settings class](JavaInteractingWithTheTransport#understanding-the-qos-transport-settings-class)
+* [MADARA Transport Layer](JavaInteractingWithTheTransport#madara-transport-layer)
+* [Understanding the QoS Transport Settings class](JavaInteractingWithTheTransport#understanding-the-qos-transport-settings-class)
 * [1. Creating Networked Transports](JavaInteractingWithTheTransport#1-creating-networked-transports)
 * [2. Rebroadcasting](JavaInteractingWithTheTransport#2-rebroadcasting)
 * [3. Basic Bandwidth and Deadline Enforcement](JavaInteractingWithTheTransport#3-basic-bandwidth-and-deadline-enforcement)

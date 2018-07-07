@@ -11,7 +11,20 @@ The MADARA architecture provides powerful tools for control, timing, and reasoni
 `
 ----
 
-[TOC}
+Table of Contents
+=================
+
+   * [The MADARA Architecture](#the-madara-architecture)
+   * [1. Updating/retrieving knowledge](#1-updatingretrieving-knowledge)
+      * [Evaluate](#evaluate)
+      * [Get](#get)
+      * [Set](#set)
+      * [Wait](#wait)
+   * [2. Sending/receiving knowledge](#2-sendingreceiving-knowledge)
+   * [3. Logging](#3-logging)
+      * [log_level](#log_level)
+   * [4. Calling native user functions](#4-calling-native-user-functions)
+   * [More Information](#more-information)
 
 ----
 

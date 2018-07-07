@@ -5,11 +5,20 @@
 
 # MADARA Threads
 
-As of 3.2.0, the Java port for MADARA supports fast, portable user-threads that interact with each other over data and control planes. With the addition of the [Threader](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/threads/Threader.html) class and the extensible [BaseThread](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/threads/BaseThread.html), users can now make intuitive applications that not only perform distributed collaboration and communication but can also take advantage of multiple cores on a local node to really speed up computation and performance.
+The Java port for MADARA supports fast, portable user-threads that interact with each other over data and control planes. With the addition of the [Threader](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/threads/Threader.html) class and the extensible [BaseThread](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/threads/BaseThread.html), users can now make intuitive applications that not only perform distributed collaboration and communication but can also take advantage of multiple cores on a local node to really speed up computation and performance.
 
 ----
 
-[TOC]
+Table of Contents
+=================
+
+   * [MADARA Threads](#madara-threads)
+   * [1. A Hello World Threading Example](#1-a-hello-world-threading-example)
+   * [2. Understanding BaseThread](#2-understanding-basethread)
+   * [3. Understanding Threader](#3-understanding-threader)
+   * [4. Controlling Threader executions](#4-controlling-threader-executions)
+   * [5. Using Thread-Safe Queues](#5-using-thread-safe-queues)
+   * [More Information](#more-information)
 
 ----
 

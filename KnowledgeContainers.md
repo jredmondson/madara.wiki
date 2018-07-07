@@ -9,7 +9,28 @@ The MADARA KaRL scripting environment is fast and efficient, but it can also be 
 
 ----
 
-[TOC]
+Table of Contents
+=================
+
+   * [MADARA Containers](#madara-containers)
+   * [1. Types of Containers](#1-types-of-containers)
+      * [1.1 Instance Variables](#11-instance-variables)
+         * [1.1.1 Integer](#111-integer)
+         * [1.1.2 Double](#112-double)
+         * [1.1.3 String](#113-string)
+      * [1.2 Vectors/Arrays](#12-vectorsarrays)
+         * [1.2.1 Integer Vector/Array](#121-integer-vectorarray)
+         * [1.2.2 Double Vector/Array](#122-double-vectorarray)
+         * [1.2.3 String Vector/Array](#123-string-vectorarray)
+         * [1.2.4 Dynamically-typed Vector/Array](#124-dynamically-typed-vectorarray)
+      * [1.3 Map](#13-map)
+      * [1.4 Flexible Map](#14-flexible-map)
+      * [1.5 Counter](#15-counter)
+   * [2. Interaction with the Transport Layer](#2-interaction-with-the-transport-layer)
+      * [2.1 The send_modifieds function](#21-the-send_modifieds-function)
+      * [2.2 Pairing containers with function calls from evaluate or wait](#22-pairing-containers-with-function-calls-from-evaluate-or-wait)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 

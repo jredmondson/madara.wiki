@@ -8,7 +8,16 @@ MADARA allows for encryption/decryption and arbitrary encoding of data per recor
 
 ----
 
-[TOC]
+Table of Contents
+=================
+
+   * [Overview](#overview)
+   * [1. BufferFilters](#1-bufferfilters)
+   * [2. AES 256 Bit Encryption](#2-aes-256-bit-encryption)
+   * [3. Programming Examples](#3-programming-examples)
+   * [4. Advanced Topics](#4-advanced-topics)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 # 1. BufferFilters

@@ -11,26 +11,31 @@ The main entry point into the MADARA transport layer is the [QoSTransportSetting
 
 ----
 
-# Table of Contents
-* [MADARA Transport Layer](InteractingWithTheTransport#madara-transport-layer)
-* [Understanding the QoS Transport Settings class](InteractingWithTheTransport#understanding-the-qos-transport-settings-class)
-* [1. Creating Networked Transports](InteractingWithTheTransport#1-creating-networked-transports)
-* [2. Rebroadcasting](InteractingWithTheTransport#2-rebroadcasting)
-* [3. Basic Bandwidth and Deadline Enforcement](InteractingWithTheTransport#3-basic-bandwidth-and-deadline-enforcement)
-   * [3.a Bandwidth Enforcement](InteractingWithTheTransport#3a-bandwidth-enforcement)
-   * [3.b. Deadline enforcement](InteractingWithTheTransport#3b-deadline-enforcement)
-* [4. Filters](InteractingWithTheTransport#4-filters)
-   * [4.a Individual Record Filters](InteractingWithTheTransport#4a-individual-record-filters)
-      * [4.a.1 Bandwidth Filters](InteractingWithTheTransport#4a1-bandwidth-filters)
-      * [4.a.2 Deadline Filters](InteractingWithTheTransport#4a2-deadline-filters)
-      * [4.a.3 Payload Shaping Filters](InteractingWithTheTransport#4a3-payload-shaping-filters)
-   * [4.b Aggregate Record Filters](InteractingWithTheTransport#4b-aggregate-record-filters)
-* [5. Trusted and Banned Peer Lists](InteractingWithTheTransport#5-trusted-and-banned-peer-lists)
-* [6. Simulating Packet Loss](InteractingWithTheTransport#6-simulating-packet-loss)
-   * [6.a. Deterministic Packet Loss](InteractingWithTheTransport#6a-deterministic-packet-loss)
-   * [6.b. Probablistic Packet Loss](InteractingWithTheTransport#6b-probablistic-packet-loss)
-* [More Information](InteractingWithTheTransport#more-information)
+Table of Contents
+=================
 
+   * [MADARA Transport Layer](#madara-transport-layer)
+   * [Table of Contents](#table-of-contents)
+   * [Understanding the QoS Transport Settings class](#understanding-the-qos-transport-settings-class)
+      * [1. Creating Networked Transports](#1-creating-networked-transports)
+      * [2. Rebroadcasting](#2-rebroadcasting)
+      * [3. Basic bandwidth and deadline enforcement](#3-basic-bandwidth-and-deadline-enforcement)
+         * [3.a. Bandwidth enforcement](#3a-bandwidth-enforcement)
+         * [3.b. Deadline enforcement](#3b-deadline-enforcement)
+      * [4. Filters](#4-filters)
+         * [4.a Individual Record Filters](#4a-individual-record-filters)
+            * [4.a.1 Bandwidth Filters](#4a1-bandwidth-filters)
+            * [4.a.2 Deadline Filters](#4a2-deadline-filters)
+            * [4.a.3 Payload Shaping Filters](#4a3-payload-shaping-filters)
+         * [4.b Aggregate Record Filters](#4b-aggregate-record-filters)
+         * [4.c Buffer Filters](#4c-buffer-filters)
+      * [5. Trusted and Banned Peer Lists](#5-trusted-and-banned-peer-lists)
+      * [6. Simulating Packet Loss](#6-simulating-packet-loss)
+         * [6.a. Deterministic Packet Loss=](#6a-deterministic-packet-loss)
+         * [6.b. Probablistic Packet Loss](#6b-probablistic-packet-loss)
+      * [7. Domains](#7-domains)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 

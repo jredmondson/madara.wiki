@@ -11,7 +11,25 @@ The MADARA architecture provides powerful tools for control, timing, and reasoni
 
 ----
 
-[TOC]
+Table of Contents
+=================
+
+   * [The MADARA Architecture](#the-madara-architecture)
+   * [1. Updating/retrieving knowledge](#1-updatingretrieving-knowledge)
+      * [Evaluate](#evaluate)
+      * [Get](#get)
+      * [Set](#set)
+      * [Wait](#wait)
+   * [2. Sending/receiving knowledge](#2-sendingreceiving-knowledge)
+   * [3. Printing to files, loggers, and consoles](#3-printing-to-files-loggers-and-consoles)
+      * [print](#print)
+      * [log_level](#log_level)
+      * [log_to_file and log_to_system_log](#log_to_file-and-log_to_system_log)
+   * [4. Calling native user functions](#4-calling-native-user-functions)
+   * [5. Filtering updates on receive, send, and rebroadcast](#5-filtering-updates-on-receive-send-and-rebroadcast)
+   * [6. Accessing bandwidth monitoring and enforcing deadlines](#6-accessing-bandwidth-monitoring-and-enforcing-deadlines)
+   * [7. Setting packet drop policies](#7-setting-packet-drop-policies)
+   * [More Information](#more-information)
 
 ----
 

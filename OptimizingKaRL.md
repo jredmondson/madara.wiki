@@ -9,7 +9,13 @@ By default, MADARA is setup to promote flexibility and ease-of-use, but MADARA, 
 
 ----
 
-[TOC]
+   * [Optimizations](#optimizations)
+   * [1. Compiled Expressions](#1-compiled-expressions)
+   * [2. Variable References](#2-variable-references)
+   * [3. Expanding Logics for Static Variables](#3-expanding-logics-for-static-variables)
+   * [4. Containers](#4-containers)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 

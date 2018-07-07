@@ -3,6 +3,18 @@
 
 ----
 
+# Introduction
+
+Knowledge and Reasoning Language (KaRL) is a specialized scripting language for referencing and mutating knowledge in a MADARA knowledge base. There are several benefits to using KaRL.
+
+1.) It is fast and efficient, generally with very predictable execution times
+2.) It can be extended with user functions implemented in the host language
+3.) It can be used to quickly prototype agent logic
+4.) It can be connected to other knowledge bases
+5.) It can be used to monitor status of other program such as those built in GAMS (http://gams.ai)
+
+----
+
 Table of Contents
 =================
 
@@ -18,18 +30,6 @@ Table of Contents
    * [Examples](#examples)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
-
-----
-# Introduction
-
-Knowledge and Reasoning Language (KaRL) is a specialized scripting language for referencing and mutating knowledge in a MADARA knowledge base. There are several benefits to using KaRL.
-
-1.) It is fast and efficient, generally with very predictable execution times
-2.) It can be extended with user functions implemented in the host language
-3.) It can be used to quickly prototype agent logic
-4.) It can be connected to other knowledge bases
-5.) It can be used to monitor status of other program such as those built in GAMS (http://gams.ai)
-
 
 ----
 

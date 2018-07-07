@@ -9,7 +9,18 @@ MADARA supports fast, portable user-threads that interact with each other over d
 
 ----
 
-[TOC]
+Table of Contents
+=================
+
+   * [MADARA Threads](#madara-threads)
+   * [1. A Hello World Threading Example](#1-a-hello-world-threading-example)
+   * [2. Understanding BaseThread](#2-understanding-basethread)
+   * [3. Understanding Threader](#3-understanding-threader)
+   * [4. Controlling Threader executions](#4-controlling-threader-executions)
+   * [5. Understanding the Threader wait function](#5-understanding-the-threader-wait-function)
+   * [6. Using Thread-Safe Queues](#6-using-thread-safe-queues)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 

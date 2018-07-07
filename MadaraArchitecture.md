@@ -3,6 +3,14 @@ Architecture | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](
 
 ----
 
+# The MADARA Architecture
+
+The MADARA architecture provides powerful tools for control, timing, and reasoning for distributed networks of devices, services, and applications. The following image outlines the types of interactions available through user configurations or interactions with MADARA functional entities. Each number in the diagram matches a corresponding numbered description below.
+
+<img src="http://madara.sourceforge.net/images/guide/MADARA_Architecture.png" width="700" alt="" title="">
+
+----
+
 Table of Contents
 =================
 
@@ -26,14 +34,6 @@ Table of Contents
       * [Receiving](#receiving)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
-
-----
-
-# The MADARA Architecture
-
-The MADARA architecture provides powerful tools for control, timing, and reasoning for distributed networks of devices, services, and applications. The following image outlines the types of interactions available through user configurations or interactions with MADARA functional entities. Each number in the diagram matches a corresponding numbered description below.
-
-<img src="http://madara.sourceforge.net/images/guide/MADARA_Architecture.png" width="700" alt="" title="">
 
 ----
 # 1. Updating/retrieving knowledge

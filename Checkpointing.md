@@ -8,7 +8,16 @@ Checkpointing is the process of saving state so that it might be rolled back lat
 
 ----
 
-[TOC]
+Table of Contents
+=================
+
+   * [Overview](#overview)
+   * [1. Text Checkpointing](#1-text-checkpointing)
+   * [2. Binary Checkpointing](#2-binary-checkpointing)
+   * [3. Configuring with CheckpointSettings](#3-configuring-with-checkpointsettings)
+   * [4. Debugging Checkpoints](#4-debugging-checkpoints)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 # 1. Text Checkpointing

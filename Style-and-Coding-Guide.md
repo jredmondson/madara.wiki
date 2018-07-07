@@ -1,3 +1,9 @@
+Table of Contents
+=================
+
+   * [Code and Documentation Basics](#code-and-documentation-basics)
+   * [Documentation](#documentation)
+
 # Code and Documentation Basics
 
 To keep coding consistent, legible and easy-to-read, please use the following style guide.

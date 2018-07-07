@@ -2,7 +2,22 @@
 [Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | KaRL | [Encryption](Encryption) | [Checkpointing](Checkpointing)
 
 ----
-[TOC]
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Basics of KaRL](#basics-of-karl)
+      * [Local variables](#local-variables)
+      * [Arrays](#arrays)
+      * [All operations return a value](#all-operations-return-a-value)
+      * [Utility functions are built-in](#utility-functions-are-built-in)
+      * [KaRL can be called directly from your applications](#karl-can-be-called-directly-from-your-applications)
+      * [KaRL can be called from the interpreter](#karl-can-be-called-from-the-interpreter)
+      * [KaRL interpreter can load and save from binary knowledge base checkpoints](#karl-interpreter-can-load-and-save-from-binary-knowledge-base-checkpoints)
+   * [Examples](#examples)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 # Introduction

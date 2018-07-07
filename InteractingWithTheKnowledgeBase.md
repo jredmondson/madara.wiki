@@ -11,7 +11,24 @@ The main entry point into the MADARA middleware is the Knowledge Base. The Knowl
 
 ----
 
-[TOC]
+Table of Contents
+=================
+
+   * [The Knowledge Base](#the-knowledge-base)
+   * [1. Knowledge Base Creation](#1-knowledge-base-creation)
+   * [2. Evaluate, Get, Set, and Wait](#2-evaluate-get-set-and-wait)
+      * [2.a. Get, Set, and Set_Index](#2a-get-set-and-set_index)
+      * [2.b. Share and Take](#2b-share-and-take)
+      * [2.c. Evaluate and Wait](#2c-evaluate-and-wait)
+      * [2.d. Evaluate and Wait Settings](#2d-evaluate-and-wait-settings)
+   * [3. Function Calls](#3-function-calls)
+   * [4. System Calls](#4-system-calls)
+   * [5. Checkpointing](#5-checkpointing)
+      * [5.a. Saving the Full Context](#5a-saving-the-full-context)
+      * [5.b. Saving a Checkpoint](#5b-saving-a-checkpoint)
+      * [5.c. Loading a Checkpoint](#5c-loading-a-checkpoint)
+   * [More Information](#more-information)
+      * [Video Tutorials](#video-tutorials)
 
 ----
 

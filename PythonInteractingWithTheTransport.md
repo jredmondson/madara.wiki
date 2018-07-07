@@ -11,25 +11,26 @@ The main entry point into the MADARA transport layer is the [QoSTransportSetting
 
 ----
 
+Table of Contents
+=================
 
-# Table of Contents
-* [MADARA Transport Layer](PythonInteractingWithTheTransport#madara-transport-layer)
-* [Understanding the QoS Transport Settings class](PythonInteractingWithTheTransport#understanding-the-qos-transport-settings-class)
-* [1. Creating Networked Transports](PythonInteractingWithTheTransport#1-creating-networked-transports)
-* [2. Rebroadcasting](PythonInteractingWithTheTransport#2-rebroadcasting)
-* [3. Basic Bandwidth and Deadline Enforcement](PythonInteractingWithTheTransport#3-basic-bandwidth-and-deadline-enforcement)
-   * [3.a Bandwidth Enforcement](PythonInteractingWithTheTransport#3a-bandwidth-enforcement)
-   * [3.b. Deadline enforcement](PythonInteractingWithTheTransport#3b-deadline-enforcement)
-* [4. Filters](PythonInteractingWithTheTransport#4-filters)
-   * [4.a Bandwidth Filters](PythonInteractingWithTheTransport#4a-bandwidth-filters)
-   * [4.b Deadline Filters](PythonInteractingWithTheTransport#4b-deadline-filters)
-   * [4.c Payload Shaping Filters](PythonInteractingWithTheTransport#4c-payload-shaping-filters)
-* [5. Trusted and Banned Peer Lists](PythonInteractingWithTheTransport#5-trusted-and-banned-peer-lists)
-* [6. Simulating Packet Loss](PythonInteractingWithTheTransport#6-simulating-packet-loss)
-   * [6.a. Deterministic Packet Loss](PythonInteractingWithTheTransport#6a-deterministic-packet-loss)
-   * [6.b. Probablistic Packet Loss](PythonInteractingWithTheTransport#6b-probablistic-packet-loss)
-* [More Information](PythonInteractingWithTheTransport#more-information)
-
+   * [MADARA Transport Layer](#madara-transport-layer)
+   * [Table of Contents](#table-of-contents)
+   * [Understanding the QoS Transport Settings class](#understanding-the-qos-transport-settings-class)
+      * [1. Creating Networked Transports](#1-creating-networked-transports)
+      * [2. Rebroadcasting](#2-rebroadcasting)
+      * [3. Basic bandwidth and deadline enforcement](#3-basic-bandwidth-and-deadline-enforcement)
+         * [3.a. Bandwidth enforcement](#3a-bandwidth-enforcement)
+         * [3.b. Deadline enforcement](#3b-deadline-enforcement)
+      * [4. Filters](#4-filters)
+         * [4.a. Bandwidth Filters](#4a-bandwidth-filters)
+         * [4.b. Deadline Filters](#4b-deadline-filters)
+         * [4.c. Payload Shaping Filters](#4c-payload-shaping-filters)
+      * [5. Trusted and Banned Peer Lists](#5-trusted-and-banned-peer-lists)
+      * [6. Simulating Packet Loss](#6-simulating-packet-loss)
+         * [6.a. Deterministic Packet Loss](#6a-deterministic-packet-loss)
+         * [6.b. Probablistic Packet Loss](#6b-probablistic-packet-loss)
+   * [More Information](#more-information)
 
 ----
 

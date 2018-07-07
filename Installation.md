@@ -1,14 +1,13 @@
 
-# Contents
+Table of Contents
+=================
 
-**Linux Build Options**
-* [Linux Build Scripts](#linux)
-
-**Mac Build Options**
-* [Mac Build Scripts](#mac)
-
-**Windows Build Options**
-* [Windows MPC Build](#windows)  
+   * [Contents](#contents)
+   * [Linux](#linux)
+   * [Mac](#mac)
+   * [Windows](#windows)
+      * [Windows Prerequisites](#windows-prerequisites)
+      * [Windows Build](#windows-build)
 
 ***
 

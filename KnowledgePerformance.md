@@ -8,10 +8,20 @@ Table of Contents
 =================
 
    * [Introduction](#introduction)
+   * [Table of Contents](#table-of-contents)
    * [TLDR Summary](#tldr-summary)
    * [Intrahost Performance](#intrahost-performance)
       * [test_reasoning_throughput](#test_reasoning_throughput)
       * [Intrahost network_profiler](#intrahost-network_profiler)
+         * [Intrahost Multicast Performance Small](#intrahost-multicast-performance-small)
+         * [Intrahost Multicast Performance Medium (64KB)](#intrahost-multicast-performance-medium-64kb)
+         * [Intrahost Multicast Performance Large (500KB)](#intrahost-multicast-performance-large-500kb)
+         * [Intrahost Multicast Performance Large (500KB) Deep (50MB buffer)](#intrahost-multicast-performance-large-500kb-deep-50mb-buffer)
+         * [Intrahost Unicast Performance Small](#intrahost-unicast-performance-small)
+         * [Intrahost Unicast Performance Medium (64KB)](#intrahost-unicast-performance-medium-64kb)
+         * [Intrahost Unicast Performance Large (500KB)](#intrahost-unicast-performance-large-500kb)
+         * [Intrahost Unicast Performance Large (500KB) Deep (50MB buffer)](#intrahost-unicast-performance-large-500kb-deep-50mb-buffer)
+      * [Intrahost Summary](#intrahost-summary)
    * [Interhost Performance](#interhost-performance)
       * [Interhost network_profiler](#interhost-network_profiler)
 

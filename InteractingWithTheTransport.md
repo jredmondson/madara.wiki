@@ -51,7 +51,7 @@ UDP requires a hosts vector with the ip:port of the sender first (where we want 
 
 ***
 
-## UDP Unicast Transport
+### UDP Unicast Transport
 
 ~~~~~~
 #include "madara/knowledge/KnowledgeBase.h"
@@ -78,7 +78,7 @@ int main (int argc, char ** argv)
 
 ***
 
-## UDP Registry Transport
+### UDP Registry Transport
 
 UDP Registry is a special UDP transport that dynamically recognizes new and leaving hosts after deployment. To use the UDP Registry transport, you need to have a madara_registry running (located at $MADARA_ROOT/bin/madara_registry). This UDP registry should work over 3G, 4G, and from behind NATs as long as the NAT maintains the UDP host:port for the madara_registry binding.
 
@@ -117,7 +117,7 @@ int main (int argc, char ** argv)
 
 ***
 
-## UDP Multicast Transport
+### UDP Multicast Transport
 
 Multicast is a one-to-many or many-to-many transport protocol that allows hosts to subscribe to ips as topics. The multicast standard guarantees copies of all messages are delivered to each subscriber, if the connection/subscription is available. This allows for it be used in intrahost and interhost situations. 
 
@@ -148,7 +148,7 @@ int main (int argc, char ** argv)
 
 ***
 
-## UDP Broadcast Transport
+### UDP Broadcast Transport
 
 Broadcast is a one-to-many or many-to-many transport protocol that allows hosts to signal all hosts on an IP subnet of UDP datagrams. UDP broadcast does not guarantee that all agents on a host get a copy of UDP datagrams sent to the broadcast IP. Instead, the first subscriber takes the message from the OS, and the message is deleted. This means broadcast is not ideal for intrahost communication amongst co-located processes. It is still very useful for interhost communication between two hosts/systems and is widely supported on most routers.
 
@@ -176,7 +176,7 @@ int main (int argc, char ** argv)
 
 ***
 
-## ZeroMQ TCP Transport
+### ZeroMQ TCP Transport
 
 ZeroMQ is a transport maintained by the open source community for high-performance, low-latency, highly-connected applications. It is especially high performance on intrahost communication, and tends to be at least as fast as IPC mechanisms for communication between colocated processes on the same machine. ZeroMQ is not really meant for outdoor, edge environments and was really created for applications like stock exchanges where communication is highly available.
 
@@ -204,7 +204,7 @@ int main (int argc, char ** argv)
 
 ***
 
-## ZeroMQ IPC Transport
+### ZeroMQ IPC Transport
 
 ZeroMQ also includes an interprocess communication implementation for shared memory within a host. This can be used by developers when a transport should not be exposed to external hosts and is only expected to be used between processes on the same machine.
 
@@ -232,7 +232,7 @@ int main (int argc, char ** argv)
 
 ***
 
-## Open Splice DDS Transport
+### Open Splice DDS Transport
 
 In order to the use the Open Splice transport, you have to install Open Splice DDS. There are instructions on how to do this on the [InstallationFromSource] wiki page.
 

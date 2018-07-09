@@ -49,6 +49,8 @@ Creating a networked transport in MADARA generally requires editing `QoSTranspor
 
 UDP requires a hosts vector with the ip:port of the sender first (where we want to bind and how we want to be known to others in the originator field of messages) and all peers in the rest of the vector. Multicast requires a valid multicast ip and port in the first entry of the hosts vector. Similarly, broadcast requires a valid broadcast ip (for the subnet of your machine) and port in the first entry of the hosts vector.
 
+***
+
 ## UDP Unicast Transport
 
 ~~~~~~
@@ -73,6 +75,8 @@ int main (int argc, char ** argv)
   return 0;
 }
 ~~~~~~
+
+***
 
 ## UDP Registry Transport
 
@@ -111,6 +115,8 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
+***
+
 ## UDP Multicast Transport
 
 Multicast is a one-to-many or many-to-many transport protocol that allows hosts to subscribe to ips as topics. The multicast standard guarantees copies of all messages are delivered to each subscriber, if the connection/subscription is available. This allows for it be used in intrahost and interhost situations. 
@@ -140,6 +146,8 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
+***
+
 ## UDP Broadcast Transport
 
 Broadcast is a one-to-many or many-to-many transport protocol that allows hosts to signal all hosts on an IP subnet of UDP datagrams. UDP broadcast does not guarantee that all agents on a host get a copy of UDP datagrams sent to the broadcast IP. Instead, the first subscriber takes the message from the OS, and the message is deleted. This means broadcast is not ideal for intrahost communication amongst co-located processes. It is still very useful for interhost communication between two hosts/systems and is widely supported on most routers.
@@ -165,6 +173,8 @@ int main (int argc, char ** argv)
   return 0;
 }
 ~~~~~~
+
+***
 
 ## ZeroMQ TCP Transport
 
@@ -192,7 +202,7 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
-~~~~~~
+***
 
 ## ZeroMQ IPC Transport
 
@@ -220,6 +230,7 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
+***
 
 ## Open Splice DDS Transport
 

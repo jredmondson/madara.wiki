@@ -192,7 +192,7 @@ ZeroMQ is a transport maintained by the open source community for high-performan
 
 int main (int argc, char ** argv)
 {
-  // setup a reliable Open Splice DDS transport
+  // setup a reliable TCP-based ZMQ transport
   madara::transport::QoSTransportSettings settings;
   settings.type = madara::transport::ZMQ;
   settings.hosts.push_back ("tcp://127.0.0.1:30001");
@@ -220,7 +220,7 @@ ZeroMQ also includes an interprocess communication implementation for shared mem
 
 int main (int argc, char ** argv)
 {
-  // setup a reliable Open Splice DDS transport
+  // setup a reliable IPC-based ZMQ transport
   madara::transport::QoSTransportSettings settings;
   settings.type = madara::transport::ZMQ;
   settings.hosts.push_back ("ipc:///tmp/my_file_0");

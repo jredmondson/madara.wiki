@@ -4,7 +4,16 @@ MADARA Knowledge Bases do not operate in isolation. Performance of distributed k
 
 ***
 
-TOC
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [TLDR Summary](#tldr-summary)
+   * [Intrahost Performance](#intrahost-performance)
+      * [test_reasoning_throughput](#test_reasoning_throughput)
+      * [Intrahost network_profiler](#intrahost-network_profiler)
+   * [Interhost Performance](#interhost-performance)
+      * [Interhost network_profiler](#interhost-network_profiler)
 
 ***
 

@@ -435,6 +435,9 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:300
 
 
 ```
+
+***
+
 ## Interhost Summary
 
 * Both UDP unicast and multicast can be used for intraprocess communication, but unicast tends to be better latency and throughput due to the copy cost of multicast as implemented by the operating system

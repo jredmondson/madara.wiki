@@ -352,5 +352,96 @@ The `$MADARA_ROOT/bin/network_profiler` tool can be used for testing most suppor
 
 To run `network_profiler` on two hosts for intrahost tests, open one terminal on each host and launch the `network_profiler` tool in each terminal window. At least one `network_profiler` should be id 0 (`-i 0`, which is the publisher and default id), and at least one `network_profiler` should be not zero (e.g., `i 1`, which is a subscriber). The publisher will publish data of a user-specified size and frequency (default is to publish as fast as possible). The subscriber will receive data and post latency and throughput information for the configured QoS. This tool is very valuable to understand performance.
 
-Below are some example runs on an Ubuntu 16.04 Virtual Machine for intrahost testing.
+Below are some example runs on an Ubuntu 16.04 Virtual Machine for interhost testing.
 
+
+***
+
+### Interhost Multicast Performance Small
+Publisher: `$MADARA_ROOT/bin/network_profiler` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1`
+```
+
+```
+
+***
+
+### Interhost Multicast Performance Medium (64KB)
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 64000` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1`
+```
+
+
+```
+
+***
+
+### Interhost Multicast Performance Large (500KB)
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1`
+```
+
+
+```
+
+***
+
+
+### Interhost Multicast Performance Large (500KB) Deep (50MB buffer)
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 -q 50000000` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
+```
+
+
+```
+
+
+***
+
+### Interhost Unicast Performance Small
+Publisher: `$MADARA_ROOT/bin/network_profiler -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -u 127.0.0.1:30001`
+```
+
+
+```
+
+***
+
+### Interhost Unicast Performance Medium (64KB)
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 64000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -u 127.0.0.1:30001`
+```
+
+
+```
+
+***
+
+### Interhost Unicast Performance Large (500KB)
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -u 127.0.0.1:30001`
+```
+
+
+```
+
+***
+
+### Interhost Unicast Performance Large (500KB) Deep (50MB buffer)
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 -q 50000000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001`
+```
+
+
+```
+## Interhost Summary
+
+* Both UDP unicast and multicast can be used for intraprocess communication, but unicast tends to be better latency and throughput due to the copy cost of multicast as implemented by the operating system
+* There is no real comparison between multi-threaded performance and networked multi-process performance. Use multi-threading with a single knowledge base wherever possible for maximum performance. This gets even more drastic in performance difference as you cross the UDP datagram boundary (64KB)
+
+***
+
+# More Information
+
+For performance related tuning, you may want to check out the OptimizingKarl Wiki

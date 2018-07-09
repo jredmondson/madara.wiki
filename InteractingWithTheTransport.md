@@ -49,7 +49,7 @@ Creating a networked transport in MADARA generally requires editing `QoSTranspor
 
 UDP requires a hosts vector with the ip:port of the sender first (where we want to bind and how we want to be known to others in the originator field of messages) and all peers in the rest of the vector. Multicast requires a valid multicast ip and port in the first entry of the hosts vector. Similarly, broadcast requires a valid broadcast ip (for the subnet of your machine) and port in the first entry of the hosts vector.
 
-_Example of UDP transport constructor example_
+## UDP Unicast Transport
 
 ~~~~~~
 #include "madara/knowledge/KnowledgeBase.h"
@@ -74,7 +74,7 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
-_Example of UDP registry transport constructor example_
+## UDP Registry Transport
 
 UDP Registry is a special UDP transport that dynamically recognizes new and leaving hosts after deployment. To use the UDP Registry transport, you need to have a madara_registry running (located at $MADARA_ROOT/bin/madara_registry). This UDP registry should work over 3G, 4G, and from behind NATs as long as the NAT maintains the UDP host:port for the madara_registry binding.
 
@@ -111,7 +111,13 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
-_Example of multicast transport constructor_ ([Multicast IP range](http://www.iana.org/assignments/multicast-addresses/multicast-addresses.xhtml))
+## UDP Multicast Transport
+
+Multicast is a one-to-many or many-to-many transport protocol that allows hosts to subscribe to ips as topics. The multicast standard guarantees copies of all messages are delivered to each subscriber, if the connection/subscription is available. This allows for it be used in intrahost and interhost situations. 
+
+You can find the acceptable multicast IP range that you can use here:
+
+[Multicast IP range](http://www.iana.org/assignments/multicast-addresses/multicast-addresses.xhtml)
 
 ~~~~~~
 #include "madara/knowledge/Knowledge_Base.h"
@@ -134,7 +140,9 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
-_Example of broadcast transport constructor_
+## UDP Broadcast Transport
+
+Broadcast is a one-to-many or many-to-many transport protocol that allows hosts to signal all hosts on an IP subnet of UDP datagrams. UDP broadcast does not guarantee that all agents on a host get a copy of UDP datagrams sent to the broadcast IP. Instead, the first subscriber takes the message from the OS, and the message is deleted. This means broadcast is not ideal for intrahost communication amongst co-located processes. It is still very useful for interhost communication between two hosts/systems and is widely supported on most routers.
 
 ~~~~~~
 #include "madara/knowledge/KnowledgeBase.h"
@@ -158,10 +166,66 @@ int main (int argc, char ** argv)
 }
 ~~~~~~
 
+## ZeroMQ TCP Transport
+
+ZeroMQ is a transport maintained by the open source community for high-performance, low-latency, highly-connected applications. It is especially high performance on intrahost communication, and tends to be at least as fast as IPC mechanisms for communication between colocated processes on the same machine. ZeroMQ is not really meant for outdoor, edge environments and was really created for applications like stock exchanges where communication is highly available.
+
+~~~~~~
+#include "madara/knowledge/KnowledgeBase.h"
+
+int main (int argc, char ** argv)
+{
+  // setup a reliable Open Splice DDS transport
+  madara::transport::QoSTransportSettings settings;
+  settings.type = madara::transport::ZMQ;
+  settings.hosts.push_back ("tcp://127.0.0.1:30001");
+  settings.hosts.push_back ("tcp://127.0.0.1:30000");
+
+  // use the transport constructor 
+  madara::knowledge::KnowledgeBase knowledge ("", settings);
+
+  // set our id to 0 and let the other agent know that we are ready
+  knowledge.set (".id", 0);
+  knowledge.set ("agent{.id}.ready");
+
+  return 0;
+}
+~~~~~~
+
+~~~~~~
+
+## ZeroMQ IPC Transport
+
+ZeroMQ also includes a interprocess communication implementation for shared memory within a host. This can be used by developers when a transport should not be exposed to external hosts and is only expected to be used between processes on the same machine.
+
+~~~~~~
+#include "madara/knowledge/KnowledgeBase.h"
+
+int main (int argc, char ** argv)
+{
+  // setup a reliable Open Splice DDS transport
+  madara::transport::QoSTransportSettings settings;
+  settings.type = madara::transport::ZMQ;
+  settings.hosts.push_back ("ipc:///tmp/my_file_0");
+  settings.hosts.push_back ("ipc:///tmp/my_file_1");
+
+  // use the transport constructor 
+  madara::knowledge::KnowledgeBase knowledge ("", settings);
+
+  // set our id to 0 and let the other agent know that we are ready
+  knowledge.set (".id", 0);
+  knowledge.set ("agent{.id}.ready");
+
+  return 0;
+}
+~~~~~~
+
+
+## Open Splice DDS Transport
+
 In order to the use the Open Splice transport, you have to install Open Splice DDS. There are instructions on how to do this on the [InstallationFromSource] wiki page.
 
 _Example of Open Splice DDS transport constructor_
-
 ~~~~~~
 #include "madara/knowledge/KnowledgeBase.h"
 

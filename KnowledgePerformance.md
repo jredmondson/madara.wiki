@@ -456,4 +456,4 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:300
 
 # More Information
 
-For performance related tuning, you may want to check out the OptimizingKarl Wiki
+For performance related tuning, you may want to check out the [OptimizingKarl](OptimizingKarl) Wiki

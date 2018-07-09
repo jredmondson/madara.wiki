@@ -206,7 +206,7 @@ int main (int argc, char ** argv)
 
 ## ZeroMQ IPC Transport
 
-ZeroMQ also includes a interprocess communication implementation for shared memory within a host. This can be used by developers when a transport should not be exposed to external hosts and is only expected to be used between processes on the same machine.
+ZeroMQ also includes an interprocess communication implementation for shared memory within a host. This can be used by developers when a transport should not be exposed to external hosts and is only expected to be used between processes on the same machine.
 
 ~~~~~~
 #include "madara/knowledge/KnowledgeBase.h"

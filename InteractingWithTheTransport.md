@@ -38,7 +38,7 @@ Table of Contents
          * [4.c Buffer Filters](#4c-buffer-filters)
       * [5. Trusted and Banned Peer Lists](#5-trusted-and-banned-peer-lists)
       * [6. Simulating Packet Loss](#6-simulating-packet-loss)
-         * [6.a. Deterministic Packet Loss=](#6a-deterministic-packet-loss)
+         * [6.a. Deterministic Packet Loss](#6a-deterministic-packet-loss)
          * [6.b. Probablistic Packet Loss](#6b-probablistic-packet-loss)
       * [7. Domains](#7-domains)
    * [More Information](#more-information)
@@ -702,7 +702,7 @@ Before deploying MADARA applications into real-world, real-time situations (espe
 
 ----
 
-### 6.a. Deterministic Packet Loss=
+### 6.a. Deterministic Packet Loss
 
 The deterministic policy is enforced via a stride scheduler within the Packet Scheduler. 
 

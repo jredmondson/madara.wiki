@@ -45,6 +45,91 @@ There are two major considerations for judging intrahost performance: 1) multi-t
 
 The main test for multi-threaded performance can be found in `$MADARA_ROOT/bin/test_reasoning_throughput`. This test mainly tests function calls on the knowledge base and common data abstractions, such as Integer containers. Example final output for such a call is shown below.
 
+Command: `$MADARA_ROOT/bin/test_reasoning_throughput`
+```
+Average time taken per rule evaluation was:
+=========================================================================
+ KaRL: Simple Increments           		                  1067 ns
+ KaRL: Multiple Increments         		                   258 ns
+ KaRL: Simple Ternary Increments   		                  1140 ns
+ KaRL: Multiple Ternary Increments 		                   348 ns
+ KaRL: Compiled Simple Increments  		                   584 ns
+ KaRL: Compiled Multiple Inc       		                   250 ns
+ KaRL: Compiled Simple Tern Inc    		                   628 ns
+ KaRL: Compiled Multiple Tern Inc  		                   335 ns
+ KaRL: Compiled Single Assign      		                   544 ns
+ KaRL: Compiled Multiple Assign    		                   262 ns
+ KaRL: Extern Function Call        		                   426 ns
+ KaRL: Compiled Extern Inc Func    		                   637 ns
+ KaRL: Compiled Extern Multi Calls 		                   338 ns
+ KaRL: Looped Simple Increments    		                   555 ns
+ KaRL: Optimized Loop              		                     0 ns
+ KaRL: Looped Simple Ternary Inc   		                   608 ns
+ KaRL: Looped Multiple Ternary Inc 		                   619 ns
+ KaRL: Get Variable Reference      		                   214 ns
+ KaRL: Get Expanded Reference      		                  2177 ns
+ KaRL: Normal Set Operation        		                   564 ns
+ KaRL: Variable Reference Set      		                   353 ns
+ KaRL: Variables Inc Var Ref       		                   574 ns
+ KaRL container: Assignment        		                    97 ns
+ KaRL container: Increments        		                   138 ns
+ KaRL staged container: Assignment 		                     0 ns
+ KaRL staged container: Increments 		                     0 ns
+ C++: Optimized Assignments        		                     4 ns
+ C++: Optimized Increments         		                     0 ns
+ C++: Optimized Ternary Increments 		                     0 ns
+ C++: Virtual Increments           		                    13 ns
+ C++: Volatile Assignments         		                     3 ns
+ C++: Volatile Increments          		                     1 ns
+ C++: Volatile Ternary Increments  		                     1 ns
+ C++: STL Atomic Increments        		                     5 ns
+ C++: STL Recursive Increments     		                    35 ns
+ C++: STL Mutex Increments         		                    28 ns
+=========================================================================
+
+
+Hertz for each test with 100000 iterations * 10 tests was:
+=========================================================================
+ KaRL: Simple Increments           		               936.76 khz
+ KaRL: Multiple Increments         		                 3.86 mhz
+ KaRL: Simple Ternary Increments   		               877.13 khz
+ KaRL: Multiple Ternary Increments 		                 2.87 mhz
+ KaRL: Compiled Simple Increments  		                 1.71 mhz
+ KaRL: Compiled Multiple Inc       		                 3.99 mhz
+ KaRL: Compiled Simple Tern Inc    		                 1.59 mhz
+ KaRL: Compiled Multiple Tern Inc  		                 2.98 mhz
+ KaRL: Compiled Single Assign      		                 1.84 mhz
+ KaRL: Compiled Multiple Assign    		                 3.81 mhz
+ KaRL: Extern Function Call        		                 2.35 mhz
+ KaRL: Compiled Extern Inc Func    		                 1.57 mhz
+ KaRL: Compiled Extern Multi Calls 		                 2.95 mhz
+ KaRL: Looped Simple Increments    		                 1.80 mhz
+ KaRL: Optimized Loop              		                53.68 ghz
+ KaRL: Looped Simple Ternary Inc   		                 1.64 mhz
+ KaRL: Looped Multiple Ternary Inc 		                 1.61 mhz
+ KaRL: Get Variable Reference      		                 4.66 mhz
+ KaRL: Get Expanded Reference      		               459.30 khz
+ KaRL: Normal Set Operation        		                 1.77 mhz
+ KaRL: Variable Reference Set      		                 2.83 mhz
+ KaRL: Variables Inc Var Ref       		                 1.74 mhz
+ KaRL container: Assignment        		                10.27 mhz
+ KaRL container: Increments        		                 7.21 mhz
+ KaRL staged container: Assignment 		                 2.38 ghz
+ KaRL staged container: Increments 		                 2.89 ghz
+ C++: Optimized Assignments        		               219.30 mhz
+ C++: Optimized Increments         		                 2.24 ghz
+ C++: Optimized Ternary Increments 		                 3.11 ghz
+ C++: Virtual Increments           		                71.51 mhz
+ C++: Volatile Assignments         		               328.91 mhz
+ C++: Volatile Increments          		               579.30 mhz
+ C++: Volatile Ternary Increments  		               561.99 mhz
+ C++: STL Atomic Increments        		               167.39 mhz
+ C++: STL Recursive Increments     		                28.44 mhz
+ C++: STL Mutex Increments         		                34.71 mhz
+```
+
+**Takeaway**: Intrahost Multi-threading performance can be in the megahertz (1M+ operations per second), and can even be this high when accessing data with the `shared_ptr` system for large data structures. Multi-threading is the best possible way to hit throughput and latency needs in mission-critical systems. 
+
 ***
 
 ## Intrahost network_profiler

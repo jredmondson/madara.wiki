@@ -148,7 +148,7 @@ The `$MADARA_ROOT/bin/network_profiler` tool can be used for testing most suppor
 
 To run `network_profiler` on the same host for intrahost tests, open two terminals and launch the tool in each window. At least one `network_profiler` should be id 0 (`-i 0`, which is the publisher and default id), and at least one `network_profiler` should be not zero (e.g., `i 1`, which is a subscriber). The publisher will publish data of a user-specified size and frequency (default is to publish as fast as possible). The subscriber will receive data and post latency and throughput information for the configured QoS. This tool is very valuable to understand performance.
 
-Below are some example runs on an Ubuntu 16.04 dedicated host OS for intrahost testing.
+Below are some example runs on an Ubuntu 16.04 dedicated host OS for intrahost testing. All of these tests are blasting tests with an uncontrolled loop that publishes as fast as possible, which tend to overwhelm OS mechanisms. We'll show some controlled publish tests with larger data sizes on another wiki.
 
 ***
 
@@ -160,17 +160,20 @@ Receiving for 60 s on UDP Multicast transport
 Test: SUCCESS
 Settings:
   Transport type: UDP Multicast
+  Buffer size: 1000000 B
+  Hosts: 
+    239.255.0.1:4150
   Data size: 128 B
   Test time: 60 s
 Latency:
-  Min: 5586 ns
-  Avg: 19676 ns
-  Max: 880765 ns
+  Min: 5596 ns
+  Avg: 11075 ns
+  Max: 774445 ns
 Throughput:
-  Messages received: 2392105
-  Message rate: 39868.4 packets/s
-  Data received: 306189440 B
-  Data rate: 5.10316e+06 B/s
+  Messages received: 575714
+  Message rate: 9595.23 packets/s
+  Data received: 73691392 B
+  Data rate: 1.22819e+06 B/s
 ```
 
 ***
@@ -183,17 +186,20 @@ Receiving for 60 s on UDP Multicast transport
 Test: SUCCESS
 Settings:
   Transport type: UDP Multicast
+  Buffer size: 1000000 B
+  Hosts: 
+    239.255.0.1:4150
   Data size: 64000 B
   Test time: 60 s
 Latency:
-  Min: 50287 ns
-  Avg: 146411 ns
-  Max: 873667 ns
+  Min: 95092 ns
+  Avg: 155792 ns
+  Max: 577476 ns
 Throughput:
-  Messages received: 49110
-  Message rate: 818.5 packets/s
-  Data received: 3143040000 B
-  Data rate: 5.2384e+07 B/s
+  Messages received: 258
+  Message rate: 4.3 packets/s
+  Data received: 16512000 B
+  Data rate: 275200 B/s
 ```
 
 ***
@@ -216,23 +222,11 @@ Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 -q 50000000` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
 ```
 Receiving for 60 s on UDP Multicast transport
-Test: SUCCESS
-Settings:
-  Transport type: UDP Multicast
-  Data size: 500000 B
-  Test time: 60 s
-Latency:
-  Min: 4693015 ns
-  Avg: 12484017 ns
-  Max: 24725457 ns
-Throughput:
-  Messages received: 4662
-  Message rate: 77.7 packets/s
-  Data received: 2331000000 B
-  Data rate: 3.885e+07 B/s
-
+Subscriber received no data.
+Test: FAIL.
 ```
 
+**Note**: Multicast is especially susceptible to failures in uncontrolled blasting tests. To get the most out of it, you really have to control your publication loop (i.e., you have to slow down the loop).
 
 ***
 
@@ -240,21 +234,24 @@ Throughput:
 Publisher: `$MADARA_ROOT/bin/network_profiler -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -u 127.0.0.1:30001`
 ```
-Receiving for 60 s on UDP transport
 Test: SUCCESS
 Settings:
   Transport type: UDP
+  Buffer size: 1000000 B
+  Hosts: 
+    127.0.0.1:30001
+    127.0.0.1:30000
   Data size: 128 B
   Test time: 60 s
 Latency:
-  Min: 5353 ns
-  Avg: 872228 ns
-  Max: 3367879 ns
+  Min: 5381 ns
+  Avg: 697858 ns
+  Max: 3428485 ns
 Throughput:
-  Messages received: 9417890
-  Message rate: 156965 packets/s
-  Data received: 1205489920 B
-  Data rate: 2.00915e+07 B/s
+  Messages received: 9085170
+  Message rate: 151420 packets/s
+  Data received: 1162901760 B
+  Data rate: 1.93817e+07 B/s
 ```
 
 ***
@@ -263,23 +260,24 @@ Throughput:
 Publisher: `$MADARA_ROOT/bin/network_profiler -s 64000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -u 127.0.0.1:30001`
 ```
-Receiving for 60 s on UDP transport
 Test: SUCCESS
 Settings:
   Transport type: UDP
+  Buffer size: 1000000 B
+  Hosts: 
+    127.0.0.1:30001
+    127.0.0.1:30000
   Data size: 64000 B
   Test time: 60 s
 Latency:
-  Min: 36171 ns
-  Avg: 153123 ns
-  Max: 1124442 ns
+  Min: 36468 ns
+  Avg: 156824 ns
+  Max: 1010158 ns
 Throughput:
-  Messages received: 1800516
-  Message rate: 30008.6 packets/s
-  Data received: 115233024000 B
-  Data rate: 1.92055e+09 B/s
-
-
+  Messages received: 1746246
+  Message rate: 29104.1 packets/s
+  Data received: 111759744000 B
+  Data rate: 1.86266e+09 B/s
 ```
 
 ***
@@ -292,19 +290,21 @@ Receiving for 60 s on UDP transport
 Test: SUCCESS
 Settings:
   Transport type: UDP
+  Buffer size: 1000000 B
+  Hosts: 
+    127.0.0.1:30001
+    127.0.0.1:30000
   Data size: 500000 B
   Test time: 60 s
 Latency:
-  Min: 183101 ns
-  Avg: 282962 ns
-  Max: 863708 ns
+  Min: 183187 ns
+  Avg: 294327 ns
+  Max: 820721 ns
 Throughput:
-  Messages received: 267621
-  Message rate: 4460.35 packets/s
-  Data received: 133810500000 B
-  Data rate: 2.23018e+09 B/s
-
-
+  Messages received: 253591
+  Message rate: 4226.52 packets/s
+  Data received: 126795500000 B
+  Data rate: 2.11326e+09 B/s
 ```
 
 ***
@@ -317,111 +317,129 @@ Receiving for 60 s on UDP transport
 Test: SUCCESS
 Settings:
   Transport type: UDP
+  Buffer size: 50000000 B
+  Hosts: 
+    127.0.0.1:30001
+    127.0.0.1:30000
   Data size: 500000 B
   Test time: 60 s
 Latency:
-  Min: 184327 ns
-  Avg: 292714 ns
-  Max: 810309 ns
+  Min: 183872 ns
+  Avg: 298409 ns
+  Max: 1111223 ns
 Throughput:
-  Messages received: 253207
-  Message rate: 4220.12 packets/s
-  Data received: 126603500000 B
-  Data rate: 2.11006e+09 B/s
+  Messages received: 252466
+  Message rate: 4207.77 packets/s
+  Data received: 126233000000 B
+  Data rate: 2.10388e+09 B/s
 
 ```
-
 
 ***
 
 ### Intrahost ZeroMQ TCP Performance Small
-Publisher: `$MADARA_ROOT/bin/network_profiler --zmq ipc:///tmp/network_profiler_0_0 --zmq ipc:///tmp/network_profiler_0_1` \
-Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 --zmq ipc:///tmp/network_profiler_0_1 --zmq ipc:///tmp/network_profiler_0_0`
+Publisher: `$MADARA_ROOT/bin/network_profiler --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
-Receiving for 60 s on 0MQ transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 1000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
   Data size: 128 B
   Test time: 60 s
 Latency:
-  Min: 190909 ns
-  Avg: 5656424 ns
-  Max: 12335760 ns
+  Min: 273699 ns
+  Avg: 49443721 ns
+  Max: 92948113 ns
 Throughput:
-  Messages received: 15594000
-  Message rate: 259900 packets/s
-  Data received: 1996032000 B
-  Data rate: 3.32672e+07 B/s
+  Messages received: 14806581
+  Message rate: 246776 packets/s
+  Data received: 1895242368 B
+  Data rate: 3.15874e+07 B/s
 ```
 
 ***
 
 ### Intrahost ZeroMQ TCP Performance Medium (64KB)
-Publisher: `$MADARA_ROOT/bin/network_profiler -s 64000 --zmq ipc:///tmp/network_profiler_1_0 --zmq ipc:///tmp/network_profiler_1_1` \
-Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 --zmq ipc:///tmp/network_profiler_1_1 --zmq ipc:///tmp/network_profiler_1_0`
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 64000 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
 Receiving for 60 s on 0MQ transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 1000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
   Data size: 64000 B
   Test time: 60 s
 Latency:
-  Min: 169837 ns
-  Avg: 12425523 ns
-  Max: 29418164 ns
+  Min: 182407 ns
+  Avg: 13598448 ns
+  Max: 32058180 ns
 Throughput:
-  Messages received: 3170000
-  Message rate: 52833.3 packets/s
-  Data received: 202880000000 B
-  Data rate: 3.38133e+09 B/s
+  Messages received: 3028500
+  Message rate: 50475 packets/s
+  Data received: 193824000000 B
+  Data rate: 3.2304e+09 B/s
 ```
 
 ***
 
 ### Intrahost ZeroMQ TCP Performance Large (500KB)
-Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 --zmq ipc:///tmp/network_profiler_2_0 --zmq ipc:///tmp/network_profiler_2_1` \
-Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 --zmq ipc:///tmp/network_profiler_2_1 --zmq ipc:///tmp/network_profiler_2_0`
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
 Receiving for 60 s on UDP transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 1000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
   Data size: 500000 B
   Test time: 60 s
 Latency:
-  Min: 196656 ns
-  Avg: 49504619 ns
-  Max: 118398998 ns
+  Min: 192157 ns
+  Avg: 76076730 ns
+  Max: 190742858 ns
 Throughput:
-  Messages received: 691040
-  Message rate: 11517.3 packets/s
-  Data received: 345520000000 B
-  Data rate: 5.75867e+09 B/s
+  Messages received: 472732
+  Message rate: 7878.87 packets/s
+  Data received: 236366000000 B
+  Data rate: 3.93943e+09 B/s
 ```
 
 ***
 
 ### Intrahost ZeroMQ TCP Performance Large (500KB) Deep (50MB buffer)
-Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 -q 50000000 --zmq ipc:///tmp/network_profiler_3_0 --zmq ipc:///tmp/network_profiler_3_1` \
-Subscriber: `$MADARA_ROOT/bin/network_profiler -q 50000000 -i 1 --zmq ipc:///tmp/network_profiler_3_1 --zmq ipc:///tmp/network_profiler_3_0`
+Publisher: `$MADARA_ROOT/bin/network_profiler -s 500000 -q 50000000 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -q 50000000 -i 1 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
 Receiving for 60 s on 0MQ transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
   Data size: 500000 B
   Test time: 60 s
 Latency:
-  Min: 199942 ns
-  Avg: 60923178 ns
-  Max: 107387418 ns
+  Min: 286858 ns
+  Avg: 73344231 ns
+  Max: 206109556 ns
 Throughput:
-  Messages received: 684496
-  Message rate: 11408.3 packets/s
-  Data received: 342248000000 B
-  Data rate: 5.70413e+09 B/s
+  Messages received: 493678
+  Message rate: 8227.97 packets/s
+  Data received: 246839000000 B
+  Data rate: 4.11398e+09 B/s
 ```
 
 
@@ -435,17 +453,21 @@ Receiving for 60 s on 0MQ transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 1000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_0_1
+    ipc:///tmp/network_profiler_0_0
   Data size: 128 B
   Test time: 60 s
 Latency:
-  Min: 190909 ns
-  Avg: 5656424 ns
-  Max: 12335760 ns
+  Min: 140928 ns
+  Avg: 5542036 ns
+  Max: 12139278 ns
 Throughput:
-  Messages received: 15594000
-  Message rate: 259900 packets/s
-  Data received: 1996032000 B
-  Data rate: 3.32672e+07 B/s
+  Messages received: 15918500
+  Message rate: 265308 packets/s
+  Data received: 2037568000 B
+  Data rate: 3.39595e+07 B/s
 ```
 
 ***
@@ -458,17 +480,21 @@ Receiving for 60 s on 0MQ transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 1000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_4_1
+    ipc:///tmp/network_profiler_4_0
   Data size: 64000 B
   Test time: 60 s
 Latency:
-  Min: 169837 ns
-  Avg: 12425523 ns
-  Max: 29418164 ns
+  Min: 174203 ns
+  Avg: 16401214 ns
+  Max: 51432756 ns
 Throughput:
-  Messages received: 3170000
-  Message rate: 52833.3 packets/s
-  Data received: 202880000000 B
-  Data rate: 3.38133e+09 B/s
+  Messages received: 2648355
+  Message rate: 44139.2 packets/s
+  Data received: 169494720000 B
+  Data rate: 2.82491e+09 B/s
 ```
 
 ***
@@ -481,17 +507,21 @@ Receiving for 60 s on UDP transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 1000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_5_1
+    ipc:///tmp/network_profiler_5_0
   Data size: 500000 B
   Test time: 60 s
 Latency:
-  Min: 196656 ns
-  Avg: 49504619 ns
-  Max: 118398998 ns
+  Min: 211384 ns
+  Avg: 111801275 ns
+  Max: 203103275 ns
 Throughput:
-  Messages received: 691040
-  Message rate: 11517.3 packets/s
-  Data received: 345520000000 B
-  Data rate: 5.75867e+09 B/s
+  Messages received: 387729
+  Message rate: 6462.15 packets/s
+  Data received: 193864500000 B
+  Data rate: 3.23108e+09 B/s
 ```
 
 ***
@@ -504,17 +534,21 @@ Receiving for 60 s on 0MQ transport
 Test: SUCCESS
 Settings:
   Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_6_1
+    ipc:///tmp/network_profiler_6_0
   Data size: 500000 B
   Test time: 60 s
 Latency:
-  Min: 199942 ns
-  Avg: 60923178 ns
-  Max: 107387418 ns
+  Min: 180383 ns
+  Avg: 100392935 ns
+  Max: 214295423 ns
 Throughput:
-  Messages received: 684496
-  Message rate: 11408.3 packets/s
-  Data received: 342248000000 B
-  Data rate: 5.70413e+09 B/s
+  Messages received: 431500
+  Message rate: 7191.67 packets/s
+  Data received: 215750000000 B
+  Data rate: 3.59583e+09 B/s
 ```
 
 ## Intrahost Summary

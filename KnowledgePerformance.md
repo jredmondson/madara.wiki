@@ -552,6 +552,145 @@ Throughput:
   Data rate: 3.59583e+09 B/s
 ```
 
+***
+
+## Intrahost Variable Scaling
+
+The `$MADARA_ROOT/bin/network_profiler` tool can also be used to scale the number of variables to gauge the impact of scaling variables from 1 to N. This is important for helping developers determine the cost of martialing/demartialing and variable lookups in the readthreads of transports, which block the KB and hamper the efficiency of the transport in transferring large blocks of data.
+
+***
+
+### Intrahost Multicast 500KB Deep 10 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
+```
+Receiving for 60 s on UDP Multicast transport
+
+```
+
+***
+
+### Intrahost Multicast 500KB Deep 100 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
+```
+```
+
+***
+
+### Intrahost Multicast 500KB Deep 1000 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
+```
+```
+
+***
+
+### Intrahost Multicast 500KB Deep 100 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
+```
+```
+
+***
+
+### Intrahost Unicast 500KB Deep 10 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost Unicast 500KB Deep 100 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost Unicast 500KB Deep 1000 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost Unicast 500KB Deep 10000 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost ZeroMQ TCP 500KB Deep 10 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost ZeroMQ TCP 500KB Deep 100 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost ZeroMQ TCP 500KB Deep 1000 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost ZeroMQ TCP 500KB Deep 10000 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
+```
+```
+
+***
+
+### Intrahost ZeroMQ IPC 500KB Deep 10 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
+```
+```
+
+***
+
+### Intrahost ZeroMQ IPC 500KB Deep 100 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
+```
+```
+
+***
+
+### Intrahost ZeroMQ IPC 500KB Deep 1000 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
+```
+```
+
+***
+
+### Intrahost ZeroMQ IPC 500KB Deep 10000 Vars
+Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
+Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
+```
+```
+
+
+***
+
 ## Intrahost Summary
 
 * Both UDP unicast and multicast can be used for intraprocess communication, but unicast tends to be better latency and throughput due to the copy cost of multicast as implemented by the operating system

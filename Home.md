@@ -8,8 +8,7 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 [API Docs](http://madara.readthedocs.io/)
 
 **C++ Programming Guide**:\
-[Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing)
-
+[Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance)
 
 ***
 
@@ -17,10 +16,10 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 [API Docs](https://www.javadoc.io/doc/ai.madara/madara)
 
 **Java Programming Guide**\
-[Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
+[Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads) | [Knowledge Performance](KnowledgePerformance)
 
 ***
 
 # Python
 **Python Programming Guide**\
-[Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport)
+[Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport) | [Knowledge Performance](KnowledgePerformance)

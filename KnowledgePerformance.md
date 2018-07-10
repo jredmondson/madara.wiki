@@ -66,6 +66,7 @@ Table of Contents
 
 * For intrahost performance, try to just use the same knowledge base between threads. The performance is orders of magnitude faster than using a network transport between processes on the operating system. This is true for all operating systems and architectures
 * For multi-process performance, the smaller the data packets, the more messages that can be transferred reliably between knowledge bases
+* For multi-process performance, the fewer variables, the higher the throughput and lower the latency. Variables sent over the network have to be martialed/demartialed and also require string-based lookups in the KB on the read thread side
 * Quality-of-service settings like TransportSettings::queue_length (the buffer size for the OS and transport layer to use) can be extremely important to performance. If possible, always try to use a queue_length that is big enough to hold at least 1s of max expected data throughput and possibly 5-10s if you want maximum throughput and reliability
 
 ***

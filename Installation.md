@@ -19,6 +19,8 @@ It is highly recommended that for Ubuntu Linux, you use the [GAMS Linux build sc
 
 We can potentially update this Wiki to advise how to do this by hand, but right now, we advise building MADARA using the GAMS build scripts.
 
+To get a list of all features that can be enabled in the build script, pass `help` as an option.
+
 ***
 
 # Mac
@@ -26,6 +28,8 @@ We can potentially update this Wiki to advise how to do this by hand, but right 
 It is highly recommended that for Mac, you use the [GAMS Mac build scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts). They have been designed to make MADARA installation on Mac as easy as possible. For instance, if you download and use the GAMS scripts, you can essentially build all of MADARA with the following (after installing Homebrew on Mac):
 
 `$GAMS_ROOT/scripts/mac/base_build.sh prereqs madara`
+
+To get a list of all features that can be enabled in the build script, pass `help` as an option.
 
 ***
 

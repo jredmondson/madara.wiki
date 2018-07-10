@@ -8,6 +8,7 @@ Table of Contents
 =================
 
    * [Introduction](#introduction)
+   * [Table of Contents](#table-of-contents)
    * [TLDR Summary](#tldr-summary)
    * [Intrahost Performance](#intrahost-performance)
       * [test_reasoning_throughput](#test_reasoning_throughput)

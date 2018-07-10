@@ -590,7 +590,24 @@ Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-v
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
 ```
 Receiving for 60 s on UDP Multicast transport
-
+Test: SUCCESS
+Settings:
+  Transport type: UDP Multicast
+  Buffer size: 50000000 B
+  Hosts: 
+    239.255.0.1:4150
+  Data size: 50000 B
+  Test time: 60 s
+  Num vars: 10
+Latency:
+  Min: 285442 ns
+  Avg: 444743 ns
+  Max: 1141665 ns
+Throughput:
+  Messages received: 70924
+  Message rate: 1182.07 packets/s
+  Data received: 354620000000 B
+  Data rate: 5.91033e+08 B/s
 ```
 
 ***
@@ -599,6 +616,24 @@ Receiving for 60 s on UDP Multicast transport
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: UDP Multicast
+  Buffer size: 50000000 B
+  Hosts: 
+    239.255.0.1:4150
+  Data size: 5000 B
+  Test time: 60 s
+  Num vars: 100
+Latency:
+  Min: 290266 ns
+  Avg: 490969 ns
+  Max: 1247459 ns
+Throughput:
+  Messages received: 33329
+  Message rate: 555.483 packets/s
+  Data received: 1666450000000 B
+  Data rate: 2.77742e+08 B/s
 ```
 
 ***
@@ -607,14 +642,50 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: UDP Multicast
+  Buffer size: 50000000 B
+  Hosts: 
+    239.255.0.1:4150
+  Data size: 500 B
+  Test time: 60 s
+  Num vars: 1000
+Latency:
+  Min: 371605 ns
+  Avg: 503778 ns
+  Max: 1122374 ns
+Throughput:
+  Messages received: 9311
+  Message rate: 155.183 packets/s
+  Data received: 4655500000000 B
+  Data rate: 7.75917e+07 B/s
 ```
 
 ***
 
-### Intrahost Multicast 500KB Deep 100 Vars
+### Intrahost Multicast 500KB Deep 10000 Vars
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: UDP Multicast
+  Buffer size: 50000000 B
+  Hosts: 
+    239.255.0.1:4150
+  Data size: 50 B
+  Test time: 60 s
+  Num vars: 10000
+Latency:
+  Min: 1404724 ns
+  Avg: 1710724 ns
+  Max: 2569736 ns
+Throughput:
+  Messages received: 803
+  Message rate: 13.3833 packets/s
+  Data received: 4015000000000 B
+  Data rate: 6.69167e+06 B/s
 ```
 
 ***
@@ -623,6 +694,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000`
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: UDP
+  Buffer size: 50000000 B
+  Hosts: 
+    127.0.0.1:30001
+    127.0.0.1:30000
+  Data size: 50000 B
+  Test time: 60 s
+  Num vars: 10
+Latency:
+  Min: 186889 ns
+  Avg: 290140 ns
+  Max: 692224 ns
+Throughput:
+  Messages received: 252177
+  Message rate: 4202.95 packets/s
+  Data received: 1260885000000 B
+  Data rate: 2.10148e+09 B/s
 ```
 
 ***
@@ -631,6 +721,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:300
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: UDP
+  Buffer size: 50000000 B
+  Hosts: 
+    127.0.0.1:30001
+    127.0.0.1:30000
+  Data size: 5000 B
+  Test time: 60 s
+  Num vars: 100 s
+Latency:
+  Min: 191613 ns
+  Avg: 309134 ns
+  Max: 607367 ns
+Throughput:
+  Messages received: 111096
+  Message rate: 1851.6 packets/s
+  Data received: 5554800000000 B
+  Data rate: 9.258e+08 B/s
 ```
 
 ***
@@ -639,6 +748,8 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:300
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
 ```
+Subscriber received no data.
+Test: FAIL.
 ```
 
 ***
@@ -647,6 +758,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:300
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000 -u 127.0.0.1:30000 -u 127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:30001 -u 127.0.0.1:30000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: UDP
+  Buffer size: 50000000 B
+  Hosts: 
+    127.0.0.1:30001
+    127.0.0.1:30000
+  Data size: 50 B
+  Test time: 60 s
+  Num vars: 10000 s
+Latency:
+  Min: 1263935 ns
+  Avg: 1349646 ns
+  Max: 2012156 ns
+Throughput:
+  Messages received: 1737
+  Message rate: 28.95 packets/s
+  Data received: 8685000000000 B
+  Data rate: 1.4475e+07 B/s
 ```
 
 ***
@@ -655,6 +785,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 -u 127.0.0.1:300
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
+  Data size: 50000 B
+  Test time: 60 s
+  Num vars: 10
+Latency:
+  Min: 445213 ns
+  Avg: 63617023 ns
+  Max: 122933905 ns
+Throughput:
+  Messages received: 556500
+  Message rate: 9275 packets/s
+  Data received: 2782500000000 B
+  Data rate: 4.6375e+09 B/s
 ```
 
 ***
@@ -663,6 +812,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
+  Data size: 5000 B
+  Test time: 60 s
+  Num vars: 100
+Latency:
+  Min: 1002983 ns
+  Avg: 380304991 ns
+  Max: 470933118 ns
+Throughput:
+  Messages received: 226875
+  Message rate: 3781.25 packets/s
+  Data received: 11343750000000 B
+  Data rate: 1.89062e+09 B/s
 ```
 
 ***
@@ -671,6 +839,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
+  Data size: 500 B
+  Test time: 60 s
+  Num vars: 1000
+Latency:
+  Min: 1037863 ns
+  Avg: 2879933181 ns
+  Max: 3319101269 ns
+Throughput:
+  Messages received: 31688
+  Message rate: 528.133 packets/s
+  Data received: 15844000000000 B
+  Data rate: 2.64067e+08 B/s
 ```
 
 ***
@@ -679,6 +866,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000 --zmq tcp://127.0.0.1:30000 --zmq tcp://127.0.0.1:30001` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.0.0.1:30001 --zmq tcp://127.0.0.1:30000`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    tcp://127.0.0.1:30001
+    tcp://127.0.0.1:30000
+  Data size: 50 B
+  Test time: 60 s
+  Num vars: 10000
+Latency:
+  Min: 2035759 ns
+  Avg: 13986589102 ns
+  Max: 27250886271 ns
+Throughput:
+  Messages received: 2948
+  Message rate: 49.1333 packets/s
+  Data received: 14740000000000 B
+  Data rate: 2.45667e+07 B/s
 ```
 
 ***
@@ -687,6 +893,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq tcp://127.
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_6_1
+    ipc:///tmp/network_profiler_6_0
+  Data size: 50000 B
+  Test time: 60 s
+  Num vars: 10
+Latency:
+  Min: 260138 ns
+  Avg: 113840255 ns
+  Max: 172763845 ns
+Throughput:
+  Messages received: 580223
+  Message rate: 9670.38 packets/s
+  Data received: 2901115000000 B
+  Data rate: 4.83519e+09 B/s
 ```
 
 ***
@@ -695,6 +920,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 100 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_6_1
+    ipc:///tmp/network_profiler_6_0
+  Data size: 5000 B
+  Test time: 60 s
+  Num vars: 100
+Latency:
+  Min: 2743284 ns
+  Avg: 381107080 ns
+  Max: 478065306 ns
+Throughput:
+  Messages received: 231005
+  Message rate: 3850.08 packets/s
+  Data received: 11550250000000 B
+  Data rate: 1.92504e+09 B/s
 ```
 
 ***
@@ -703,6 +947,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 1000 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_6_1
+    ipc:///tmp/network_profiler_6_0
+  Data size: 500 B
+  Test time: 60 s
+  Num vars: 1000
+Latency:
+  Min: 1199247 ns
+  Avg: 2826985827 ns
+  Max: 3229973013 ns
+Throughput:
+  Messages received: 32322
+  Message rate: 538.7 packets/s
+  Data received: 16161000000000 B
+  Data rate: 2.6935e+08 B/s
 ```
 
 ***
@@ -711,6 +974,25 @@ Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp
 Publisher: `$MADARA_ROOT/bin/network_profiler -i 0 -s 500000 -q 50000000 --num-vars 10000 --zmq ipc:///tmp/network_profiler_6_0 --zmq ipc:///tmp/network_profiler_6_1` \
 Subscriber: `$MADARA_ROOT/bin/network_profiler -i 1 -q 50000000 --zmq ipc:///tmp/network_profiler_6_1 --zmq ipc:///tmp/network_profiler_6_0`
 ```
+Test: SUCCESS
+Settings:
+  Transport type: 0MQ
+  Buffer size: 50000000 B
+  Hosts: 
+    ipc:///tmp/network_profiler_6_1
+    ipc:///tmp/network_profiler_6_0
+  Data size: 50 B
+  Test time: 60 s
+  Num vars: 10000
+Latency:
+  Min: 2328978 ns
+  Avg: 13400824676 ns
+  Max: 26612199414 ns
+Throughput:
+  Messages received: 2980
+  Message rate: 49.6667 packets/s
+  Data received: 14900000000000 B
+  Data rate: 2.48333e+07 B/s
 ```
 
 

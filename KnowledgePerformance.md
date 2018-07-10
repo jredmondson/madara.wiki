@@ -58,83 +58,84 @@ Command: `$MADARA_ROOT/bin/test_reasoning_throughput`
 ```
 Average time taken per rule evaluation was:
 =========================================================================
- KaRL: Simple Increments           		                  1067 ns
- KaRL: Multiple Increments         		                   258 ns
- KaRL: Simple Ternary Increments   		                  1140 ns
- KaRL: Multiple Ternary Increments 		                   348 ns
- KaRL: Compiled Simple Increments  		                   584 ns
- KaRL: Compiled Multiple Inc       		                   250 ns
- KaRL: Compiled Simple Tern Inc    		                   628 ns
- KaRL: Compiled Multiple Tern Inc  		                   335 ns
- KaRL: Compiled Single Assign      		                   544 ns
- KaRL: Compiled Multiple Assign    		                   262 ns
- KaRL: Extern Function Call        		                   426 ns
- KaRL: Compiled Extern Inc Func    		                   637 ns
- KaRL: Compiled Extern Multi Calls 		                   338 ns
- KaRL: Looped Simple Increments    		                   555 ns
+ KaRL: Simple Increments           		                   348 ns
+ KaRL: Multiple Increments         		                    84 ns
+ KaRL: Simple Ternary Increments   		                   381 ns
+ KaRL: Multiple Ternary Increments 		                   110 ns
+ KaRL: Compiled Simple Increments  		                   207 ns
+ KaRL: Compiled Multiple Inc       		                    80 ns
+ KaRL: Compiled Simple Tern Inc    		                   224 ns
+ KaRL: Compiled Multiple Tern Inc  		                   103 ns
+ KaRL: Compiled Single Assign      		                   195 ns
+ KaRL: Compiled Multiple Assign    		                    81 ns
+ KaRL: Extern Function Call        		                   158 ns
+ KaRL: Compiled Extern Inc Func    		                   234 ns
+ KaRL: Compiled Extern Multi Calls 		                   105 ns
+ KaRL: Looped Simple Increments    		                   185 ns
  KaRL: Optimized Loop              		                     0 ns
- KaRL: Looped Simple Ternary Inc   		                   608 ns
- KaRL: Looped Multiple Ternary Inc 		                   619 ns
- KaRL: Get Variable Reference      		                   214 ns
- KaRL: Get Expanded Reference      		                  2177 ns
- KaRL: Normal Set Operation        		                   564 ns
- KaRL: Variable Reference Set      		                   353 ns
- KaRL: Variables Inc Var Ref       		                   574 ns
- KaRL container: Assignment        		                    97 ns
- KaRL container: Increments        		                   138 ns
+ KaRL: Looped Simple Ternary Inc   		                   196 ns
+ KaRL: Looped Multiple Ternary Inc 		                   197 ns
+ KaRL: Get Variable Reference      		                    54 ns
+ KaRL: Get Expanded Reference      		                   640 ns
+ KaRL: Normal Set Operation        		                   200 ns
+ KaRL: Variable Reference Set      		                   145 ns
+ KaRL: Variables Inc Var Ref       		                   208 ns
+ KaRL container: Assignment        		                    51 ns
+ KaRL container: Increments        		                    62 ns
  KaRL staged container: Assignment 		                     0 ns
  KaRL staged container: Increments 		                     0 ns
- C++: Optimized Assignments        		                     4 ns
+ C++: Optimized Assignments        		                     1 ns
  C++: Optimized Increments         		                     0 ns
  C++: Optimized Ternary Increments 		                     0 ns
- C++: Virtual Increments           		                    13 ns
- C++: Volatile Assignments         		                     3 ns
+ C++: Virtual Increments           		                     2 ns
+ C++: Volatile Assignments         		                     0 ns
  C++: Volatile Increments          		                     1 ns
  C++: Volatile Ternary Increments  		                     1 ns
- C++: STL Atomic Increments        		                     5 ns
- C++: STL Recursive Increments     		                    35 ns
- C++: STL Mutex Increments         		                    28 ns
+ C++: STL Atomic Increments        		                     6 ns
+ C++: STL Recursive Increments     		                    21 ns
+ C++: STL Mutex Increments         		                    20 ns
 =========================================================================
 
 
 Hertz for each test with 100000 iterations * 10 tests was:
 =========================================================================
- KaRL: Simple Increments           		               936.76 khz
- KaRL: Multiple Increments         		                 3.86 mhz
- KaRL: Simple Ternary Increments   		               877.13 khz
- KaRL: Multiple Ternary Increments 		                 2.87 mhz
- KaRL: Compiled Simple Increments  		                 1.71 mhz
- KaRL: Compiled Multiple Inc       		                 3.99 mhz
- KaRL: Compiled Simple Tern Inc    		                 1.59 mhz
- KaRL: Compiled Multiple Tern Inc  		                 2.98 mhz
- KaRL: Compiled Single Assign      		                 1.84 mhz
- KaRL: Compiled Multiple Assign    		                 3.81 mhz
- KaRL: Extern Function Call        		                 2.35 mhz
- KaRL: Compiled Extern Inc Func    		                 1.57 mhz
- KaRL: Compiled Extern Multi Calls 		                 2.95 mhz
- KaRL: Looped Simple Increments    		                 1.80 mhz
- KaRL: Optimized Loop              		                53.68 ghz
- KaRL: Looped Simple Ternary Inc   		                 1.64 mhz
- KaRL: Looped Multiple Ternary Inc 		                 1.61 mhz
- KaRL: Get Variable Reference      		                 4.66 mhz
- KaRL: Get Expanded Reference      		               459.30 khz
- KaRL: Normal Set Operation        		                 1.77 mhz
- KaRL: Variable Reference Set      		                 2.83 mhz
- KaRL: Variables Inc Var Ref       		                 1.74 mhz
- KaRL container: Assignment        		                10.27 mhz
- KaRL container: Increments        		                 7.21 mhz
- KaRL staged container: Assignment 		                 2.38 ghz
- KaRL staged container: Increments 		                 2.89 ghz
- C++: Optimized Assignments        		               219.30 mhz
- C++: Optimized Increments         		                 2.24 ghz
- C++: Optimized Ternary Increments 		                 3.11 ghz
- C++: Virtual Increments           		                71.51 mhz
- C++: Volatile Assignments         		               328.91 mhz
- C++: Volatile Increments          		               579.30 mhz
- C++: Volatile Ternary Increments  		               561.99 mhz
- C++: STL Atomic Increments        		               167.39 mhz
- C++: STL Recursive Increments     		                28.44 mhz
- C++: STL Mutex Increments         		                34.71 mhz
+ KaRL: Simple Increments           		                 2.87 mhz
+ KaRL: Multiple Increments         		                11.82 mhz
+ KaRL: Simple Ternary Increments   		                 2.62 mhz
+ KaRL: Multiple Ternary Increments 		                 9.07 mhz
+ KaRL: Compiled Simple Increments  		                 4.82 mhz
+ KaRL: Compiled Multiple Inc       		                12.45 mhz
+ KaRL: Compiled Simple Tern Inc    		                 4.45 mhz
+ KaRL: Compiled Multiple Tern Inc  		                 9.65 mhz
+ KaRL: Compiled Single Assign      		                 5.11 mhz
+ KaRL: Compiled Multiple Assign    		                12.28 mhz
+ KaRL: Extern Function Call        		                 6.29 mhz
+ KaRL: Compiled Extern Inc Func    		                 4.27 mhz
+ KaRL: Compiled Extern Multi Calls 		                 9.46 mhz
+ KaRL: Looped Simple Increments    		                 5.38 mhz
+ KaRL: Optimized Loop              		               109.77 ghz
+ KaRL: Looped Simple Ternary Inc   		                 5.10 mhz
+ KaRL: Looped Multiple Ternary Inc 		                 5.06 mhz
+ KaRL: Get Variable Reference      		                18.43 mhz
+ KaRL: Get Expanded Reference      		                 1.56 mhz
+ KaRL: Normal Set Operation        		                 4.98 mhz
+ KaRL: Variable Reference Set      		                 6.85 mhz
+ KaRL: Variables Inc Var Ref       		                 4.80 mhz
+ KaRL container: Assignment        		                19.28 mhz
+ KaRL container: Increments        		                15.89 mhz
+ KaRL staged container: Assignment 		                 2.77 ghz
+ KaRL staged container: Increments 		                 2.85 ghz
+ C++: Optimized Assignments        		               722.60 mhz
+ C++: Optimized Increments         		                 2.89 ghz
+ C++: Optimized Ternary Increments 		                 2.87 ghz
+ C++: Virtual Increments           		               411.79 mhz
+ C++: Volatile Assignments         		                 1.45 ghz
+ C++: Volatile Increments          		               527.58 mhz
+ C++: Volatile Ternary Increments  		               530.15 mhz
+ C++: STL Atomic Increments        		               160.61 mhz
+ C++: STL Recursive Increments     		                46.64 mhz
+ C++: STL Mutex Increments         		                48.18 mhz
+=========================================================================
 ```
 
 **Takeaway**: Intrahost Multi-threading performance can be in the megahertz (1M+ operations per second), and can even be this high when accessing data with the `shared_ptr` system for large data structures. Multi-threading is the best possible way to hit throughput and latency needs in mission-critical systems. 

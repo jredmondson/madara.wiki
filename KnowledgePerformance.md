@@ -33,7 +33,7 @@ Table of Contents
          * [Intrahost Multicast 500KB Deep 10 Vars](#intrahost-multicast-500kb-deep-10-vars)
          * [Intrahost Multicast 500KB Deep 100 Vars](#intrahost-multicast-500kb-deep-100-vars)
          * [Intrahost Multicast 500KB Deep 1000 Vars](#intrahost-multicast-500kb-deep-1000-vars)
-         * [Intrahost Multicast 500KB Deep 100 Vars](#intrahost-multicast-500kb-deep-100-vars-1)
+         * [Intrahost Multicast 500KB Deep 10000 Vars](#intrahost-multicast-500kb-deep-10000-vars-1)
          * [Intrahost Unicast 500KB Deep 10 Vars](#intrahost-unicast-500kb-deep-10-vars)
          * [Intrahost Unicast 500KB Deep 100 Vars](#intrahost-unicast-500kb-deep-100-vars)
          * [Intrahost Unicast 500KB Deep 1000 Vars](#intrahost-unicast-500kb-deep-1000-vars)

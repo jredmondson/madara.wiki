@@ -464,10 +464,10 @@ import ai.madara.knowledge.KnowledgeRecord;
 import ai.madara.knowledge.Variables;
 import ai.madara.knowledge.KnowledgeList;
 import ai.madara.knowledge.EvalSettings;
-import ai.madara.transport.filters.RecordFilter;
+import ai.madara.transport.filters.AggregateFilter;
 import java.util.StringBuffer;
 
-public class AddOrEraseId implements RecordFilter
+public class AddOrEraseId implements AggregateFilter
 {
   // Add an id if it doesn't exist. Strip id if it does.
   public KnowledgeRecord filter(Packet packet, TransportContext context, Variables variables)

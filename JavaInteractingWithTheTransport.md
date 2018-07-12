@@ -18,6 +18,13 @@ Table of Contents
    * [Table of Contents](#table-of-contents)
    * [Understanding the QoS Transport Settings class](#understanding-the-qos-transport-settings-class)
       * [1. Creating Networked Transports](#1-creating-networked-transports)
+         * [UDP Unicast Transport](#udp-unicast-transport)
+         * [UDP Registry Transport](#udp-registry-transport)
+         * [UDP Multicast Transport](#udp-multicast-transport)
+         * [UDP Broadcast Transport](#udp-broadcast-transport)
+         * [ZeroMQ TCP Transport](#zeromq-tcp-transport)
+         * [ZeroMQ IPC Transport](#zeromq-ipc-transport)
+         * [Open Splice DDS Transport](#open-splice-dds-transport)
       * [2. Rebroadcasting](#2-rebroadcasting)
       * [3. Basic bandwidth and deadline enforcement](#3-basic-bandwidth-and-deadline-enforcement)
          * [3.a. Bandwidth enforcement](#3a-bandwidth-enforcement)
@@ -46,7 +53,9 @@ Creating a networked transport in MADARA generally requires editing `QoS_Transpo
 
 UDP requires a hosts vector with the ip:port of the sender first (where we want to bind and how we want to be known to others in the originator field of messages) and all peers in the rest of the vector. Multicast requires a valid multicast ip and port in the first entry of the hosts vector. Similarly, broadcast requires a valid broadcast ip (for the subnet of your machine) and port in the first entry of the hosts vector.
 
-_Example of UDP transport constructor example_
+***
+
+### UDP Unicast Transport
 
 ~~~~~~
 import ai.madara.knowledge.KnowledgeBase;
@@ -66,7 +75,9 @@ KnowledgeBase knowledge = new KnowledgeBase("", settings);
 knowledge.evaluate("all_agents_ready = 1");
 ~~~~~~
 
-_Example of UDP registry transport constructor example_
+***
+
+### UDP Registry Transport
 
 UDP Registry is a special UDP transport that dynamically recognizes new and leaving hosts after deployment. To use the UDP Registry transport, you need to have a madara_registry running (located at $MADARA_ROOT/bin/madara_registry). This UDP registry should work over 3G, 4G, and from behind NATs as long as the NAT maintains the UDP host:port for the madara_registry binding.
 
@@ -97,7 +108,15 @@ KnowledgeBase knowledge = new KnowledgeBase("", settings);
 knowledge.evaluate("all_agents_ready = 1");
 ~~~~~~
 
-_Example of multicast transport constructor_ ([Multicast IP range](http://www.iana.org/assignments/multicast-addresses/multicast-addresses.xhtml))
+***
+
+### UDP Multicast Transport
+
+Multicast is a one-to-many or many-to-many transport protocol that allows hosts to subscribe to ips as topics. The multicast standard guarantees copies of all messages are delivered to each subscriber, if the connection/subscription is available. This allows for it be used in intrahost and interhost situations. 
+
+You can find the acceptable multicast IP range that you can use here:
+
+[Multicast IP range](http://www.iana.org/assignments/multicast-addresses/multicast-addresses.xhtml)
 
 ~~~~~~
 import ai.madara.knowledge.KnowledgeBase;
@@ -117,7 +136,11 @@ KnowledgeBase knowledge = new KnowledgeBase("agent1", settings);
 knowledge.evaluate("all_agents_ready = 1");
 ~~~~~~
 
-_Example of broadcast transport constructor_
+***
+
+### UDP Broadcast Transport
+
+Broadcast is a one-to-many or many-to-many transport protocol that allows hosts to signal all hosts on an IP subnet of UDP datagrams. UDP broadcast does not guarantee that all agents on a host get a copy of UDP datagrams sent to the broadcast IP. Instead, the first subscriber takes the message from the OS, and the message is deleted. This means broadcast is not ideal for intrahost communication amongst co-located processes. It is still very useful for interhost communication between two hosts/systems and is widely supported on most routers.
 
 ~~~~~~
 import ai.madara.knowledge.KnowledgeBase;
@@ -137,6 +160,56 @@ KnowledgeBase knowledge = new KnowledgeBase("", settings);
 knowledge.evaluate("all_agents_ready = 1");
 }
 ~~~~~~
+
+***
+
+### ZeroMQ TCP Transport
+
+ZeroMQ is a transport maintained by the open source community for high-performance, low-latency, highly-connected applications. It is especially high performance on intrahost communication, and tends to be at least as fast as IPC mechanisms for communication between colocated processes on the same machine. ZeroMQ is not really meant for outdoor, edge environments and was really created for applications like stock exchanges where communication is highly available.
+
+~~~~~~
+import ai.madara.knowledge.KnowledgeBase;
+import ai.madara.transport.QoSTransportSettings;
+import ai.madara.transport.TransportType;
+
+//Create transport settings for a multicast transport
+QoSTransportSettings settings = new QoSTransportSettings ();
+settings.setHosts(new String[]{"tcp://127.0.0.1:30001", "tcp://127.0.0.1:30000"});
+settings.setType(TransportType.BROADCAST_TRANSPORT);
+
+//create a knowledge base with the multicast transport settings
+KnowledgeBase knowledge = new KnowledgeBase("", settings);
+
+//send all agents listening on this multicast address the knowledge
+//that all agents are currently ready
+knowledge.evaluate("all_agents_ready = 1");
+~~~~~~
+
+***
+
+### ZeroMQ IPC Transport
+
+ZeroMQ also includes an interprocess communication implementation for shared memory within a host. This can be used by developers when a transport should not be exposed to external hosts and is only expected to be used between processes on the same machine.
+
+~~~~~~
+import ai.madara.knowledge.KnowledgeBase;
+import ai.madara.transport.QoSTransportSettings;
+import ai.madara.transport.TransportType;
+
+//Create transport settings for a multicast transport
+QoSTransportSettings settings = new QoSTransportSettings ();
+settings.setHosts(new String[]{"ipc:///tmp/my_file_0", "ipc:///tmp/my_file_1"});
+settings.setType(TransportType.BROADCAST_TRANSPORT);
+
+//create a knowledge base with the multicast transport settings
+KnowledgeBase knowledge = new KnowledgeBase("", settings);
+
+//send all agents listening on this multicast address the knowledge
+//that all agents are currently ready
+knowledge.evaluate("all_agents_ready = 1");
+~~~~~~
+
+***
 
 ----
 

@@ -24,7 +24,6 @@ Table of Contents
          * [UDP Broadcast Transport](#udp-broadcast-transport)
          * [ZeroMQ TCP Transport](#zeromq-tcp-transport)
          * [ZeroMQ IPC Transport](#zeromq-ipc-transport)
-         * [Open Splice DDS Transport](#open-splice-dds-transport)
       * [2. Rebroadcasting](#2-rebroadcasting)
       * [3. Basic bandwidth and deadline enforcement](#3-basic-bandwidth-and-deadline-enforcement)
          * [3.a. Bandwidth enforcement](#3a-bandwidth-enforcement)

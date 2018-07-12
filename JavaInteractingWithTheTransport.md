@@ -174,7 +174,7 @@ import ai.madara.transport.TransportType;
 //Create transport settings for a multicast transport
 QoSTransportSettings settings = new QoSTransportSettings ();
 settings.setHosts(new String[]{"tcp://127.0.0.1:30001", "tcp://127.0.0.1:30000"});
-settings.setType(TransportType.ZMQ);
+settings.setType(TransportType.ZMQ_TRANSPORT);
 
 //create a knowledge base with the multicast transport settings
 KnowledgeBase knowledge = new KnowledgeBase("", settings);
@@ -198,7 +198,7 @@ import ai.madara.transport.TransportType;
 //Create transport settings for a multicast transport
 QoSTransportSettings settings = new QoSTransportSettings ();
 settings.setHosts(new String[]{"ipc:///tmp/my_file_0", "ipc:///tmp/my_file_1"});
-settings.setType(TransportType.ZMQ);
+settings.setType(TransportType.ZMQ_TRANSPORT);
 
 //create a knowledge base with the multicast transport settings
 KnowledgeBase knowledge = new KnowledgeBase("", settings);

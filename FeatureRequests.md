@@ -32,6 +32,7 @@ System bringup:
 Knowledgebase:
 - Ability to make variables const or static so users do not accidentally modify or other systems cannot modify (I believe this can be done with local params, but not global)
 - Locations which clearly separate what is an argument, what is a parameter, what is data
+- Parameters/variables being set on the KnowledgeBase should have a requirement to pass in the name/thread ID of the thread and/or class that is setting the parameter. Useful for debugging and reliability
 
 Command line:
 - Commands to print contents of KB

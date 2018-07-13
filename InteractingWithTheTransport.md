@@ -401,7 +401,7 @@ User callbacks can also be inserted into the transport layer to modify payloads.
 
 ### 4.a Individual Record Filters
 
-Filter callbacks are given a number of arguments that are relevant to the filtering operation. As of version 1.1.9, these arguments include the following:
+Filter callbacks for send/receive/rebroadcast events are given a number of arguments that are relevant to the filtering operation. As of version 1.1.9, these arguments include the following:
 
 * args`[0]`: The knowledge record that the filter is acting upon
 * args`[1]`: The name of the knowledge record, if applicable ("" if unnamed, but this should never happen)
@@ -421,7 +421,7 @@ The filter can also access any variable in the [KnowledgeBase](http://madara.rea
 
 #### 4.a.1 Bandwidth Filters
 
-To create a bandwidth filter, we simply need to create a filter that looks at argument index 3 (how much bandwidth we have used sending) or argument index 4 (how much bandwidth is being used--i.e., what we have received in bytes per second), depending on which type of bandwidth enforcement we want to do.
+To create a bandwidth filter for send/receive/rebroadcast events, we simply need to create a filter that looks at argument index 3 (how much bandwidth we have used sending) or argument index 4 (how much bandwidth is being used--i.e., what we have received in bytes per second), depending on which type of bandwidth enforcement we want to do.
 
 In the following example, we drop any packet members if we are over 100,000 bytes per second sending within the past 10s.
 
@@ -590,7 +590,7 @@ int main (int argc, char ** argv)
 
 ### 4.b Aggregate Record Filters
 
-Aggregate filters differ from individual filters in that aggregate filters take the entire map of records, are generally more efficient, and are more flexible.
+Aggregate filters are the preferred way of creating callbacks for send/receive/rebroadcast events on the networking transport. They differ from individual record filters in that aggregate filters take the entire map of records, are generally more efficient, and are more flexible.
 
 There are several examples of aggregate filters in the source repository that may help with seeing how these are implemented. A good instance is the PeerDiscovery filter for maintaining a list of connected agents over a MADARA transport.
 

@@ -1,4 +1,4 @@
-Madara's `KnowledgeBase` and `KnowledgeRecord` support several useful types natively: integers, doubles, vectors of both, strings, and blobs. Where appropriate, it is best to use those types. They will be accessible by any `KnowledgeBase`, and a variety of useful functions will work with them, including overloaded math operators and indexing operations. For types which cannot easily be represented by those native types, `KnowledgeRecord`, and thus `KnowledgeBase`, can store an `Any` type, provided by Madara, which can in turn store custom types directly.
+Madara's [`KnowledgeBase`](https://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) and [`KnowledgeRecord`](https://madara.readthedocs.io/en/latest/d0/d9a/classmadara_1_1knowledge_1_1KnowledgeRecord.html) support several useful types natively: integers, doubles, vectors of both, strings, and blobs. Where appropriate, it is best to use those types. They will be accessible by any `KnowledgeBase`, and a variety of useful functions will work with them, including overloaded math operators and indexing operations. For types which cannot easily be represented by those native types, `KnowledgeRecord`, and thus `KnowledgeBase`, can store an [`Any`](https://madara.readthedocs.io/en/latest/d6/dde/classmadara_1_1knowledge_1_1Any.html) type, provided by Madara, which can in turn store custom types directly.
 
 Table of Contents
 =================
@@ -17,7 +17,7 @@ For more, see the [Creating a Custom Type](#creating-a-custom-type) section.
 
 # Storing Custom Types in `KnowledgeBase`
 
-For many use cases, you need not use the `Any` type directly. To store a supported type, call the `set_any` or `emplace_any` methods. The `set_any` method takes a `std::string` key or `VariableReference` as first argument, and an object to store as second. This object will be stored by value, but will be copied or moved depending on whether it is given as an lvalue or rvalue reference. For example:
+For many use cases, you need not use the `Any` type directly. To store a supported type, call the `set_any` or `emplace_any` methods. The `set_any` method takes a `std::string` key or [`VariableReference`](https://madara.readthedocs.io/en/latest/df/df0/classmadara_1_1knowledge_1_1VariableReference.html) as first argument, and an object to store as second. This object will be stored by value, but will be copied or moved depending on whether it is given as an lvalue or rvalue reference. For example:
 
 ```
 using namespace madara; using namespace knowledge;
@@ -29,7 +29,7 @@ kb.emplace_any<strvec>("bar", mk_init({"e", "f", "g"}); // Use mk_init helper to
 
 # Reading Custom Types from the `KnowledgeBase`
 
-To get back the stored data, use `get()` as normal to get the `KnowledgeRecord`, which provides a `to_any` method. This method accepts a template type parameter, and returns a copy of the stored data, provided the type **exactly** matches what was stored originally. The type cannot simply be convertible from the stored type, or be base type of it, it must be the exact same type, or a `BadAnyAccess` exception will be thrown. Continuing the above example:
+To get back the stored data, use `get()` as normal to get the `KnowledgeRecord`, which provides a `to_any` method. This method accepts a template type parameter, and returns a copy of the stored data, provided the type **exactly** matches what was stored originally. The type cannot simply be convertible from the stored type, or be base type of it, it must be the exact same type, or a [`BadAnyAccess`](https://madara.readthedocs.io/en/latest/d6/d4c/classmadara_1_1exceptions_1_1BadAnyAccess.html) exception will be thrown. Continuing the above example:
 
 ```
 auto foo = kb.get("foo").to_any<strvec>();

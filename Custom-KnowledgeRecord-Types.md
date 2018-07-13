@@ -51,15 +51,15 @@ When the `KnowledgeBase` serializes a `KnowledgeRecord` holding an `Any`, whethe
 
 # Creating a Custom Type
 
-A type supported by `Any` must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by Madara). To satisfy the last requirement, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `forEachField` in the same namespace as your type. The function should have the signature, replacing YourType with your type:
+A type supported by `Any` must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by Madara). To satisfy the last requirement, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `for_each_field` in the same namespace as your type. The function should have the signature, replacing YourType with your type:
 
 ```
 template<typename Fun, typename T>
-auto forEachField(Fun &&fun, T &&val) -> madara::enable_if_same_decayed<T, YourType>;
+auto for_each_field(Fun &&fun, T &&val) -> madara::enable_if_same_decayed<T, YourType>;
 ```
 
 This function will be called with a functor (`fun`) and the a reference (const or not) value of your type.
-Your `forEachField` should call `fun` for each field in your type which you want serialized with a
+Your `for_each_field` should call `fun` for each field in your type which you want serialized with a
 `const char *` argument holding the field's name (used for JSON serialization) and a reference to the field within
 the given `val`. For example:
 
@@ -71,7 +71,7 @@ struct Example
   std::string c;
 };
 template<typename Fun, typename T>
-auto forEachField(Fun &&fun, T &&val) -> madara::enable_if_same_decayed<T, Example>
+auto for_each_field(Fun &&fun, T &&val) -> madara::enable_if_same_decayed<T, Example>
 {
   fun("a", val.a);
   fun("b", val.b);

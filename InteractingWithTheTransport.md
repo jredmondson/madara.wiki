@@ -609,7 +609,8 @@ int main (int argc, char ** argv)
   settings.type = madara::transport::MULTICAST;
 
   // add peer discovery to on receive events
-  settings.add_receive_filter (new madara::filters::PeerDiscovery ());
+  madara::filters::PeerDiscovery newFilter;
+  settings.add_receive_filter (&newFilter);
 
   // create a knowledge base with the multicast transport settings
   madara::knowledge::KnowledgeBase knowledge ("", settings);

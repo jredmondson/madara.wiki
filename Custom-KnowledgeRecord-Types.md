@@ -1,8 +1,19 @@
 Madara's `KnowledgeBase` and `KnowledgeRecord` support several useful types natively: integers, doubles, vectors of both, strings, and blobs. Where appropriate, it is best to use those types. They will be accessible by any `KnowledgeBase`, and a variety of useful functions will work with them, including overloaded math operators and indexing operations. For types which cannot easily be represented by those native types, `KnowledgeRecord`, and thus `KnowledgeBase`, can store an `Any` type, provided by Madara, which can in turn store custom types directly.
 
+Table of Contents
+=================
+
+   * [Supported Types](#supported-types)
+   * [Storing Custom Types in KnowledgeBase](#storing-custom-types-in-knowledgebase)
+   * [Reading Custom Types from the KnowledgeBase](#reading-custom-types-from-the-knowledgebase)
+   * [Lazy Deserialization](#lazy-deserialization)
+   * [Creating a Custom Type](#creating-a-custom-type)
+
 # Supported Types
 
 To be supported by `Any` a type must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal). This includes all STL container types and primitive types. Note for Shield AI developers: any type which supports the internal "BufferedStore" class will also support `Any`.
+
+For more, see the [Creating a Custom Type](#creating-a-custom-type) section.
 
 # Storing Custom Types in `KnowledgeBase`
 

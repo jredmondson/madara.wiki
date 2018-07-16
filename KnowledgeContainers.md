@@ -26,6 +26,7 @@ Table of Contents
       * [1.3 Map](#13-map)
       * [1.4 Flexible Map](#14-flexible-map)
       * [1.5 Counter](#15-counter)
+      * [1.6 CircularBuffer](#16-circularbuffer)
    * [2. Interaction with the Transport Layer](#2-interaction-with-the-transport-layer)
       * [2.1 The send_modifieds function](#21-the-send_modifieds-function)
       * [2.2 Pairing containers with function calls from evaluate or wait](#22-pairing-containers-with-function-calls-from-evaluate-or-wait)

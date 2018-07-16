@@ -406,6 +406,72 @@ std::cerr << "Total entries in network is : " << entries.to_integer() << std::en
 
 ----
 
+## 1.6 CircularBuffer
+
+Location: `madara/knowledge/containers/CircularBuffer.h` <br>
+Documentation: [CircularBuffer](https://madara.readthedocs.io/en/latest/d2/d57/classmadara_1_1knowledge_1_1containers_1_1CircularBuffer.html)
+
+The `CircularBuffer` container abstracts a fixed size buffer within the knowledge base with an index that moves along the buffer to indicate where the latest record has been inserted. This container readily supports a producer/consumer model for high-performance delivery of items between one thread and another.
+
+~~~~~~
+// setup includes and namespace alias for convenience
+#include <vector>
+#include "madara/knowledge/containers/CircularBuffer.h"
+namespace engine = madara::knowledge;
+namespace containers = engine::containers;
+typedef engine::KnowledgeRecord  KnowledgeRecord;
+
+// create a knowledge base and make a 10 element array that points inside it
+engine::KnowledgeBase knowledge;
+containers::CircularBuffer producer ("buffer", knowledge, 100);
+const containers::CircularBuffer consumer ("buffer", knowledge);
+
+// create 3 records
+producer.add (KnowledgeRecord (5));
+producer.add (KnowledgeRecord (5.5));
+producer.add (KnowledgeRecord ("a string"));
+
+// grab up to 5 of the latest records (will only return 3 with the above)
+std::vector <KnowledgeRecord> snapshot = consumer.get_latest (5);
+
+// order of snapshot will be "a string", 5.5, then 5
+std::cout << "snapshot contained: \n";
+for (auto record: snapshot)
+{
+  std::cout << record << "\n";
+}
+
+// grab up to 5 of the earliest records still in the buffer
+std::vector <KnowledgeRecord> inorder = consumer.get_earliest (5);
+
+// order of inorder will be 5, 5.5, "a string"
+std::cout << "inorder contained: \n";
+for (auto record: inorder)
+{
+  std::cout << record << "\n";
+}
+
+// resize and then update the consumer
+producer.resize (5);
+consumer.resize ();
+
+// add some more items to go over the boundary
+producer.add (KnowledgeRecord (6));
+producer.add (KnowledgeRecord (7));
+producer.add (KnowledgeRecord (8));
+
+// grab latest 4
+snapshot = consumer.get_latest (4);
+// order of snapshot will be 8, 7, 6, "a string"
+std::cout << "snapshot contained: \n";
+for (auto record: snapshot)
+{
+  std::cout << record << "\n";
+}
+~~~~~~
+
+----
+
 # 2. Interaction with the Transport Layer 
 
 When creating containers, each constructor supports a `madara::knowledge::KnowledgeUpdateSettings` instance that provides control over the updating and retrieving of variables from the context. However, no function in the container classes directly interacts with the transport layer.

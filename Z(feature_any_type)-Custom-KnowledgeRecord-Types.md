@@ -8,7 +8,7 @@ Table of Contents
    * [Supported Types](#supported-types)
    * [Storing Custom Types in `KnowledgeBase`](#storing-custom-types-in-knowledgebase)
    * [Reading Custom Types from the `KnowledgeBase`](#reading-custom-types-from-the-knowledgebase)
-   * [Lazy Deserialization](#lazy-deserialization)
+   * [Type Registration](#type-registration)
    * [The `Any` Type System](#the-any-type-system)
       * [`Any` and `AnyRef`](#any-and-anyref)
       * [Accessing Fields and Elements](#accessing-fields-and-elements)
@@ -51,9 +51,18 @@ kb.emplace_any<int>("baz2", 10); // This version explicitly names the type, to a
 
 In addition, `KnowledgeRecord` provides `get_any_ref` and `get_any_cref` to obtain a reference to the stored value directly. This is less safe than using `share_any`, but more efficient. You should ensure that the `KnowledgeBase` is either locked, or that you hold a copy of the `KnowledgeRecord` as long as you are using the reference, and only modify the object through reference while holding the `KnowledgeBase`.
 
-# Lazy Deserialization
+# Type Registration
 
-When the `KnowledgeBase` serializes a `KnowledgeRecord` holding an `Any`, whether to disk or network, the held type is serialized using the Cereal library. When the `KnowledgeBase` receives or loads that `KnowledgeRecord`, it does not know what type is stored within it (and the current process might not even have the type available). The raw serialized data will be stored within the `Any` for lazy deserialization, upon the first attempt to access its contents. Currently, this operation is not fully checked. While access via the wrong type should be memory safe, it may result in garbled data in the deserialized object, rather than a thrown exception. This downside will be addressed in the future.
+Any types which will be deserialized, including those sent over the network, or read from checkpoint files, should be registered with the Any type system so the can be deserialized automatically. Any type that is not registered will be stored as raw serialized data within an Any when received, and deserialized when `ref<T>()` is called on it. Many other features and methods will throw an exception on an Any which holds raw data, however, so registration is usually needed. In addition, implicit deserialization with `ref<T>()` is imperfect, and can result in quiet failures and gr
+
+To register a type, call `Any::register_type<T>(const char *)` with your custom type `T`, and a name which will be used to identify the type portably, across processes. This tag is not copied, and is kept as the given pointer, so it must remain valid for the remainder of the program lifetime. Typically, a string literal is used. To register a type with tag the same as the type's name, use the `MADARA_ANY_REGISTER_TYPE()` macro. For example, for a type `YourType`, the following are equivalent:
+
+```
+Any::register_type<YourType>("YourType");
+MADARA_ANY_REGISTER_TYPE(YourType);
+```
+
+These functions should be invoked from main, before any threads are launched. In general, it's best to define a function in each namespace that registers that namespace's types, and call those functions as needed.
 
 # The `Any` Type System
 

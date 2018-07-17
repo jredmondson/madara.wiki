@@ -53,16 +53,17 @@ In addition, `KnowledgeRecord` provides `get_any_ref` and `get_any_cref` to obta
 
 # Type Registration
 
-Any types which will be deserialized, including those sent over the network, or read from checkpoint files, should be registered with the Any type system so the can be deserialized automatically. Any type that is not registered will be stored as raw serialized data within an Any when received, and deserialized when `ref<T>()` is called on it. Many other features and methods will throw an exception on an Any which holds raw data, however, so registration is usually needed. In addition, implicit deserialization with `ref<T>()` is imperfect, and can result in quiet failures and garbled data, if the wrong type is specified. Registered types are fully type-safe.
+Any types which will be stored into `KnowledgeRecords` or the `KnowledgeBase` should be registered with the Any type system so they can be deserialized automatically. Any type that is not registered will be stored as raw serialized data within an Any when received, and deserialized when `ref<T>()` is called on it. Many other features and methods of `Any` will throw an exception on an Any which holds raw data, however, so registration is usually needed. In addition, implicit deserialization with `ref<T>()` is imperfect, and can result in quiet failures and garbled data, if the wrong type is specified. Registered types are fully type-safe.
 
-To register a type, call `Any::register_type<T>(const char *)` with your custom type `T`, and a name which will be used to identify the type portably, across processes. This tag is not copied, and is kept as the given pointer, so it must remain valid for the remainder of the program lifetime. Typically, a string literal is used. To register a type with tag the same as the type's name, use the `MADARA_ANY_REGISTER_TYPE()` macro. For example, for a type `YourType`, the following are equivalent:
+To register a type, call `Any::register_type<T>(const char *)` with your custom type `T`, and a tag string which will be used to identify the type portably, across processes. This tag is not copied, and is kept as the given pointer, so it must remain valid for the remainder of the program lifetime. Typically, a string literal is used. This string should be short if possible. It will be serialized along with each `KnowledgeRecord` storing an `Any` of that type. For example, for a type `YourType`:
 
 ```
 Any::register_type<YourType>("YourType");
-MADARA_ANY_REGISTER_TYPE(YourType);
 ```
 
-These functions should be invoked from main, before any threads are launched. In general, it's best to define a function in each namespace that registers that namespace's types, and call those functions as needed.
+These functions should be invoked from main, before any threads are launched (or at least, before any KnowledgeBase accesses occur). In general, it's best to define a function in each namespace that registers that namespace's types, and call those functions as needed. A type can be registered under multiple tags, but only the first such tag will be used during serialization; all will be recognized during unserialization.
+
+Note that registration is only needed for types stored directly. Member and element types within those types are always known statically once the top level type is known. For example, primitive types and STL containers are not registered by default, but can still be used within registered structs. But if you wish to store such types directly, you should register them.
 
 # The `Any` Type System
 

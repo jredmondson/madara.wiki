@@ -176,7 +176,7 @@ any("ev")[1]("i") = "57";
 
 # Creating a Custom Type
 
-A type supported by `Any` must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by Madara). To satisfy the last requirement, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `for_each_field` in the same namespace as your type. The function should have the signature, replacing YourType with your type:
+A type supported by `Any` must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by Madara). To satisfy the last requirement, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `for_each_field` in the same namespace as your type. The function should have the following signature, replacing YourType with your type:
 
 ```
 template<typename Fun>
@@ -219,4 +219,4 @@ void for_each_field(Fun &&fun, Derived &val)
 }
 ```
 
-Your `for_each_field` should look exactly like above. Do not add conditionals, or temporary variables. Every time `for_each_field`, the functor passed must be called in exactly the same order, with the same references, which refer directly to the value's data members. If you require greater control over serialization, directly implement the `serialize`, `save`, and/or `load` functions that Cereal expects for your type.
+Your `for_each_field` should look exactly like above. Do not add conditionals, or temporary variables. Every time `for_each_field` is called, the functor passed must be called in exactly the same order, and with the same references, which must refer directly to the value's data members. If you require greater control over serialization, directly implement the `serialize`, `save`, and/or `load` functions that Cereal expects for your type. These will override the generic `for_each_field`-based versions Madara provides.

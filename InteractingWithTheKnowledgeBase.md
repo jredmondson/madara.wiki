@@ -167,7 +167,7 @@ For more information on interacting with the Transport Settings class, see Inter
 
 ## 2.a. Get, Set, and Set_Index
 
-The most basic manner to interact with the knowledge base is as a real-time dictionary. In the following example, we show how to do basic gets and sets and also how to aggregate updates for semantic consistency.
+The most basic manner to interact with the knowledge base is as a real-time dictionary. In the following example, we show how to do basic gets and sets and also how to aggregate updates for semantic consistency. The knowledge base natively supports storing integers, doubles, vectors of the same, strings, and blobs. It can also store [custom user-defined types](https://github.com/jredmondson/madara/wiki/Custom-KnowledgeRecord-Types).
 
 _Example of Using Get and Set_
 

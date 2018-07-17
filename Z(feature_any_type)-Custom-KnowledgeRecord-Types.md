@@ -135,7 +135,7 @@ In addition, `AnyRef` supports `operator=` as a synonym for `assign()`. `Any` it
 any("ev")[1]("i").ref<int>() = 42; // assign through direct reference
 any("ev")[1]("i") = 47; // will assign directly, as the literal is an int and matches the stored value
 any("ev")[1]("i") = 52.1; // will convert to a KnowledgeRecord, then call `from_record`, since the types don't match
-any("ev")[1]("i") = "57"; // will also convert to a KnowledgeRecord
+any("ev")[1]("i") = "57"; // will also convert to a KnowledgeRecord, then call `from_record`
 ```
 
 # Creating a Custom Type
@@ -143,8 +143,8 @@ any("ev")[1]("i") = "57"; // will also convert to a KnowledgeRecord
 A type supported by `Any` must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by Madara). To satisfy the last requirement, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `for_each_field` in the same namespace as your type. The function should have the signature, replacing YourType with your type:
 
 ```
-template<typename Fun, typename T>
-auto for_each_field(Fun &&fun, T &&val) -> madara::enable_if_same_decayed<T, YourType>;
+template<typename Fun>
+void for_each_field(Fun &&fun, YourType &val);
 ```
 
 This function will be called with a functor (`fun`) and the a reference (const or not) value of your type.
@@ -159,12 +159,27 @@ struct Example
   double b;
   std::string c;
 };
-template<typename Fun, typename T>
-auto for_each_field(Fun &&fun, T &&val) -> madara::enable_if_same_decayed<T, Example>
+template<typename Fun>
+void for_each_field(Fun &&fun, Example &val)
 {
   fun("a", val.a);
   fun("b", val.b);
   fun("c", val.c);
+}
+```
+
+For base classes, the base class should be referenced by calling `for_each_field` on a reference to that type. For example:
+
+```
+struct Derived : Example
+{
+  double x;
+};
+template<typename Fun>
+void for_each_field(Fun &&fun, Derived &val)
+{
+  for_each_field(fun, (Example &)val);
+  fun("x", val.x);
 }
 ```
 

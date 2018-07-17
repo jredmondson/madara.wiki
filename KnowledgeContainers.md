@@ -548,8 +548,8 @@ for (auto record: snapshot)
   std::cout << record << "\n";
 }
 
-// grab latest 4. This will actually return 4 because peak looks at the producer's buffer index
-snapshot = consumer.peak_latest (4);
+// grab latest 4. This will actually return 4 because peek looks at the producer's buffer index
+snapshot = consumer.peek_latest (4);
 // order of snapshot will be 8, 7, 6, "a string"
 std::cout << "snapshot contained: \n";
 for (auto record: snapshot)

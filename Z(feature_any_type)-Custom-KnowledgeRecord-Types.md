@@ -115,7 +115,7 @@ for (const AnyField &field : any.list_fields()) {
 
 // Iterate over each elements, and print. Best to get size and AnyRef first.
 AnyRef arr = any("ev")[0]("dv");
-size_t n = arr.size()
+size_t n = arr.size();
 for (size_t i = 0; i < n; ++i) {
   std::cout << i << ": " << arr[i] << std::endl;
 }

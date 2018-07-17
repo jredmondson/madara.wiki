@@ -412,7 +412,9 @@ std::cerr << "Total entries in network is : " << entries.to_integer() << std::en
 Location: `madara/knowledge/containers/CircularBuffer.h` <br>
 Documentation: [CircularBuffer](https://madara.readthedocs.io/en/latest/d2/d57/classmadara_1_1knowledge_1_1containers_1_1CircularBuffer.html)
 
-The `CircularBuffer` container abstracts a fixed size buffer within the knowledge base with an index that moves along the buffer to indicate where the latest record has been inserted. This container readily supports a producer/consumer model for high-performance delivery of items between one thread and another.
+The `CircularBuffer` container abstracts a fixed size buffer within the knowledge base with an index that moves along the buffer to indicate where the latest record has been inserted. This container readily supports a producer/consumer model for high-performance delivery of items between one thread and another. Most of the iteration functions in `CircularBuffer` are templated to work with the Any type. Consequently, if you create custom classes with the `for_each_field` templated function, then you can insert your own classes into the `CircularBuffer` and retrieve them with templated `CircularBuffer` functions.
+
+For lots of examples on usage, see the `test_circular` and `test_circular_any` functions in [test_karl_containers.cpp](https://github.com/jredmondson/madara/blob/master/tests/test_karl_containers.cpp).
 
 ~~~~~~
 // setup includes and namespace alias for convenience
@@ -470,6 +472,91 @@ for (auto record: snapshot)
   std::cout << record << "\n";
 }
 ~~~~~~
+
+
+----
+
+## 1.6 CircularBufferConsumer
+
+Location: `madara/knowledge/containers/CircularBufferConsumer.h` <br>
+Documentation: [CircularBuffer](https://madara.readthedocs.io/en/latest/da/d4d/classmadara_1_1knowledge_1_1containers_1_1CircularBufferConsumer.html)
+
+The `CircularBufferConsumer` container consumes items from a `CircularBuffer` producer. This consumption process is entirely virtual and many consumers can iterate over the same `CircularBuffer`. The class contains an internal, local iterator and does not interfere with other instances of `CircularBufferConsumer`. Most of the iteration functions in `CircularBufferConsumer` are templated to work with the Any type. Consequently, if you create custom classes with the `for_each_field` templated function, then you can insert your own classes into the `CircularBuffer` and retrieve them with `CircularBufferConsumer`.
+
+For lots of examples on usage, see the `test_circular_consumer` and `test_circular_consumer_any` functions in [test_karl_containers.cpp](https://github.com/jredmondson/madara/blob/master/tests/test_karl_containers.cpp).
+
+~~~~~~
+// setup includes and namespace alias for convenience
+#include <vector>
+#include "madara/knowledge/containers/CircularBuffer.h"
+#include "madara/knowledge/containers/CircularBufferConsumer.h"
+namespace engine = madara::knowledge;
+namespace containers = engine::containers;
+typedef engine::KnowledgeRecord  KnowledgeRecord;
+
+// create a knowledge base and make a 10 element array that points inside it
+engine::KnowledgeBase knowledge;
+containers::CircularBuffer producer ("buffer", knowledge, 100);
+const containers::CircularBuffer consumer ("buffer", knowledge);
+
+// create 3 records
+producer.add (KnowledgeRecord (5));
+producer.add (KnowledgeRecord (5.5));
+producer.add (KnowledgeRecord ("a string"));
+
+// grab up to 5 of the earliest records still in the buffer
+std::vector <KnowledgeRecord> inorder = consumer.consume_earliest (5);
+
+// order of inorder will be 5, 5.5, "a string"
+std::cout << "inorder contained: \n";
+for (auto record: inorder)
+{
+  std::cout << record << "\n";
+}
+
+// add same three 3 records again
+producer.add (KnowledgeRecord (5));
+producer.add (KnowledgeRecord (5.5));
+producer.add (KnowledgeRecord ("a string"));
+
+// grab up to 5 of the latest records (will only return 3 with the above)
+std::vector <KnowledgeRecord> snapshot = consumer.consume_latest (5);
+
+// order of snapshot will be "a string", 5.5, then 5
+std::cout << "snapshot contained: \n";
+for (auto record: snapshot)
+{
+  std::cout << record << "\n";
+}
+
+// resize and then update the consumer
+producer.resize (5);
+consumer.resize ();
+
+// add some more items to go over the boundary
+producer.add (KnowledgeRecord (6));
+producer.add (KnowledgeRecord (7));
+producer.add (KnowledgeRecord (8));
+
+// grab latest 4 (actually only 3 returned)
+snapshot = consumer.consume_latest (4);
+// order of snapshot will be 8, 7, 6
+std::cout << "snapshot contained: \n";
+for (auto record: snapshot)
+{
+  std::cout << record << "\n";
+}
+
+// grab latest 4. This will actually return 4 because peak looks at the producer's buffer index
+snapshot = consumer.peak_latest (4);
+// order of snapshot will be 8, 7, 6, "a string"
+std::cout << "snapshot contained: \n";
+for (auto record: snapshot)
+{
+  std::cout << record << "\n";
+}
+~~~~~~
+
 
 ----
 

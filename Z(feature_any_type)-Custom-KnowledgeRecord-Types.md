@@ -29,16 +29,26 @@ For many use cases, you need not use the `Any` type directly. To store a support
 using namespace madara; using namespace knowledge;
 KnowledgeBase kb;
 using strvec = std::vector<std::string>;
-kb.set_any("foo", strvec{"a", "b", "c", "d"}); // Constructs vector, and moves into "foo"
-kb.emplace_any<strvec>("bar", mk_init({"e", "f", "g"}); // Use mk_init helper to pass initializer lists
+
+// Constructs vector, and moves into "foo"
+kb.set_any("foo", strvec{"a", "b", "c", "d"});
+
+// Use mk_init helper to pass initializer lists
+kb.emplace_any<strvec>("bar", mk_init({"e", "f", "g"});
 ```
 
 You can also create `KnowledgeRecord` objects holding an `Any`, with an Any-compatible stored type:
 
 ```
-KnowledgeRecord rec0(Any(std::vector<float>{1.1, 2.2, 3.3})); // Copy/move value into record
-KnowledgeRecord rec1(tags::any<strvec>, 10, "a"); // Construct in-place within record
-kb.set("rec0", std::move(rec0)); // Move records into knowledge base
+// Copy/move value into record
+KnowledgeRecord rec0(Any(std::vector<float>{1.1, 2.2, 3.3}));
+
+
+// Construct in-place within record
+KnowledgeRecord rec1(tags::any<strvec>, 10, "a");
+
+// Move records into knowledge base
+kb.set("rec0", std::move(rec0));
 kb.set("rec1", std::move(rec1));
 ```
 
@@ -50,10 +60,17 @@ To get back the stored data, use `get()` as normal to get the `KnowledgeRecord`,
 auto foo = kb.get("foo").to_any<strvec>();
 assert(foo.size() == 4);
 assert(foo[1] == "b");
-kb.set_any("baz", 10); // Stores an int, since that's the default type of an integer literal
+
+// Stores an int, since that's the default type of an integer literal
+kb.set_any("baz", 10);
+
 assert(kb.get("baz").to_any<int>() == 10);
-kb.get("baz").to_any<short>(); // Throws BadAnyAccess; short does not exactly match int
-kb.emplace_any<int>("baz2", 10); // This version explicitly names the type, to avoid confusion
+
+// Throws BadAnyAccess; short does not exactly match int
+kb.get("baz").to_any<short>(); 
+
+// This version explicitly names the type, to avoid confusion
+kb.emplace_any<int>("baz2", 10); 
 ```
 
 `KnowledgeBase` also provides `share_any` and `take_any` methods to access the internal `shared_ptr` that `KnowledgeRecord` holds. For more details on these methods, see [their documentation section](https://github.com/jredmondson/madara/wiki/InteractingWithTheKnowledgeBase#2b-share-and-take).
@@ -115,13 +132,14 @@ kb.set_any("example", Example{3, 5.5,
     {4, 6.6, {4.4, 5.5, 6.6}, {}},
     {5, 7.7, {7.7, 8.8, 9.9}, {}}});
 
-Any any = kb.get("example").to_any(); // When given no type, to_any() returns a copy of stored Any
+// When given no type, to_any() returns a copy of stored Any
+Any any = kb.get("example").to_any();
 assert(any("i").to_integer() == 3L);
 assert(any("dv")[1].to_double() == 2.2);
 assert(any("ev")[0]("dv")[2].to_integer() == 6);
 
-// Iterate over each field, and print. Note that printing Anys always works, as it falls back
-// to serializing to JSON if no other printing support is available.
+// Iterate over each field, and print. Note that printing Anys always works, as it
+// falls back to serializing to JSON if no other printing support is available.
 for (const AnyField &field : any.list_fields()) {
   std::cout << field.name() << ": " << any(field) << std::endl;
 }

@@ -53,7 +53,9 @@ In addition, `KnowledgeRecord` provides `get_any_ref` and `get_any_cref` to obta
 
 # Type Registration
 
-Any types which will be stored into `KnowledgeRecords` or the `KnowledgeBase` should be registered with the Any type system so they can be deserialized automatically. Any type that is not registered will be stored as raw serialized data within an Any when received, and deserialized when `ref<T>()` is called on it. Many other features and methods of `Any` will throw an exception on an Any which holds raw data, however, so registration is usually needed. In addition, implicit deserialization with `ref<T>()` is imperfect, and can result in quiet failures and garbled data, if the wrong type is specified. Registered types are fully type-safe.
+Any types which will be stored directly within an `Any` stored in a `KnowledgeRecords` or the `KnowledgeBase` must be registered with the Any type system so they can be deserialized automatically. If a type stored in a `KnowledgeBase` would be serialized, and isn't registered, a `BadAnyAccess` exception will be thrown. Types which will never be serialized, e.g., sent over the network or checkpointed to file, do not need to be registered.
+
+Sub-member and element types within registered types are always known statically once the top level type is known. For example, primitive types and STL containers are not registered by default, but can still be used within registered structs. But if you wish to store such types directly into a `KnowledgeBase` or `KnowledgeRecord` as an `Any`, you should register them.
 
 To register a type, call `Any::register_type<T>(const char *)` with your custom type `T`, and a tag string which will be used to identify the type portably, across processes. This tag is not copied, and is kept as the given pointer, so it must remain valid for the remainder of the program lifetime. Typically, a string literal is used. This string should be short if possible. It will be serialized along with each `KnowledgeRecord` storing an `Any` of that type. For example, for a type `YourType`:
 
@@ -63,7 +65,7 @@ Any::register_type<YourType>("YourType");
 
 These functions should be invoked from main, before any threads are launched (or at least, before any KnowledgeBase accesses occur). In general, it's best to define a function in each namespace that registers that namespace's types, and call those functions as needed. A type can be registered under multiple tags, but only the first such tag will be used during serialization; all will be recognized during unserialization.
 
-Note that registration is only needed for types stored directly. Member and element types within those types are always known statically once the top level type is known. For example, primitive types and STL containers are not registered by default, but can still be used within registered structs. But if you wish to store such types directly, you should register them.
+Note that registration is only needed for types stored directly.
 
 # The `Any` Type System
 
@@ -165,3 +167,5 @@ auto for_each_field(Fun &&fun, T &&val) -> madara::enable_if_same_decayed<T, Exa
   fun("c", val.c);
 }
 ```
+
+Your `for_each_field` should look exactly like above. Do not add conditionals, or temporary variables. Every time `for_each_field`, the functor passed must be called in exactly the same order, with the same references, which refer directly to the value's data members. If you require greater control over serialization, directly implement the `serialize`, `save`, and/or `load` functions that Cereal expects for your type.

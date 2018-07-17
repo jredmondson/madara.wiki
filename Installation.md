@@ -45,7 +45,7 @@ To install on Windows, you should understand that the old build instructions at 
 * Install Git ([TortoiseGit](http://download.tortoisegit.org/tgit/)), which requires [Git for Windows](https://git-scm.com/download/win). It is highly recommended that when prompted to install command line tools, do so. The Windows Builds instructions below expect you to have command line git available. If you don't, download the MADARA repo as you would do normally with how you are comfortable on Windows.
 * Download Boost ([Boost](https://www.boost.org/users/download/))
 * Install Oracle JDK (if you want Java) ([preferably 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
-* Install Visual Studio (recommend 2017 but 2015 also works)
+* Install Visual Studio 2017 (2015 is no longer supported)
 
 ***
 

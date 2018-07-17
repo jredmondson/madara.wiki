@@ -27,6 +27,7 @@ Table of Contents
       * [1.4 Flexible Map](#14-flexible-map)
       * [1.5 Counter](#15-counter)
       * [1.6 CircularBuffer](#16-circularbuffer)
+      * [1.7 CircularBufferConsumer](#17-circularbufferconsumer)
    * [2. Interaction with the Transport Layer](#2-interaction-with-the-transport-layer)
       * [2.1 The send_modifieds function](#21-the-send_modifieds-function)
       * [2.2 Pairing containers with function calls from evaluate or wait](#22-pairing-containers-with-function-calls-from-evaluate-or-wait)
@@ -476,7 +477,7 @@ for (auto record: snapshot)
 
 ----
 
-## 1.6 CircularBufferConsumer
+## 1.7 CircularBufferConsumer
 
 Location: `madara/knowledge/containers/CircularBufferConsumer.h` <br>
 Documentation: [CircularBuffer](https://madara.readthedocs.io/en/latest/da/d4d/classmadara_1_1knowledge_1_1containers_1_1CircularBufferConsumer.html)

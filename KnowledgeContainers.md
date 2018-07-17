@@ -413,7 +413,7 @@ std::cerr << "Total entries in network is : " << entries.to_integer() << std::en
 Location: `madara/knowledge/containers/CircularBuffer.h` <br>
 Documentation: [CircularBuffer](https://madara.readthedocs.io/en/latest/d2/d57/classmadara_1_1knowledge_1_1containers_1_1CircularBuffer.html)
 
-The `CircularBuffer` container abstracts a fixed size buffer within the knowledge base with an index that moves along the buffer to indicate where the latest record has been inserted. This container readily supports a producer/consumer model for high-performance delivery of items between one thread and another. Most of the iteration functions in `CircularBuffer` are templated to work with the Any type. Consequently, if you create custom classes with the `for_each_field` templated function, then you can insert your own classes into the `CircularBuffer` and retrieve them with templated `CircularBuffer` functions.
+The `CircularBuffer` container abstracts a fixed size buffer within the knowledge base with an index that moves along the buffer to indicate where the latest record has been inserted. This container readily supports a producer/consumer model for high-performance delivery of items between one thread and another. Most of the iteration functions in `CircularBuffer` are templated to work with the [Any type](https://github.com/jredmondson/madara/wiki/Custom-KnowledgeRecord-Types). Consequently, if you create custom classes with the `for_each_field` templated function, then you can insert your own classes into the `CircularBuffer` and retrieve them with templated `CircularBuffer` functions.
 
 For lots of examples on usage, see the `test_circular` and `test_circular_any` functions in [test_karl_containers.cpp](https://github.com/jredmondson/madara/blob/master/tests/test_karl_containers.cpp).
 
@@ -480,9 +480,9 @@ for (auto record: snapshot)
 ## 1.7 CircularBufferConsumer
 
 Location: `madara/knowledge/containers/CircularBufferConsumer.h` <br>
-Documentation: [CircularBuffer](https://madara.readthedocs.io/en/latest/da/d4d/classmadara_1_1knowledge_1_1containers_1_1CircularBufferConsumer.html)
+Documentation: [CircularBufferConsumer](https://madara.readthedocs.io/en/latest/da/d4d/classmadara_1_1knowledge_1_1containers_1_1CircularBufferConsumer.html)
 
-The `CircularBufferConsumer` container consumes items from a `CircularBuffer` producer. This consumption process is entirely virtual and many consumers can iterate over the same `CircularBuffer`. The class contains an internal, local iterator and does not interfere with other instances of `CircularBufferConsumer`. Most of the iteration functions in `CircularBufferConsumer` are templated to work with the Any type. Consequently, if you create custom classes with the `for_each_field` templated function, then you can insert your own classes into the `CircularBuffer` and retrieve them with `CircularBufferConsumer`.
+The `CircularBufferConsumer` container consumes items from a `CircularBuffer` producer. This consumption process is entirely virtual and many consumers can iterate over the same `CircularBuffer`. The class contains an internal, local iterator and does not interfere with other instances of `CircularBufferConsumer`. Most of the iteration functions in `CircularBufferConsumer` are templated to work with the [Any type](https://github.com/jredmondson/madara/wiki/Custom-KnowledgeRecord-Types). Consequently, if you create custom classes with the `for_each_field` templated function, then you can insert your own classes into the `CircularBuffer` and retrieve them with `CircularBufferConsumer`.
 
 For lots of examples on usage, see the `test_circular_consumer` and `test_circular_consumer_any` functions in [test_karl_containers.cpp](https://github.com/jredmondson/madara/blob/master/tests/test_karl_containers.cpp).
 

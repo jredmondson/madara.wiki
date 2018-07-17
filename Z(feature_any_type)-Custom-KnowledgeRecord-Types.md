@@ -33,6 +33,15 @@ kb.set_any("foo", strvec{"a", "b", "c", "d"}); // Constructs vector, and moves i
 kb.emplace_any<strvec>("bar", mk_init({"e", "f", "g"}); // Use mk_init helper to pass initializer lists
 ```
 
+You can also create `KnowledgeRecord` objects holding an `Any`, with an Any-compatible stored type:
+
+```
+KnowledgeRecord rec0(Any(std::vector<float>{1.1, 2.2, 3.3})); // Copy/move value into record
+KnowledgeRecord rec1(tags::any<strvec>, 10, "a"); // Construct in-place within record
+kb.set("rec0", std::move(rec0)); // Move records into knowledge base
+kb.set("rec1", std::move(rec1));
+```
+
 # Reading Custom Types from the `KnowledgeBase`
 
 To get back the stored data, use `get()` as normal to get the `KnowledgeRecord`, which provides a `to_any` method. This method accepts a template type parameter, and returns a copy of the stored data, provided the type **exactly** matches what was stored originally. The type cannot simply be convertible from the stored type, or be base type of it, it must be the exact same type, or a [`BadAnyAccess`](https://madara.readthedocs.io/en/latest/d6/d4c/classmadara_1_1exceptions_1_1BadAnyAccess.html) exception will be thrown. Continuing the above example:
@@ -50,6 +59,8 @@ kb.emplace_any<int>("baz2", 10); // This version explicitly names the type, to a
 `KnowledgeBase` also provides `share_any` and `take_any` methods to access the internal `shared_ptr` that `KnowledgeRecord` holds. For more details on these methods, see [their documentation section](https://github.com/jredmondson/madara/wiki/InteractingWithTheKnowledgeBase#2b-share-and-take).
 
 In addition, `KnowledgeRecord` provides `get_any_ref` and `get_any_cref` to obtain a reference to the stored value directly. This is less safe than using `share_any`, but more efficient. You should ensure that the `KnowledgeBase` is either locked, or that you hold a copy of the `KnowledgeRecord` as long as you are using the reference, and only modify the object through reference while holding the `KnowledgeBase`.
+
+These access mechanisms require knowing the type stored in the `Any`. See [Accessing Fields and Elements](#accessing-fields-and-elements) for avoiding this requirement.
 
 # Type Registration
 

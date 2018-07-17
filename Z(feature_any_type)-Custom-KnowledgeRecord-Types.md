@@ -161,10 +161,17 @@ You can also use `KnowledgeRecord` as an intermediate type for any stored value 
 In addition, `AnyRef` supports `operator=` as a synonym for `assign()`. `Any` itself does not to avoid confusion over whether `assign()` semantics are used or `set()` semantics.
 
 ```
-any("ev")[1]("i").ref<int>() = 42; // assign through direct reference
-any("ev")[1]("i") = 47; // will assign directly, as the literal is an int and matches the stored value
-any("ev")[1]("i") = 52.1; // will convert to a KnowledgeRecord, then call `from_record`, since the types don't match
-any("ev")[1]("i") = "57"; // will also convert to a KnowledgeRecord, then call `from_record`
+// assign through direct reference
+any("ev")[1]("i").ref<int>() = 42;
+
+// will assign directly, as the literal is an int and matches the stored value
+any("ev")[1]("i") = 47;
+
+// will convert to a KnowledgeRecord, then call `from_record`, which calls `to_integer`
+any("ev")[1]("i") = 52.1;
+
+// will also convert to a KnowledgeRecord
+any("ev")[1]("i") = "57";
 ```
 
 # Creating a Custom Type

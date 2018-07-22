@@ -16,6 +16,9 @@ Table of Contents
 For example:
 
 ```cpp
+#include "madara/knowledge/KnowledgeBase.h"
+using namespace madara::knowledge;
+
 KnowledgeBase kb;
 kb.set("numbers", std::vector<double>(100, 42));
 ```

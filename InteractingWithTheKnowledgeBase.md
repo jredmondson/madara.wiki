@@ -18,7 +18,7 @@ Table of Contents
    * [1. Knowledge Base Creation](#1-knowledge-base-creation)
    * [2. Evaluate, Get, Set, and Wait](#2-evaluate-get-set-and-wait)
       * [2.a. Get, Set, and Set_Index](#2a-get-set-and-set_index)
-      * [2.b. Share and Take](#2b-share-and-take)
+      * [2.b. Share](#2b-share)
       * [2.c. Evaluate and Wait](#2c-evaluate-and-wait)
       * [2.d. Evaluate and Wait Settings](#2d-evaluate-and-wait-settings)
    * [3. Function Calls](#3-function-calls)

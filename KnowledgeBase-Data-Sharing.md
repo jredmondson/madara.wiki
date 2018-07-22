@@ -7,6 +7,7 @@ Table of Contents
 
    * [`KnowledgeRecord` Implicit Sharing](#knowledgerecord-implicit-sharing)
    * [Explicit Sharing](#explicit-sharing)
+   * [Storing Data Without Copying](#storing-data-without-copying)
      * [Safe Sharing](#safe-sharing)
    * [Constructing In-place](#constructing-in-place)
 ----

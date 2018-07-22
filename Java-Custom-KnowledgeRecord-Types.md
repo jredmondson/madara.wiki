@@ -35,7 +35,7 @@ Any point = new Any("point");
 Any map = new Any("smap");
 ```
 
-These `Any` objects now hold ownership of a default constructed C++ object. When you are finished with an `Any`, call its `free()` method to destruct that object, and free its memory. A Java `Any` object will call `free()` automatically from its `finalize()` method when garbage collected, but this should not be relied upon, as GC in Java is non-deterministic, and might not manage the `Any` object properly since it will only be aware of the relatively small Java object itself, not the arbitrarily large C++ object it owns.
+These `Any` objects now hold ownership of a default constructed C++ object. When you are finished with an `Any`, call its `free()` method to destruct that object, and free its memory. A Java `Any` object will call `free()` automatically from its `finalize()` method when garbage collected, but this should not be relied upon. GC in Java is non-deterministic, and might not manage the `Any` object properly since it will only be aware of the relatively small Java object itself, not the arbitrarily large C++ object it owns.
 
 # Manipulating `Any` Objects
 

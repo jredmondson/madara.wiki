@@ -16,7 +16,7 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 [API Docs](https://www.javadoc.io/doc/ai.madara/madara)
 
 **Java Programming Guide**\
-[Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads) | [Knowledge Performance](KnowledgePerformance)
+[Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) ([Custom Types](Java-Custom-KnowledgeRecord-Types | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads) | [Knowledge Performance](KnowledgePerformance)
 
 ***
 

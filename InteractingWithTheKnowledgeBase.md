@@ -227,13 +227,11 @@ int main (int argc, char ** argv)
 
 ----
 
-## 2.b. Share and Take
+## 2.b. Share
 
-The `KnowledgeBase` is capable of storing large objects: strings, integer arrays, double arrays, and binary files (i.e., blobs). The `KnowledgeBase` avoids copying these large values as much as possible, by storing them behind `std::shared_ptr`s. Methods such as to_string and to_integers will create a copy of the large value, returning it as the underlying type (`std::string` or `std::vector<...>`). To gain a copy of the std::shared_ptr itself, and avoid copying those large values, use the methods of the form `share_*` and `take_*`, such as `share_string` and `take_integers`. These methods can be called on the `KnowledgeBase` directly, taking a `std::string` key or `VariableReference`, or on the `KnowledgeRecord` returned by `KnowledgeBase::get`. The `share_*` methods leave the value in the `KnowledgeBase` unchanged; the `take_*` methods leave it empty, which is slight more efficient as it avoids touching any ref counts. Note that as `KnowledgeBase::get` returns a (shallow) copy of the `KnowledgeRecord`, `KnowledgeRecord::take_*` called on the return of `get` will not empty the value in the `KnowledgeBase`. If you wish to empty the record in `KnowlegeBase`, call `KnowledgeBase::take_*`.
+See [`KnowledgeBase` Data Sharing](KnowledgeBase-Data-Sharing) for full explanation.
 
-You can also store large objects into the `KnowledgeBase` without copying them by calling `set` with a `std::shared_ptr`, or an rvalue-reference (such as with `std::move` or `std::forward`), or by constructing a `KnowledgeRecord` first, then calling `set` with it. The latter approach is more flexible, as it provides access to in-place construction with `emplace_*` methods and tagged constructors (which take a tag value from `madara::knowledge::tags` as first argument), which forward arguments to the underlying type's constructors. If you wrap the tag in `tags::shared(...)`, you can construct the `std::shared_ptr` itself in-place with forwarded arguments.
-
-When a `KnowledgeRecord` doesn't exclusively own an object, it will not modify it in place. Any operations which do modify the held object, such as `set_index`, will cause a copy operation first. This implies that callers of `share_*` and `take_*` do not need to lock the `KnowledgeBase` to read the value even if the entry in the `KnowledgeBase` gets updated. Of course, synchronization with any other sharers of the object might be needed.
+The `KnowledgeBase` is capable of storing large objects: strings, integer arrays, double arrays, and binary files (i.e., blobs). The `KnowledgeBase` avoids copying these large values as much as possible, by storing them behind `std::shared_ptr`s. Methods such as to_string and to_integers will create a copy of the large value, returning it as the underlying type (`std::string` or `std::vector<...>`). To gain a copy of the std::shared_ptr itself, and avoid copying those large values, use the methods of the form `share_*`, such as `share_string` and `share_integers`. These methods can be called on the `KnowledgeBase` directly, taking a `std::string` key or `VariableReference`, or on the `KnowledgeRecord` returned by `KnowledgeBase::get`.
 
 ~~~~
 #include "madara/knowledge/KnowledgeBase.h"
@@ -258,8 +256,11 @@ kb.set(".my_array", ints);                // std::move not needed here to avoid 
 kb.set(".my_doubles", std::move(dbls));   // but would be slightly more efficient as it would
                                           // avoid touching ref counts
 
-std::shared_ptr<std::string> str_out = kb.take_string(".my_string"); // leaves .my_string empty
-std::shared_ptr<std::vector<int64_t>> ints_out = kb.take_integers(".my_array"); // shared with .my_array still in kb
+// shared with .my_string still in kb
+std::shared_ptr<const std::string> str_out = kb.share_string(".my_string");
+
+// shared with .my_array still in kb
+std::shared_ptr<const std::vector<int64_t>> ints_out = kb.share_integers(".my_array");
 
 kb.set_index(".my_array", 0, 47); // Causes a copy to be made within the KnowledgeBase,
 assert(ints_out->at(0) == 42);    // so we can modify within kb without changing ints_out

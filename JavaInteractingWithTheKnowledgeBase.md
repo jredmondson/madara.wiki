@@ -1,5 +1,5 @@
 <b>Java Guide Series</b> \
-[Architecture](JavaMadaraArchitecture) | Knowledge Base | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
+[Architecture](JavaMadaraArchitecture) | Knowledge Base ([Custom Types](Java-Custom-KnowledgeRecord-Types)) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads)
 
 ----
 

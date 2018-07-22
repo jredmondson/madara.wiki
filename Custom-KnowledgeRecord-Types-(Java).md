@@ -4,14 +4,9 @@ Table of Contents
 =================
 
    * [Supported Types](#supported-types)
-   * [Storing Custom Types in `KnowledgeBase`](#storing-custom-types-in-knowledgebase)
-   * [Reading Custom Types from the `KnowledgeBase`](#reading-custom-types-from-the-knowledgebase)
-   * [Type Registration](#type-registration)
-   * [The `Any` Type System](#the-any-type-system)
-      * [`Any` and `AnyRef`](#any-and-anyref)
-      * [Accessing Fields and Elements](#accessing-fields-and-elements)
-      * [Writing to Fields and Elements](#writing-to-fields-and-elements)
-   * [Creating a Custom Type](#creating-a-custom-type)
+   * [The `Any` Class](#the-any-class)
+   * [Manipulating `Any` Objects](#manipulating-any-objects)
+   * [`Any` with `KnowledgeRecord` and `KnowledgeBase`](#any-with-knowledgerecord-and-knowledgebase)
 
 # Supported Types
 

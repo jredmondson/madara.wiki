@@ -1,3 +1,5 @@
+<b>Python Guide Series</b>\
+[Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport) | Containers)
 
 ----
 
@@ -279,3 +281,5 @@ kb.send_modifieds ();
 
 ----
 
+<b>Python Guide Series</b>\
+[Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport) | Containers)

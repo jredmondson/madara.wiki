@@ -1,5 +1,5 @@
 <b>Python Guide Series</b>\
-Architecture | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport)
+Architecture | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport) | [Containers](PythonKnowledgeContainers)
 
 ----
 
@@ -487,4 +487,4 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 ----
 
 <b>Python Guide Series</b>\
-Architecture | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport)
+Architecture | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport) | [Containers](PythonKnowledgeContainers)

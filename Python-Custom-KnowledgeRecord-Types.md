@@ -16,7 +16,7 @@ To be used from Python, a custom type must be [registered within C++ code](Custo
 
 # The `Any` Class
 
-The Java port provides a version of the C++ implementation of `Any`. To create an `Any`, construct it with the name of a registered class:
+The Python port provides a version of the C++ implementation of `Any`. To create an `Any`, construct it with the name of a registered class:
 
 ```
 /**** C++ code ****/

@@ -17,7 +17,7 @@ It is highly recommended that for Ubuntu Linux, you use the [GAMS Linux build sc
 
 `$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara`
 
-We can potentially update this Wiki to advise how to do this by hand, but right now, we advise building MADARA using the GAMS build scripts.
+We can potentially update this Wiki to advise how to do this by hand, but right now, we advise building MADARA using the GAMS build scripts. Don't forget to include the `prereqs` option on first installation or usage of new features to install feature prerequisites with apt-get install.
 
 To get a list of all features that can be enabled in the build script, pass `help` as an option.
 

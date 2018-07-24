@@ -12,6 +12,7 @@ Table of Contents
       * [Accessing Fields and Elements](#accessing-fields-and-elements)
       * [Writing to Fields and Elements](#writing-to-fields-and-elements)
    * [Creating a Custom Type](#creating-a-custom-type)
+      * [Packaging Custom Types](#packaging-custom-types)
 
 # Supported Types
 

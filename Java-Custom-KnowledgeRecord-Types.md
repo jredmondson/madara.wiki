@@ -14,6 +14,20 @@ To be supported by `Any` a type must be implemented in C++ and be default constr
 
 To be used from Java, a custom type must be [registered within C++ code](Custom-KnowledgeRecord-Types#type-registration), or with the predefined `register*` functions provided in the Java port for various commonly used types.
 
+## Loading External Types
+
+Custom types may only be defined in C++, but can be made available to Java via a [shared library](Custom-KnowledgeRecord-Types#packaging-custom-types). To load a shared library, use the `System.LoadLibrary()` call. To ensure successful linking, ensure `libMADARA.so` is loaded first. For example:
+
+```
+public static void main (...)
+{
+  System.loadLibrary("MADARA"); // note that "lib" and ".so" are omitted
+  System.loadLibrary("datatypes"); // replace with your library's name
+
+  ...
+}
+```
+
 # The `Any` Class
 
 The Java port provides a version of the C++ implementation of `Any`. To create an `Any`, construct it with the name of a registered class:

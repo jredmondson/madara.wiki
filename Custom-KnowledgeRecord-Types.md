@@ -218,3 +218,47 @@ void for_each_field(Fun &&fun, Derived &val)
 ```
 
 Your `for_each_field` should look exactly like above. Do not add conditionals, or temporary variables. Every time `for_each_field` is called, the functor passed must be called in exactly the same order, and with the same references, which must refer directly to the value's data members. If you require greater control over serialization, directly implement the `serialize`, `save`, and/or `load` functions that Cereal expects for your type. These will override the generic `for_each_field`-based versions Madara provides.
+
+## Packaging Custom Types
+
+If your types will be used with the Java and Python ports of Madara, you should package them into a shared library, using your platform's initializer function feature for shared libraries to register the types on load. For example, on Linux or MacOSX:
+
+```
+#include "madara/knowledge/Any.h"
+
+using namespace madara;
+using namespace knowledge;
+
+namespace geo
+{
+  struct Point
+  {
+    double x = 0, y = 0, z = 0;
+
+    Point() = default;
+    Point(double x, double y, double z = 0) : x(x), y(y), z(z) {}
+  };
+
+  template<typename Fun>
+  void for_each_field(Fun fun, Point& val)
+  {
+    fun("x", val.x);
+    fun("y", val.y);
+    fun("z", val.z);
+  };
+
+  void register_types()
+  {
+    Any::register_type<Point>("Point");
+  }
+}
+
+extern "C" void madara_register_test_types(void) __attribute__((constructor));
+
+extern "C" void madara_register_test_types(void)
+{
+  geo::register_types();
+}
+```
+
+Compiled as a shared library, this would allow Java and Python to load and use the `Point` type in their port of `Any`.

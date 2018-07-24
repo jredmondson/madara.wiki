@@ -22,4 +22,4 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 
 # Python
 **Python Programming Guide**\
-[Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) | [Networking](PythonInteractingWithTheTransport) | [Containers](PythonKnowledgeContainers) | [Knowledge Performance](KnowledgePerformance)
+[Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) ([Custom Types](Python-Custom-KnowledgeRecord-Types)) | [Networking](PythonInteractingWithTheTransport) | [Containers](PythonKnowledgeContainers) | [Knowledge Performance](KnowledgePerformance)

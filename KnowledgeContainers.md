@@ -502,7 +502,7 @@ typedef engine::KnowledgeRecord  KnowledgeRecord;
 // create a knowledge base and make a 10 element array that points inside it
 engine::KnowledgeBase knowledge;
 containers::CircularBuffer producer ("buffer", knowledge, 100);
-const containers::CircularBuffer consumer ("buffer", knowledge);
+const containers::CircularBufferConsumer consumer ("buffer", knowledge);
 
 // create 3 records
 producer.add (KnowledgeRecord (5));

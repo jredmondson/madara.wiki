@@ -42,6 +42,7 @@ The digests take the form of:
 ```
 
 Note that the digest includes a convenience duplication of the last_modified timestamp that can be used to simplify parsing the digests in order to craft responses.
+
 ---
 
 # Requests

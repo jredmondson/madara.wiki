@@ -6,6 +6,18 @@ The MADARA File Service (MFS) is a tool included in MADARA that offers a request
 
 ---
 
+
+Table of Contents
+=================
+
+   * [The MADARA File Service](#the-madara-file-service)
+   * [Sandboxes](#sandboxes)
+   * [Digests](#digests)
+   * [Requests](#requests)
+   * [Responses](#responses)
+
+---
+
 # Sandboxes
 
 The MFS does not allow retrieval of arbitrary files from the agent. Instead, it allows the user to designate sandboxes that are essentially walled-off gardens from the rest of the file system.

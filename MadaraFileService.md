@@ -15,6 +15,7 @@ Table of Contents
    * [Digests](#digests)
    * [Requests](#requests)
    * [Responses](#responses)
+   * [Example Requester Invocation](#example-requester-invocation)
 
 ---
 
@@ -78,3 +79,12 @@ The response takes the form of:\
 `{a.prefix}.sync.sandbox.{s.id}.file.{f.name}.contents={f.contents}`
 
 Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sandbox where the file is located. `f.name` is the filename of the file in reference to the path of the sandbox denoted by `s.id`. `f.contents` is the contents of the file.
+
+---
+
+# Example Requester Invocation
+
+```
+$MADARA_ROOT/bin/mfs -0f $MADARA_ROOT/examples/settings/mfs_sandboxes.mf -m 239.255.0.1:4150 -t 15 &
+$MADARA_ROOT/bin/karl -i $MADARA_ROOT/examples/settings/mfs_request.mf -y 1 -ky -t 15 -m 239.255.0.1:4150
+```

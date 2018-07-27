@@ -49,9 +49,9 @@ The MFS periodically posts digests of the files available in each sandbox. These
 
 The digests take the form of:
 ```
-{a.prefix}.sync.sandbox.{s.id}.file.{f.name}.last_modified={f.last_modified}
-{a.prefix}.sync.sandbox.{s.id}.file.{f.name}.size={f.size}
-{a.prefix}.sync.sandbox.{s.id}.file.{f.name}={f.last_modified}
+{a.prefix}.sandbox.{s.id}.file.{f.name}.last_modified={f.last_modified}
+{a.prefix}.sandbox.{s.id}.file.{f.name}.size={f.size}
+{a.prefix}.sandbox.{s.id}.file.{f.name}={f.last_modified}
 ```
 
 Note that the digest includes a convenience duplication of the last_modified timestamp that can be used to simplify parsing the digests in order to craft responses.

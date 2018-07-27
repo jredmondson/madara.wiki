@@ -2,7 +2,7 @@
 
 The MADARA File Service (MFS) is a tool included in MADARA that offers a request/response model for remote operators to retrieve files from an operational agent. The service includes features for compression, encryption, bandwidth monitoring, and other standard MADARA quality-of-service features, all available through command line options.
 
-![MFS Overview](https://imgur.com/LhLNiu1.png)
+![MFS Overview](https://imgur.com/vmvWQYi.png)
 
 ---
 

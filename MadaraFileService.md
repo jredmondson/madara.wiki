@@ -30,6 +30,20 @@ The sandboxes are loaded in initially and are scanned during runtime for changes
 
 ---
 
+# Digests
+
+The MFS periodically posts digests of the files available in each sandbox. These digests include the `last_modified` time, the file `name`, and the file `size` for all files that may be served.
+
+The digests take the form of:
+```
+{a.prefix}.sync.sandbox.{s.id}.file.{f.name}.last_modified={f.last_modified}
+{a.prefix}.sync.sandbox.{s.id}.file.{f.name}.size={f.size}
+{a.prefix}.sync.sandbox.{s.id}.file.{f.name}={f.last_modified}
+```
+
+Note that the digest includes a convenience duplication of the last_modified timestamp that can be used to simplify parsing the digests in order to craft responses.
+---
+
 # Requests
 
 Requests are initiated through changes in knowledge over the network. The MFS has on-receive filters that respond to any knowledge sent by other applications with the same MADARA endpoints and with the same buffer filters (e.g., encryption and compression). The Requests are enqueued into buffer that exists between the on-receive filter and a response generator that handles these requests in the queue.
@@ -37,7 +51,9 @@ Requests are initiated through changes in knowledge over the network. The MFS ha
 A request takes the form of:\
 `{a.prefix}.sync.sandbox.{s.id}.file.{f.name}={f.last_modified}`
 
-Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sandbox where the file is located. `f.name` is the filename of the file in reference to the path of the sandbox denoted by `s.id`. `f.last_modified` is the timestamp when `f.name` was last modified.
+Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sandbox where the file is located. `f.name` is the filename of the file in reference to the path of the sandbox denoted by `s.id`. `f.last_modified` is the timestamp when `f.name` was last modified, according to the file copy that the requester has on its own file system. This timestamp is useful for the MFS in that it can decide if a file update is actually useful. If its own timestamp is less than or equal to the requester timestamp, no file update is sent because the requester has the most recent copy.
+
+This allows requesters to simply repeat their requests and the MFS will handle the situation gracefully.
 
 ---
 

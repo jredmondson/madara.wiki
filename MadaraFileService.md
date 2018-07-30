@@ -15,6 +15,8 @@ Table of Contents
    * [Digests](#digests)
    * [Requests](#requests)
    * [Responses](#responses)
+   * [Delete Requests](#delete-requests)
+   * [Delete All Requests](#delete-all-requests)
    * [Example Requester Invocation](#example-requester-invocation)
 
 ---
@@ -79,6 +81,30 @@ The response takes the form of:\
 `{a.prefix}.sandbox.{s.id}.file.{f.name}.contents={f.contents}`
 
 Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sandbox where the file is located. `f.name` is the filename of the file in reference to the path of the sandbox denoted by `s.id`. `f.contents` is the contents of the file.
+
+---
+
+# Delete Requests
+
+Like file requests, delete requests are initiated through changes in knowledge over the network. The MFS has on-receive filters that respond to any knowledge sent by other applications with the same MADARA endpoints and with the same buffer filters (e.g., encryption and compression). The DeleteRequests are enqueued into buffer that exists between the on-receive filter and a response generator that handles these requests in the queue.
+
+A delete request takes the form of:\
+`{a.prefix}.delete.sandbox.{s.id}.file.{f.name}={f.last_modified}`
+
+Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sandbox where the file is located. `f.name` is the filename of the file in reference to the path of the sandbox denoted by `s.id`. `f.last_modified` is the timestamp when `f.name` was last modified, according to the file copy that the requester has on its own file system. This timestamp is useful for the MFS in that it can decide if a file update is actually useful. If its own timestamp is less than or equal to the requester timestamp, no file update is sent because the requester has the most recent copy.
+
+This allows requesters to simply repeat their requests and the MFS will handle the situation gracefully.
+
+---
+
+# Delete All Requests
+
+It is often useful to delete all files within a sandbox. To do this, simply specify `all_files` in the sandbox with the delete request.
+
+A delete all request takes the form of:\
+`{a.prefix}.delete.sandbox.{s.id}.all_files=1`
+
+Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sandbox where the file is located. 
 
 ---
 

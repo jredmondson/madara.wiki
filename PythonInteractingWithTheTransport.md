@@ -122,7 +122,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 
 # set rebroadcast ttl to 3.
 settings.set_rebroadcast_ttl(3);
@@ -139,7 +139,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 
 # enable participation in rebroadcasts up to 255 ttl
 settings.enable_participant_ttl (255);
@@ -199,7 +199,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("239.255.0.1:4150");
 settings.type = transport.TranportTypes.MULTICAST;
 
@@ -223,7 +223,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("239.255.0.1:4150");
 settings.type = transport.TranportTypes.MULTICAST;
 
@@ -279,7 +279,7 @@ def enforce_send_limit(args, variables):
   return result;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("239.255.0.1:4150");
 settings.type = transport.TranportTypes.MULTICAST;
 
@@ -319,7 +319,7 @@ def filter_deadlines(args, variables):
   return result;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("239.255.0.1:4150");
 settings.type = transport.TranportTypes.MULTICAST;
 
@@ -362,7 +362,7 @@ def add_item_tag(args, variables):
   return result;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("239.255.0.1:4150");
 settings.type = transport.TranportTypes.MULTICAST;
 
@@ -395,7 +395,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # only trust the agents "agent2" and "agent3"
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.add_trusted_peer("agent2");
 settings.add_trusted_peer("agent3");
 
@@ -413,7 +413,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Do not trust "agent1"
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.add_banned_peer ("agent1");
 
 # others could add "agent1" to their trusted list
@@ -439,7 +439,7 @@ _Example of setting a deterministic non-bursty packet drop policy_
 import madara.knowledge as engine;
 import madara.transport as transport;
 
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 # Set a drop rate of 20% in a deterministic manner (1 drop, then 4 successful sends)
 settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_DETERMINISTIC);
 
@@ -457,7 +457,7 @@ _Example of setting a deterministic bursty packet drop policy_
 import madara.knowledge as engine;
 import madara.transport as transport;
 
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 # Set a drop rate of 20% in a deterministic manner with 2 successive drops (burst rate = 2)
 settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_DETERMINISTIC, 2);
 
@@ -481,7 +481,7 @@ _Example of setting a deterministic non-bursty packet drop policy_
 import madara.knowledge as engine;
 import madara.transport as transport;
 
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 
 # Set a drop rate of 20% in a probablistic manner
 settings.update_drop_rate(.2, transport.DropTypes.PACKET_PROBABLISTIC);
@@ -500,7 +500,7 @@ _Example of setting a deterministic bursty packet drop policy_
 import madara.knowledge as engine;
 import madara.transport as transport;
 
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 
 # Set a drop rate of 20% in a deterministic manner with 2 successive drops (burst rate = 2)
 settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_PROBABLISTIC, 2);

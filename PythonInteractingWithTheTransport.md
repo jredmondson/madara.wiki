@@ -52,7 +52,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("127.0.0.1:45000");
 settings.hosts.append("127.0.0.1:45001");
 settings.type = transport.TranportTypes.UDP;
@@ -73,7 +73,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("239.255.0.1:4150");
 settings.type = transport.TranportTypes.MULTICAST;
 
@@ -93,7 +93,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("192.168.1.255:15000");
 settings.type = transport.TranportTypes.BROADCAST;
 
@@ -176,7 +176,7 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoS_TransportSettings();
+settings = transport.QoSTransportSettings();
 settings.hosts.append("239.255.0.1:4150");
 settings.type = transport.TranportTypes.MULTICAST;
 

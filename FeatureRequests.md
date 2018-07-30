@@ -40,6 +40,10 @@ Features we would like to see
 - print outputs/inputs of a thread (e.g like rostopic echo)
 - print all modifiable parameters on a system
 
+### Reference Frames:
+- Generating the reference frame tree from a human readable xml file. (E.g URDF, XML, SRDF).
+- Easier to read than having an entire robots tree spread across multiple source files in c++
+- Loads once in the knowledge base, making a central point of access for what the TF tree of a robot is.
 
 ## Lowlevel
 

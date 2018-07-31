@@ -508,6 +508,14 @@ settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_PROBABLISTIC, 2);
 knowledge = engine.KnowledgeBase("", settings);
 ~~~~~~
 
+----
+
+# Understanding When Knowledge is Sent Over the Network
+
+Mutated knowledge is aggregated and sent over the network transports whenever you call `KnowledgeBase.set`, `KnowledgeBase.evaluate`, `KnowledgeBase.wait`, or `KnowledgeBase.send_modifieds`. This can be a bit non-intuitive for large application developers who just want many variables and then send everything. You can delay sending modifieds by setting the `delay_sending_modifieds` member to `true` when providing the `madara.knowledge.EvalSettings` or `madara.knowledge.EvalSettings` classes to the `set`, `evaluate`, and `wait` functions on the `madara.knowledge.KnowledgeBase`.
+
+The preferred way to aggregate knowledge in a larger application, especially, is to use Knowledge [KnowledgeContainers](PythonKnowledgeContainers). Containers are object-oriented abstractions that point to a specific variable inside of the KnowledgeBase. Most of these Containers are extremely fast, O(1) lookups and they also suppress sends over the network during `set`-like operations. Basically, using Containers, you can quickly set/get values and build knowledge aggregations without sending over the network. When you're ready to send, you call `KnowledgeBase.send_modifieds`. See the [Containers wiki](PythonKnowledgeContainers) for more information and examples.
+
 # More Information
 
 The Python module and all submodules, classes, and functions are documented to work with the Python help system. To start browsing the inline help, try the following inside of a python interpreter:

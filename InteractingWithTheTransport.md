@@ -41,7 +41,7 @@ Table of Contents
          * [6.a. Deterministic Packet Loss](#6a-deterministic-packet-loss)
          * [6.b. Probablistic Packet Loss](#6b-probablistic-packet-loss)
       * [7. Domains](#7-domains)
-   * [Understanding When Knowledge is Sent Over the Network]()
+   * [Understanding When Knowledge is Sent Over the Network](#understanding-when-knowledge-is-sent-over-the-network)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 

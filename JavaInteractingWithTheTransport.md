@@ -721,6 +721,7 @@ KnowledgeBase knowledge = new KnowledgeBase("", settings);
 Mutated knowledge is aggregated and sent over the network transports whenever you call `set`, `evaluate`, `wait`, or `send_modifieds`. This can be a bit non-intuitive for large application developers who just want many variables and then send everything. You can delay sending modifieds by setting the `delay_sending_modifieds` member to `true` when providing the [madara::knowledge::EvalSettings](https://madara.readthedocs.io/en/latest/d3/d0d/structmadara_1_1knowledge_1_1EvalSettings.html) or [madara::knowledge::WaitSettings](https://madara.readthedocs.io/en/latest/d5/dec/structmadara_1_1knowledge_1_1WaitSettings.html) classes to the `set`, `evaluate`, and `wait` functions on the [KnowledgeBase](https://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html).
 
 The preferred way to aggregate knowledge in a larger application, especially, is to use Knowledge [JavaKnowledgeContainers](Containers). Containers are object-oriented abstractions that point to a specific variable inside of the KnowledgeBase. Most of these Containers are extremely fast, O(1) lookups and they also suppress sends over the network during `set`-like operations. Basically, using Containers, you can quickly set/get values and build knowledge aggregations without sending over the network. When you're ready to send, you call `KnowledgeBase::send_modifieds`. See the [Containers wiki](JavaKnowledgeContainers) for more information and examples.
+
 ----
 
 # More Information

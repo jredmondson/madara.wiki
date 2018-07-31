@@ -41,6 +41,7 @@ Table of Contents
          * [6.a. Deterministic Packet Loss](#6a-deterministic-packet-loss)
          * [6.b. Probablistic Packet Loss](#6b-probablistic-packet-loss)
       * [7. Domains](#7-domains)
+   * [Understanding When Knowledge is Sent Over the Network]()
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 
@@ -817,6 +818,14 @@ madara::knowledge::KnowledgeBase knowledge ("", settings);
 ~~~~~~
 
 As implied in the above examples, domains are a powerful tool that can be useful for agent teaming and separating knowledge without using multiple transports. However, we currently only plan to allow one write domain per transport, so if you want to replicate knowledge to multiple domains, you will need to add an identical transport, each with a different write domain. If doing this, it is best practice to enable the 
+
+----
+
+# Understanding When Knowledge is Sent Over the Network
+
+Mutated knowledge is aggregated and sent over the network transports whenever you call `set`, `evaluate`, `wait`, or `send_modifieds`. This can be a bit non-intuitive for large application developers who just want many variables and then send everything. You can delay sending modifieds by setting the `delay_sending_modifieds` member to `true` when providing the [madara::knowledge::EvalSettings](https://madara.readthedocs.io/en/latest/d3/d0d/structmadara_1_1knowledge_1_1EvalSettings.html) or [madara::knowledge::WaitSettings](https://madara.readthedocs.io/en/latest/d5/dec/structmadara_1_1knowledge_1_1WaitSettings.html) classes to the `set`, `evaluate`, and `wait` functions on the [KnowledgeBase](https://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html).
+
+The preferred way to aggregate knowledge in a larger application, especially, is to use Knowledge [Containers](Containers). Containers are object-oriented abstractions that point to a specific variable inside of the KnowledgeBase. Most of these Containers are extremely fast, O(1) lookups and they also suppress sends over the network during `set`-like operations. Basically, using Containers, you can quickly set/get values and build knowledge aggregations without sending over the network. When you're ready to send, you call `KnowledgeBase::send_modifieds`. See the [Containers wiki](Containers) for more information and examples.
 
 ----
 

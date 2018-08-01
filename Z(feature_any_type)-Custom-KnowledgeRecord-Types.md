@@ -25,7 +25,7 @@ For more, see the [Creating a Custom Type](#creating-a-custom-type) section.
 
 For many use cases, you need not use the `Any` type directly. To store a supported type, call the `set_any` or `emplace_any` methods. The `set_any` method takes a `std::string` key or [`VariableReference`](https://madara.readthedocs.io/en/latest/df/df0/classmadara_1_1knowledge_1_1VariableReference.html) as first argument, and an object to store as second. This object will be stored by value, but will be copied or moved depending on whether it is given as an lvalue or rvalue reference. For `emplace_any`, supply the same first argument as `set_any`, but the remaining arguments are passed directly to the appropriate `Any` constructor. For example:
 
-```
+```cpp
 using namespace madara; using namespace knowledge;
 KnowledgeBase kb;
 using strvec = std::vector<std::string>;
@@ -39,7 +39,7 @@ kb.emplace_any<strvec>("bar", mk_init({"e", "f", "g"});
 
 You can also create `KnowledgeRecord` objects holding an `Any`, with an Any-compatible stored type:
 
-```
+```cpp
 // Copy/move value into record
 KnowledgeRecord rec0(Any(std::vector<float>{1.1, 2.2, 3.3}));
 
@@ -56,7 +56,7 @@ kb.set("rec1", std::move(rec1));
 
 To get back the stored data, use `get()` as normal to get the `KnowledgeRecord`, which provides a `to_any` method. This method accepts a template type parameter, and returns a copy of the stored data, provided the type **exactly** matches what was stored originally. The type cannot simply be convertible from the stored type, or be base type of it, it must be the exact same type, or a [`BadAnyAccess`](https://madara.readthedocs.io/en/latest/d6/d4c/classmadara_1_1exceptions_1_1BadAnyAccess.html) exception will be thrown. Continuing the above example:
 
-```
+```cpp
 auto foo = kb.get("foo").to_any<strvec>();
 assert(foo.size() == 4);
 assert(foo[1] == "b");
@@ -87,7 +87,7 @@ Sub-member and element types within registered types are always known statically
 
 To register a type, call `Any::register_type<T>(const char *)` with your custom type `T`, and a tag string which will be used to identify the type portably, across processes. This tag is not copied, and is kept as the given pointer, so it must remain valid for the remainder of the program lifetime. Typically, a string literal is used. This string should be short if possible. It will be serialized along with each `KnowledgeRecord` storing an `Any` of that type. For example, for a type `YourType`:
 
-```
+```cpp
 Any::register_type<YourType>("YourType");
 ```
 
@@ -119,7 +119,7 @@ You can also call `ref<t>()` to access the stored value by reference. This call 
 
 You can also access contained elements by integer or string index, if the stored type supports it. Use `supports_int_index()` and `supports_string_index()` respectively to check if a type stored in an `Any`, or referenced by an `AnyRef`, supports those indexing modes. Call the `at()` method, or use `operator[]()`, passing a `size_t`, `const char *` or `const std::string &` to index the stored value, and return an `AnyRef` to it.
 
-```
+```cpp
 struct Example {
   int i;
   double d;
@@ -160,7 +160,7 @@ You can also use `KnowledgeRecord` as an intermediate type for any stored value 
 
 In addition, `AnyRef` supports `operator=` as a synonym for `assign()`. `Any` itself does not to avoid confusion over whether `assign()` semantics are used or `set()` semantics.
 
-```
+```cpp
 // assign through direct reference
 any("ev")[1]("i").ref<int>() = 42;
 
@@ -178,7 +178,7 @@ any("ev")[1]("i") = "57";
 
 `Any` can store Cap'n Proto types, in their serialized form. Madara provides a template, `CapnObject`, which wraps and stores a Cap'n Proto generated type, which can in turn be stored in an `Any`. Madara also provides the `GenericCapnObject` type which can store any Cap'n Proto message, without needing a generated type. For example, assume a Cap'n Proto type called `Point` contains 3 doubles, `x`, `y`, and `z`, and has been compiled by `capnp compile` into a C++ type:
 
-```
+```cpp
 using namespace capnp;
 MallocMessageBuilder msg;
 auto builder = msg.initRoot<Point>();
@@ -188,7 +188,7 @@ Any a(CapnObject<Point>(msg));
 
 You can use `GenericCapnObject` to create an any with any loaded schema, even without the type itself:
 
-```
+```cpp
 // Can be any loaded schema; see Cap'n Proto docs for details
 auto schema = Schema::from<Point>();
 auto builder2 = msg.initRoot<DynamicStruct>(schema);
@@ -200,7 +200,7 @@ Any a2(GenericCapnObject("point", msg));
 
 A type supported by `Any` must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by Madara). To satisfy the last requirement, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `for_each_field` in the same namespace as your type. The function should have the following signature, replacing YourType with your type:
 
-```
+```cpp
 template<typename Fun>
 void for_each_field(Fun &&fun, YourType &val);
 ```
@@ -210,7 +210,7 @@ Your `for_each_field` should call `fun` for each field in your type which you wa
 `const char *` argument holding the field's name (used for JSON serialization) and a reference to the field within
 the given `val`. For example:
 
-```
+```cpp
 struct Example
 {
   int a;
@@ -228,7 +228,7 @@ void for_each_field(Fun &&fun, Example &val)
 
 For base classes, the base class should be referenced by calling `for_each_field` on a reference to that type. For example:
 
-```
+```cpp
 struct Derived : Example
 {
   double x;
@@ -247,7 +247,7 @@ Your `for_each_field` should look exactly like above. Do not add conditionals, o
 
 If your types will be used with the Java and Python ports of Madara, you should package them into a shared library, using your platform's initializer function feature for shared libraries to register the types on load. For example, on Linux or MacOSX:
 
-```
+```cpp
 #include "madara/knowledge/Any.h"
 
 using namespace madara;

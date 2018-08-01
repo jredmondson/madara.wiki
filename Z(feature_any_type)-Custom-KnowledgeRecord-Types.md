@@ -11,7 +11,7 @@ Table of Contents
       * [`Any` and `AnyRef`](#any-and-anyref)
       * [Accessing Fields and Elements](#accessing-fields-and-elements)
       * [Writing to Fields and Elements](#writing-to-fields-and-elements)
-   * [Cap'n Proto Types](#cap-n-proto-types)
+   * [Cap'n Proto Types](#capn-proto-types)
    * [Creating a Custom Type](#creating-a-custom-type)
       * [Packaging Custom Types](#packaging-custom-types)
 

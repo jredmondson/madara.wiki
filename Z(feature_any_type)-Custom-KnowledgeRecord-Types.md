@@ -184,11 +184,11 @@ as a Cap'n Proto reader. This access can be either via specific generated type,
 or through the `DynamicStruct` provided by Cap'n Proto for reflection based
 access. There are 3 variants of the `reader` method:
 
-|#|Form                |Return Type           |Supported By                  |
-|-|--------------------|----------------------|------------------------------|
-|1|`any.reader()`      |DynamicStruct::Reader |CapnObject<T>, RegCapnObject  |
-|2|`any.reader(schema)`|DynamicStruct::Reader |All CapnObject variants       |
-|3|`any.reader<T>()`   |T::Reader             |CapnObject<T>                 |
+|#|Form                |Return Type            |Supported By                    |
+|-|--------------------|-----------------------|--------------------------------|
+|1|`any.reader()`      |`DynamicStruct::Reader`|`CapnObject<T>`, `RegCapnObject`|
+|2|`any.reader(schema)`|`DynamicStruct::Reader`|All `CapnObject` variants       |
+|3|`any.reader<T>()`   |`T::Reader`            |`CapnObject<T>`                 |
 
 If a `reader` form is called on an unsuported type, `BadAnyAccess` will be
 thrown. Note that for form 2, if the schema is only used by `GenericCapnObject`.

@@ -1,0 +1,23 @@
+
+Table of Contents
+=================
+
+   * [Table of Contents](#table-of-contents)
+   * [Supported Types](#supported-types)
+   * [Native C   Types](#native-c-types)
+      * [Storing Custom Native Types in KnowledgeBase](#storing-custom-native-types-in-knowledgebase)
+      * [Reading Custom Native Types from the KnowledgeBase](#reading-custom-native-types-from-the-knowledgebase)
+      * [Native Type Registration](#native-type-registration)
+   * [Cap'n Proto Types](#capn-proto-types)
+      * [Registering Cap'n Proto Types](#registering-capn-proto-types)
+      * [Reading Cap'n Proto Types](#reading-capn-proto-types)
+   * [Native Type Reflection](#native-type-reflection)
+      * [Any and <code>AnyRef</code>](#any-and-anyref)
+      * [Accessing Fields and Elements](#accessing-fields-and-elements)
+      * [Writing to Fields and Elements](#writing-to-fields-and-elements)
+   * [Creating a Custom Native Type](#creating-a-custom-native-type)
+      * [Cereal Serialization](#cereal-serialization)
+      * [Cap'n Proto Serialization](#capn-proto-serialization)
+      * [Packaging Custom Native Types](#packaging-custom-native-types)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)

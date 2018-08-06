@@ -27,7 +27,7 @@ There are two main kinds of objects supported by `Any`: native C++ types, and
  must be default constructible, copy constructible, and support serialization
 via either the [Cereal Library](https://github.com/USCiLab/cereal), or via
 Madara's [translation system](#capn-proto-serialization) to a compatible
-Cap'n Proto struct type. Note that this translation system is an alternative
+Cap'n Proto message struct. Note that this translation system is an alternative
 to using Cap'n Proto generated types and schemas directly.
 
 Note for Shield AI developers: any type which supports the internal "BufferedStore" class will also support `Any`.
@@ -409,6 +409,13 @@ The the third element can be a pointer-to-data-member, a
 pointer-to-member-function that takes no arguments and returns a reference,
 or any callable (function, lambda, functor, etc.) that takes a reference to
 the native type, and returns a reference to the field.
+
+Field types map naturally. As long as a field can be accessed as the
+C++ type given in the native type definition, the conversion should work.
+There are several caveats, however: Cap'n Proto message types with Enums,
+Groups and Unions are not currently supported by the translation system,
+and only `std::vector` and `std::array` containers are supported, mapping
+to the Cap'n Proto List type.
 
 ## Packaging Custom Native Types
 

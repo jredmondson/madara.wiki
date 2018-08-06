@@ -4,7 +4,7 @@ Table of Contents
 =================
 
    * [Supported Types](#supported-types)
-   * [Native C   Types](#native-c-types)
+   * [Native C++ Types](#native-c-types)
       * [Storing Custom Native Types in KnowledgeBase](#storing-custom-native-types-in-knowledgebase)
       * [Reading Custom Native Types from the KnowledgeBase](#reading-custom-native-types-from-the-knowledgebase)
       * [Registering Native Types](#registering-native-types)

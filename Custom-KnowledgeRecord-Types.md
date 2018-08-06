@@ -4,27 +4,43 @@ Table of Contents
 =================
 
    * [Supported Types](#supported-types)
-   * [Storing Custom Types in `KnowledgeBase`](#storing-custom-types-in-knowledgebase)
-   * [Reading Custom Types from the `KnowledgeBase`](#reading-custom-types-from-the-knowledgebase)
-   * [Type Registration](#type-registration)
-   * [The `Any` Type System](#the-any-type-system)
-      * [`Any` and `AnyRef`](#any-and-anyref)
+   * [Native C++ Types](#native-c-types)
+      * [Storing Custom Native Types in KnowledgeBase](#storing-custom-native-types-in-knowledgebase)
+      * [Reading Custom Native Types from the KnowledgeBase](#reading-custom-native-types-from-the-knowledgebase)
+      * [Registering Native Types](#registering-native-types)
+   * [Cap'n Proto Types](#capn-proto-types)
+      * [Registering Cap'n Proto Types](#registering-capn-proto-types)
+      * [Reading Cap'n Proto Types](#reading-capn-proto-types)
+   * [Native Type Reflection](#native-type-reflection)
+      * [Any and <code>AnyRef</code>](#any-and-anyref)
       * [Accessing Fields and Elements](#accessing-fields-and-elements)
       * [Writing to Fields and Elements](#writing-to-fields-and-elements)
-   * [Creating a Custom Type](#creating-a-custom-type)
-      * [Packaging Custom Types](#packaging-custom-types)
+   * [Creating a Custom Native Type](#creating-a-custom-native-type)
+      * [Cereal Serialization](#cereal-serialization)
+      * [Cap'n Proto Serialization](#capn-proto-serialization)
+      * [Packaging Custom Native Types](#packaging-custom-native-types)
 
 # Supported Types
 
-To be supported by `Any` a type must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal). This includes all STL container types and primitive types. Note for Shield AI developers: any type which supports the internal "BufferedStore" class will also support `Any`.
+There are two main kinds of objects supported by `Any`: native C++ types, and
+[Cap'n Proto](https://capnproto.org) messages. Supported native C++ types
+ must be default constructible, copy constructible, and support serialization
+via either the [Cereal Library](https://github.com/USCiLab/cereal), or via
+Madara's [translation system](#capn-proto-serialization) to a compatible
+Cap'n Proto message struct. Note that this translation system is an alternative
+to using Cap'n Proto generated types and schemas directly.
+
+Note for Shield AI developers: any type which supports the internal "BufferedStore" class will also support `Any`.
 
 For more, see the [Creating a Custom Type](#creating-a-custom-type) section.
 
-# Storing Custom Types in `KnowledgeBase`
+# Native C++ Types
+
+## Storing Custom Native Types in `KnowledgeBase`
 
 For many use cases, you need not use the `Any` type directly. To store a supported type, call the `set_any` or `emplace_any` methods. The `set_any` method takes a `std::string` key or [`VariableReference`](https://madara.readthedocs.io/en/latest/df/df0/classmadara_1_1knowledge_1_1VariableReference.html) as first argument, and an object to store as second. This object will be stored by value, but will be copied or moved depending on whether it is given as an lvalue or rvalue reference. For `emplace_any`, supply the same first argument as `set_any`, but the remaining arguments are passed directly to the appropriate `Any` constructor. For example:
 
-```
+```cpp
 using namespace madara; using namespace knowledge;
 KnowledgeBase kb;
 using strvec = std::vector<std::string>;
@@ -38,7 +54,7 @@ kb.emplace_any<strvec>("bar", mk_init({"e", "f", "g"});
 
 You can also create `KnowledgeRecord` objects holding an `Any`, with an Any-compatible stored type:
 
-```
+```cpp
 // Copy/move value into record
 KnowledgeRecord rec0(Any(std::vector<float>{1.1, 2.2, 3.3}));
 
@@ -51,11 +67,11 @@ kb.set("rec0", std::move(rec0));
 kb.set("rec1", std::move(rec1));
 ```
 
-# Reading Custom Types from the `KnowledgeBase`
+## Reading Custom Native Types from the `KnowledgeBase`
 
 To get back the stored data, use `get()` as normal to get the `KnowledgeRecord`, which provides a `to_any` method. This method accepts a template type parameter, and returns a copy of the stored data, provided the type **exactly** matches what was stored originally. The type cannot simply be convertible from the stored type, or be base type of it, it must be the exact same type, or a [`BadAnyAccess`](https://madara.readthedocs.io/en/latest/d6/d4c/classmadara_1_1exceptions_1_1BadAnyAccess.html) exception will be thrown. Continuing the above example:
 
-```
+```cpp
 auto foo = kb.get("foo").to_any<strvec>();
 assert(foo.size() == 4);
 assert(foo[1] == "b");
@@ -78,15 +94,15 @@ In addition, `KnowledgeRecord` provides `get_any_ref` and `get_any_cref` to obta
 
 These access mechanisms require knowing the type stored in the `Any`. See [Accessing Fields and Elements](#accessing-fields-and-elements) for avoiding this requirement.
 
-# Type Registration
+## Registering Native Types
 
-Any types which will be stored directly within an `Any` stored in a `KnowledgeRecords` or the `KnowledgeBase` must be registered with the Any type system so they can be deserialized automatically. If a type stored in a `KnowledgeBase` would be serialized, and isn't registered, a `BadAnyAccess` exception will be thrown. Types which will never be serialized, e.g., sent over the network or checkpointed to file, do not need to be registered.
+Any native types which will be stored directly within an `Any` stored in a `KnowledgeRecords` or the `KnowledgeBase` must be registered with the Any type system so they can be deserialized automatically. If a type stored in a `KnowledgeBase` would be serialized, and isn't registered, a `BadAnyAccess` exception will be thrown. Types which will never be serialized, e.g., sent over the network or checkpointed to file, do not need to be registered.
 
 Sub-member and element types within registered types are always known statically once the top level type is known. For example, primitive types and STL containers are not registered by default, but can still be used within registered structs. But if you wish to store such types directly into a `KnowledgeBase` or `KnowledgeRecord` as an `Any`, you should register them.
 
 To register a type, call `Any::register_type<T>(const char *)` with your custom type `T`, and a tag string which will be used to identify the type portably, across processes. This tag is not copied, and is kept as the given pointer, so it must remain valid for the remainder of the program lifetime. Typically, a string literal is used. This string should be short if possible. It will be serialized along with each `KnowledgeRecord` storing an `Any` of that type. For example, for a type `YourType`:
 
-```
+```cpp
 Any::register_type<YourType>("YourType");
 ```
 
@@ -94,9 +110,97 @@ These functions should be invoked from main, before any threads are launched (or
 
 Note that registration is only needed for types stored directly.
 
-# The `Any` Type System
+# Cap'n Proto Types
+
+`Any` can store Cap'n Proto messages, in their serialized form. Remember that this
+is different than storing a native C++ type with a
+[Cap'n Proto serialization capability](#capn-proto-serialization).
+Madara provides a template, `CapnObject`, which wraps and stores a Cap'n Proto generated type, which can in turn be stored in an `Any`. Madara also provides the `GenericCapnObject` type which can store any Cap'n Proto message, without needing a generated type. For example, assume a Cap'n Proto message called `Point` contains 3 doubles, `x`, `y`, and `z`, and has been compiled by `capnp compile` into a C++ type:
+
+```cpp
+using namespace capnp;
+MallocMessageBuilder msg;
+auto builder = msg.initRoot<Point>();
+builder.setX(42);
+Any a(CapnObject<Point>(msg));
+```
+
+You can use `GenericCapnObject` to create an any with any loaded schema, even without the type itself:
+
+```cpp
+// Can be any loaded schema; see Cap'n Proto docs for details
+auto schema = Schema::from<Point>();
+auto builder2 = msg.initRoot<DynamicStruct>(schema);
+builder2.set("x", 42);
+Any a2(GenericCapnObject("point", msg));
+```
+
+`GenericCapnObject` is useful for sending data, but cannot not be receieved.
+Unregistered types are rejected by Madara transports and checkpoint readers.
+
+## Registering Cap'n Proto Types
+
+Typically, in C++ code, you should register Cap'n Proto message types using
+their generated type, wrapped in `CapnObject<...>`. For example:
+
+```cpp
+Any::register_type<CapnObject<YourCapnType>("YourCapnType");
+```
+
+This will provide static typing for the Cap'n Proto objects received over the
+network and read from disk.
+
+Madara also provides `RegCapnObject`, which is similar to `GenericCapnObject`,
+except that it knows the schema of the object it holds. This is used primarily
+by the Java and Python ports, which cannot register Cap'n Proto messages as
+statically known C++ types.
+
+To use `RegCapnObject` you must register a Cap'n Proto `StructSchema` with a
+tag name. You may register both a type and a schema to the same tag, but to
+avoid confusion, you should ensure that the type is a `CapnObject<...>`, and the
+schema is the corresponding schema. It is redundant to `register_type` a
+Cap'n Proto message as `RegCapnObject`, as that is the type used when a message
+corresponds to a registered schema, but no registered type.
+
+```cpp
+Any::register_schema("YourType", your_schema);
+```
+
+See the Cap'n Proto documentation, and the test file
+`$MADARA_ROOT/tests/test_any.cpp` for information about loading `StuctSchema`
+from Cap'n Proto schema files.
+
+Once you've registered a tag, you can construct a `RegCapnObject` as:
+
+```cpp
+auto builder3.msg.initRoot<DynamicStruct>(your_schema);
+Any a3(RegCapnObject("YourType", msg));
+```
+
+## Reading Cap'n Proto Types
+
+`Any` types provide a `reader` method for accessing a held Cap'n Proto message
+as a Cap'n Proto reader. This access can be either via specific generated type,
+or through the `DynamicStruct` provided by Cap'n Proto for reflection based
+access. There are 3 variants of the `reader` method:
+
+|#|Form                |Return Type            |Supported By                    |
+|-|--------------------|-----------------------|--------------------------------|
+|1|`any.reader()`      |`DynamicStruct::Reader`|`CapnObject<T>`, `RegCapnObject`|
+|2|`any.reader(schema)`|`DynamicStruct::Reader`|All `CapnObject` variants       |
+|3|`any.reader<T>()`   |`T::Reader`            |`CapnObject<T>`                 |
+
+If a `reader` form is called on an unsuported type, `BadAnyAccess` will be
+thrown. Note that for form 2, if the schema is only used by `GenericCapnObject`.
+It will be ignored for other types.
+
+# Native Type Reflection
 
 The capabilities described on this page previously require knowing the Any type held in the `KnowledgeRecord` statically, at compile time. If this is not possible, `Any` provides runtime reflection capabilities to access internals of values stored in an `Any`. These capabilities are, of course, less efficient than the direct compile-time casting described above.
+
+Note that these capabilities only apply to native C++ types, not Cap'n Proto
+generated types and schemas. For the latter, use the dynamic reflection features
+provided by Cap'n Proto itself.
 
 ## `Any` and `AnyRef`
 
@@ -118,7 +222,7 @@ You can also call `ref<t>()` to access the stored value by reference. This call 
 
 You can also access contained elements by integer or string index, if the stored type supports it. Use `supports_int_index()` and `supports_string_index()` respectively to check if a type stored in an `Any`, or referenced by an `AnyRef`, supports those indexing modes. Call the `at()` method, or use `operator[]()`, passing a `size_t`, `const char *` or `const std::string &` to index the stored value, and return an `AnyRef` to it.
 
-```
+```cpp
 struct Example {
   int i;
   double d;
@@ -159,7 +263,7 @@ You can also use `KnowledgeRecord` as an intermediate type for any stored value 
 
 In addition, `AnyRef` supports `operator=` as a synonym for `assign()`. `Any` itself does not to avoid confusion over whether `assign()` semantics are used or `set()` semantics.
 
-```
+```cpp
 // assign through direct reference
 any("ev")[1]("i").ref<int>() = 42;
 
@@ -173,11 +277,18 @@ any("ev")[1]("i") = 52.1;
 any("ev")[1]("i") = "57";
 ```
 
-# Creating a Custom Type
+# Creating a Custom Native Type
 
-A type supported by `Any` must be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by Madara). To satisfy the last requirement, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `for_each_field` in the same namespace as your type. The function should have the following signature, replacing YourType with your type:
+A type supported by `Any` must be default constructible, copy constructible,
+and support serialization via either the
+[Cereal Library](https://github.com/USCiLab/cereal) (a dependency used by
+Madara), or via translation to a Cap'n Proto struct type.
 
-```
+## Cereal Serialization
+
+To implement a native type backed by Cereal, you can either provide the [functions expected by Cereal](http://uscilab.github.io/cereal/serialization_functions.html), or define a free function `for_each_field` in the same namespace as your type. The function should have the following signature, replacing YourType with your type:
+
+```cpp
 template<typename Fun>
 void for_each_field(Fun &&fun, YourType &val);
 ```
@@ -187,7 +298,7 @@ Your `for_each_field` should call `fun` for each field in your type which you wa
 `const char *` argument holding the field's name (used for JSON serialization) and a reference to the field within
 the given `val`. For example:
 
-```
+```cpp
 struct Example
 {
   int a;
@@ -205,7 +316,7 @@ void for_each_field(Fun &&fun, Example &val)
 
 For base classes, the base class should be referenced by calling `for_each_field` on a reference to that type. For example:
 
-```
+```cpp
 struct Derived : Example
 {
   double x;
@@ -220,11 +331,97 @@ void for_each_field(Fun &&fun, Derived &val)
 
 Your `for_each_field` should look exactly like above. Do not add conditionals, or temporary variables. Every time `for_each_field` is called, the functor passed must be called in exactly the same order, and with the same references, which must refer directly to the value's data members. If you require greater control over serialization, directly implement the `serialize`, `save`, and/or `load` functions that Cereal expects for your type. These will override the generic `for_each_field`-based versions Madara provides.
 
-## Packaging Custom Types
+## Cap'n Proto Serialization
+
+Cap'n Proto's generated C++ types follow a specific reader/builder model that
+doesn't always map well to the types a system might already use, or otherwise
+would want to use. To allow arbitrary native C++ types to interoperate with
+Cap'n Proto (and be compatible with other users of the same schema), Madara
+provides an adaptation system allowing native C++ types to map to Cap'n Proto's
+generated types.
+
+The adapation system requires that you use only a single macro,
+`MADARA_CAPN_MEMBERS`, to setup the mapping. Once this is done, the type may
+be used just like a Cereal-based type. For example, suppose we use the following
+Cap'n Proto schema:
+
+```
+using Cxx = import "c++.capnp";
+$Cxx.namespace("geo_capn");
+
+struct Point {
+  x @0 :Float64;
+  y @1 :Float64;
+  z @2 :Float64;
+}
+```
+
+Then we can write a corresponding native type and map it as follows:
+
+```cpp
+struct Point
+{
+  double x = 0, y = 0, z = 0;
+
+  Point() = default;
+  Point(double x, double y, double z = 0) : x(x), y(y), z(z) {}
+
+  double &getX() { return x; }
+  double &getY() { return y; }
+  double &getZ() { return z; }
+};
+
+MADARA_CAPN_MEMBERS(Point, geo_capn::Point,
+    (x, X)
+    (y, Y)
+    (z, Z)
+  )
+```
+
+The first two arguments are simple: the first is the name of the native C++
+type, which must not have any namespace qualificiation. The macro must be
+used within the same namespace context as the type being mapped. The second
+argument is the name of the Cap'n Proto generated type, and may include
+namespace qualifiers.
+
+The fields are listed as a sequence of parenthesized comma separated
+lists. There are no commas between the individual lists. Each list has two
+elements: a native field name, and the name Cap'n Proto uses to name the
+corresponding accessors in the generated type. This will be an UpperCamelCase
+version of the first element.
+
+This 2-element form is a shorthand which assumes that the field of the native
+type has the same as the name given in the schema for the Cap'n Proto message.
+It also assumes that the first element names a public data member or public
+accessor function member which returns a reference. If more control is
+needed, use the 3-element form. For example, an equiavlent to the above
+macro invocation is:
+
+```cpp
+MADARA_CAPN_MEMBERS(Point, geo_capn::Point,
+    (x, X, [](Point &p) -> double & { return p.x; })
+    (y, Y, &Point::getY)
+    (z, Z, &Point::z)
+  )
+```
+
+The the third element can be a pointer-to-data-member, a
+pointer-to-member-function that takes no arguments and returns a reference,
+or any callable (function, lambda, functor, etc.) that takes a reference to
+the native type, and returns a reference to the field.
+
+Field types map naturally. As long as a field can be accessed as the
+C++ type given in the native type definition, the conversion should work.
+There are several caveats, however: Cap'n Proto message types with Enums,
+Groups and Unions are not currently supported by the translation system,
+and only `std::vector` and `std::array` containers are supported, mapping
+to the Cap'n Proto List type.
+
+## Packaging Custom Native Types
 
 If your types will be used with the Java and Python ports of Madara, you should package them into a shared library, using your platform's initializer function feature for shared libraries to register the types on load. For example, on Linux or MacOSX:
 
-```
+```cpp
 #include "madara/knowledge/Any.h"
 
 using namespace madara;

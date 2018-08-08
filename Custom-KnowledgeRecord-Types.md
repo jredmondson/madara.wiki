@@ -175,6 +175,7 @@ Once you've registered a tag, you can construct a `RegCapnObject` as:
 ```cpp
 auto builder3.msg.initRoot<DynamicStruct>(your_schema);
 Any a3(RegCapnObject("YourType", msg));
+kb.emplace_any("my_point3", a3);
 ```
 
 ## Reading Cap'n Proto Types

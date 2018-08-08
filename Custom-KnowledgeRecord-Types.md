@@ -122,7 +122,7 @@ using namespace capnp;
 MallocMessageBuilder msg;
 auto builder = msg.initRoot<Point>();
 builder.setX(42);
-Any a(CapnObject<Point>(msg));
+kb.set_any("my_point", CapnObject<Point>(msg)));
 ```
 
 You can use `GenericCapnObject` to create an any with any loaded schema, even without the type itself:
@@ -132,7 +132,7 @@ You can use `GenericCapnObject` to create an any with any loaded schema, even wi
 auto schema = Schema::from<Point>();
 auto builder2 = msg.initRoot<DynamicStruct>(schema);
 builder2.set("x", 42);
-Any a2(GenericCapnObject("point", msg));
+kb.set_any("my_other_point", GenericCapnObject("point", msg));
 ```
 
 `GenericCapnObject` is useful for sending data, but cannot not be receieved.

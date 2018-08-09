@@ -4,21 +4,45 @@ Table of Contents
 =================
 
    * [Supported Types](#supported-types)
-   * [The `Any` Class](#the-any-class)
-   * [Manipulating `Any` Objects](#manipulating-any-objects)
-   * [`Any` with `KnowledgeRecord` and `KnowledgeBase`](#any-with-knowledgerecord-and-knowledgebase)
+      * [Loading Native C++ External Types](#loading-native-c-external-types)
+      * [Registering Cap'n Proto Generated Types](#registering-capn-proto-generated-types)
+   * [The Any Class](#the-any-class)
+   * [Accessing Cap'n Proto message Any Objects](#accessing-capn-proto-message-any-objects)
+   * [Manipulating Native C++ Any Objects](#manipulating-native-c-any-objects)
+   * [Any with <code>KnowledgeRecord</code> and <code>KnowledgeBase</code>](#any-with-knowledgerecord-and-knowledgebase)
 
 # Supported Types
 
-To be supported by `Any` a type must be implemented in C++ and be default constructible, copy constructible, and support serialization via the [Cereal Library](https://github.com/USCiLab/cereal). This includes all STL container types and primitive types. Note for Shield AI developers: any type which supports the internal "BufferedStore" class will also support `Any`.
+There are two main kinds of objects supported by `Any`: native C++ types, and
+[Cap'n Proto](https://capnproto.org) messages. Supported native C++ types
+ must be default constructible, copy constructible, and support serialization
+via either the [Cereal Library](https://github.com/USCiLab/cereal), or via
+Madara's [translation system](#capn-proto-serialization) to a compatible
+Cap'n Proto message struct. Note that this translation system is an alternative
+to using Cap'n Proto generated types and schemas directly.
 
-To be used from Java, a custom type must be [registered within C++ code](Custom-KnowledgeRecord-Types#type-registration), or with the predefined `register*` functions provided in the Java port for various commonly used types.
+Types must be registered with Madara using a string "tag" which identifies
+them. This tag should be used on all systems and platforms to refer to the same
+kind of data, but each might register different types, as long as they have
+the same serialized format.
 
-## Loading External Types
+To be used from Java, a native C++ custom type must be
+[registered within C++ code](Custom-KnowledgeRecord-Types#type-registration),
+or with the predefined `Any.register*` functions provided in the Java port
+for various commonly used types.
+
+Cap'n Proto generated types can be
+[registered within Java code](#registering-capn-proto-generated-types), and thus
+do not rely on C++ registration code. Madara uses the
+[capnproto-java](https://dwrensha.github.io/capnproto-java/index.html)
+Java port of Cap'n Proto. Be sure to familiarize yourself with its
+documentatation. Most usage of these types will be driven by that library.
+
+## Loading Native C++ External Types
 
 Custom types may only be defined in C++, but can be made available to Java via a [shared library](Custom-KnowledgeRecord-Types#packaging-custom-types). To load a shared library, use the `System.LoadLibrary()` call. To ensure successful linking, ensure `libMADARA.so` is loaded first. For example:
 
-```
+```java
 public static void main (...)
 {
   System.loadLibrary("MADARA"); // note that "lib" and ".so" are omitted
@@ -28,11 +52,47 @@ public static void main (...)
 }
 ```
 
+## Registering Cap'n Proto Generated Types
+
+To store and load Cap'n Proto messages to and from Any objects in Java, they
+must be registered with the `Any.registerClass()` static method. It takes
+two arguments. The first is is a string "tag" which will be used to portably
+identify the type across all systems using it. The second is the Cap'n Proto
+generated Factory instance. For example, using the generated classes
+for the schema in `$MADARA_ROOT/tests/capnfiles/Point.capn`:
+
+```java
+import org.capnproto.MessageBuilder;
+import ai.madara.tests.capnp.Geo;
+
+// In main, or a function called from it:
+Any.registerClass("Point", Geo.Point.factory);
+```
+
+Note that you must register the Java factory even if the tag is registered in
+C++ or Python already. You will not be able to use any Cap'n Proto message in
+Java with Madara that hasn't been registered in Java.
+
 # The `Any` Class
 
-The Java port provides a version of the C++ implementation of `Any`. To create an `Any`, construct it with the name of a registered class:
+The Java port provides a version of the C++ implementation of `Any`.
 
+To create an `Any` holding a Cap'n Proto message, construct it with a
+capnproto-java MessageBuilder, and pass the type's factor, and MessageBuilder
+into the constructor (or `emplace` method of an existing `Any`):
+
+```java
+MessageBuilder msg = new MessageBuilder();
+Geo.Point.Builder builder = msg.initRoot(Geo.Point.factory);
+builder.setX(12);
+builder.setY(32);
+builder.setZ(47);
+Any any = new Any(Geo.Point.factory, msg);
 ```
+
+To create an `Any` holding a native C++ type, construct it with the name of a registered class:
+
+```java
 /**** C++ code ****/
 struct Point {
   double x, y, z;
@@ -51,11 +111,22 @@ Any map = new Any("smap");
 
 These `Any` objects now hold ownership of a default constructed C++ object. When you are finished with an `Any`, call its `free()` method to destruct that object, and free its memory. A Java `Any` object will call `free()` automatically from its `finalize()` method when garbage collected, but this should not be relied upon. GC in Java is non-deterministic, and might not manage the `Any` object properly since it will only be aware of the relatively small Java object itself, not the arbitrarily large C++ object it owns.
 
-# Manipulating `Any` Objects
+# Accessing Cap'n Proto message `Any` Objects
+
+The `Any` object provides a `reader()` method which will return a capnproto-java
+reader object for the held object. If the held object is not a registered
+Cap'n Proto message, an exception will be thrown. For example:
+
+```java
+Geo.Point.Reader reader = any.reader(Geo.Point.factory);
+assert reader.getX() == 12;
+```
+
+# Manipulating Native C++ `Any` Objects
 
 To access fields and contained elements of the held object, `Any` provides several methods. To access a field, use the `ref()` method, with the name of the field as a string:
 
-```
+```java
 AnyRef xref = point.ref("x");
 ```
 
@@ -63,21 +134,21 @@ The `AnyRef` acts much like `Any` itself, and has most of the same methods, but 
 
 You can modify the data held by the C++ object pointed to by an `AnyRef` using the `assign()` method:
 
-```
+```java
 xref.assign(2);
 point.ref("y").assign(3.5);
 ```
 
 An `AnyRef` (or `Any` itself) can be converted to various types, the ones supported natively by `KnowledgeRecord`. Typically, you'll use `to_integer()`, `to_double()`, or `to_string()`:
 
-```
+```java
 double x = xref.to_double(); // == 2
 double y = point.ref("y").to_double(); // == 3.5
 ```
 
 You can use the `at()` method to access elements of the held type, if it supports indexing by integer or string:
 
-```
+```java
 AnyRef fooRef = map.at("foo"); // Creates a new entry in the map
 map.at("bar").assign("world");
 fooRef.assign("hello");
@@ -91,13 +162,13 @@ You can also call `size()` to call that method on the held object, if it support
 
 You can store `Any` within `KnowledgeRecord`, and in turn into `KnowledgeBase`. To store an `Any` in a `KnowledgeRecord`, simply construct the record with the `Any` object:
 
-```
+```java
 KnowledgeRecord pointRecord = new KnowledgeRecord(point);
 ```
 
 If you have a `KnowledgeRecord`, you can get its contents as an `Any` using the `to_any()` method:
 
-```
+```java
 Any p = pointRecord.to_any();
 ```
 
@@ -105,7 +176,7 @@ This will work on any `KnowledgeRecord`. If it contains an `Any`, you will get a
 
 You can store an `Any` into a `KnowledgeBase` using the `set()` method:
 
-```
+```java
 KnowledgeBase kb = new KnowledgeBase;
 kb.set("pointKey", point);
 ```

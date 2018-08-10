@@ -141,7 +141,7 @@ size_t received_size = fragmenter.from_kb("agent.0.sandbox.files.file.my_file.co
 
 ```
 fragmenter = madara.knowledge.FileFragmenter()
-fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb)
+received_size = fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb)
 file_size = fragmenter.file_size
 file_contents = fragmenter.file_contents
 ```

@@ -20,6 +20,9 @@ Table of Contents
    * [Delete Requests](#delete-requests)
    * [Delete All Requests](#delete-all-requests)
    * [Example Requester Invocation](#example-requester-invocation)
+   * [FileFragmenter Usage](#filefragmenter-usage)
+      * [C++](#c)
+      * [Python](#python)
 
 ---
 
@@ -125,7 +128,7 @@ $MADARA_ROOT/bin/karl -i $MADARA_ROOT/examples/settings/mfs_request.mf -y 1 -ky 
 
 ---
 
-# FileFragmenter Usage for Merging File Fragments
+# FileFragmenter Usage
 
 ## C++
 

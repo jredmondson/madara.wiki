@@ -121,3 +121,19 @@ Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sa
 $MADARA_ROOT/bin/mfs -0f $MADARA_ROOT/examples/settings/mfs_sandboxes.mf -m 239.255.0.1:4150 -t 15 &
 $MADARA_ROOT/bin/karl -i $MADARA_ROOT/examples/settings/mfs_request.mf -y 1 -ky -t 15 -m 239.255.0.1:4150
 ```
+
+---
+
+# FileFragmenter Usage for Merging File Fragments
+
+## C++
+
+```madara::knowledge::FileFragmenter fragmenter;
+size_t received_size = fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb);```
+
+## Python
+
+```fragmenter = madara.knowledge.FileFragmenter()
+fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb)
+file_size = fragmenter.file_size
+file_contents = fragmenter.file_contents```

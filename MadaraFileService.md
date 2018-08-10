@@ -128,12 +128,16 @@ $MADARA_ROOT/bin/karl -i $MADARA_ROOT/examples/settings/mfs_request.mf -y 1 -ky 
 
 ## C++
 
-```madara::knowledge::FileFragmenter fragmenter;
-size_t received_size = fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb);```
+```
+madara::knowledge::FileFragmenter fragmenter;
+size_t received_size = fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb);
+```
 
 ## Python
 
-```fragmenter = madara.knowledge.FileFragmenter()
+```
+fragmenter = madara.knowledge.FileFragmenter()
 fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb)
 file_size = fragmenter.file_size
-file_contents = fragmenter.file_contents```
+file_contents = fragmenter.file_contents
+```

@@ -15,7 +15,8 @@ Table of Contents
    * [1. Text Checkpointing](#1-text-checkpointing)
    * [2. Binary Checkpointing](#2-binary-checkpointing)
    * [3. Configuring with CheckpointSettings](#3-configuring-with-checkpointsettings)
-   * [4. Debugging Checkpoints](#4-debugging-checkpoints)
+   * [4. Checkpoint Streaming](#4-checkpoint-streaming)
+   * [5. Debugging Checkpoints](#5-debugging-checkpoints)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 
@@ -160,7 +161,29 @@ To see some helpful examples of ways to use prefixes, check out the [test_checkp
 
 ----
 
-# 4. Debugging Checkpoints
+# 4. Checkpoint Streaming
+
+**Note: this section documents an upcoming feature not yet pushed to Madara master**
+
+Normally, checkpoints are saved only when `save_checkpoint` is called, and while differential checkpoints are supported, they only save the current values in the `KnowledgeBase`. To ensure all knowledge that passes through the `KnowledgeBase`, i.e., even update to every `KnowledgeRecord`, `save_checkpoint` would need to be called at least as frequently as the most frequently updated record. As an alternative for this use case, Madara provides a streaming capability to automatically generate comprehensive checkpoints over time which will contain all modifications to records.
+
+To start streaming, call `KnowledgeBase::attach_streamer()` with a `CheckpointStreamer` object. A `CheckpointStreamer` object is constructed with a `CheckpointSettings` object which configures the checkpointing in same ways as above, except that `reset_checkpoint` is ignored; streaming acts separately from the differential checkpointing system. The constructor also takes a reference to the `KnowledgeBase` it will attached to, and a hertz rate. Updates will not be written to the disk immediately. The are batched in-memory, and written at the hertz rate given. If during a period no updates occured, the disk will not be written to at all.
+
+For example:
+
+```cpp
+KnowledgeBase kb;
+CheckpointSettings settings;
+settings.filename = "stream.stk";
+kb.attach_streamer(std::move(settings), kb, 100); // write up to 100 times per second
+
+kb.set("var1", 1); // will be written to disk within 10 ms
+kb.set("var1", 2); // will also be written, in addition to the previous value
+```
+
+----
+
+# 5. Debugging Checkpoints
 Need to see what you've saved without writing code with `KnowledgeBase::load_context`. Need to just quickly inspect binary or text checkpointings? The KaRL interpreter has you covered. `karl` is located in the `$MADARA_ROOT/bin`  directory on your file system, and it's so useful for debugging that we recommend people add `$MADARA_ROOT/bin` to their PATH variable, just so they can run `karl` from the command line instead of `$MADARA_ROOT/bin/karl` (which can be annoying).
 
 Anyway, here's how to load a text checkpoint (the results of `save_as_karl`) and print out the knowledge.

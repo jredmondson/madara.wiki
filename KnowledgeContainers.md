@@ -562,6 +562,35 @@ for (auto record: snapshot)
 }
 ~~~~~~
 
+----
+
+## 1.7 NativeCircularBufferConsumer
+
+** Note: this section documents an upcoming feature not yet pushed to Madara master **
+
+Madara's `KnowledgeRecord` can hold an internal circular buffer. It can be configured with a finite history capacity, and will then keep all updates, local or remote, to it over time, up to that capacity. This feature provides, inherently, most of the features of `CircularBuffer` and `CircularBufferConsumer`, however, to provide the independent consumer capability, Madara provdes the `NativeCircularBufferConsumer`. This class works much like `CircularBufferConsumer`, but provides only the `consume` methods for accessing data, and operates on a single `KnowledgeRecord`, rather than a set of them.
+
+```cpp
+KnowledgeBase kb;
+kb.set("foo", 1);
+kb.set_history_capacity("foo", 10);
+kb.set("foo", 2);
+kb.set("foo", 3);
+
+assert(kb.get_newest("foo") == 3);
+assert(kb.get_oldest("foo") == 1);
+assert(kb.get_newest("foo", 2)[0] == 2);
+
+NativeCircularBufferConsumer consumer1("foo", kb);
+NativeCircularBufferConsumer consumer2("foo", kb);
+
+assert(consumer1.consume() == 1);
+assert(consumer2.consume() == 1); // Each consume independently
+assert(consumer1.consume() == 2);
+assert(consumer2.consume() == 2);
+
+assert(kb.get_oldest("foo") == 1); // Underlying record isn't changed
+```
 
 ----
 

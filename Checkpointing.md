@@ -163,8 +163,6 @@ To see some helpful examples of ways to use prefixes, check out the [test_checkp
 
 # 4. Checkpoint Streaming
 
-**Note: this section documents an upcoming feature not yet pushed to Madara master**
-
 Normally, checkpoints are saved only when `save_checkpoint` is called, and while differential checkpoints are supported, they only save the current values in the `KnowledgeBase`. To ensure all knowledge that passes through the `KnowledgeBase`, i.e., even update to every `KnowledgeRecord`, `save_checkpoint` would need to be called at least as frequently as the most frequently updated record. As an alternative for this use case, Madara provides a streaming capability to automatically generate comprehensive checkpoints over time which will contain all modifications to records.
 
 To start streaming, call `KnowledgeBase::attach_streamer()` with a `CheckpointStreamer` object. A `CheckpointStreamer` object is constructed with a `CheckpointSettings` object which configures the checkpointing in same ways as above, except that `reset_checkpoint` is ignored; streaming acts separately from the differential checkpointing system. The constructor also takes a reference to the `KnowledgeBase` it will attached to, and a hertz rate. Updates will not be written to the disk immediately. The are batched in-memory, and written at the hertz rate given. If during a period no updates occured, the disk will not be written to at all.

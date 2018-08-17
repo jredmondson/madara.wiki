@@ -21,6 +21,7 @@ Table of Contents
    * [Responses](#responses)
    * [Delete Requests](#delete-requests)
    * [Delete All Requests](#delete-all-requests)
+   * [Useful Command Line Args](#useful-command-line-args)
    * [Example Requester Invocation](#example-requester-invocation)
    * [FileFragmenter Usage](#filefragmenter-usage)
       * [C++](#c)
@@ -97,7 +98,7 @@ Once you've received all file fragments, you shouldn't need to request again.
 
 It is often useful to request all files within a sandbox. To do this, simply specify `all_files` in the sandbox with the sync request.
 
-A delete all request takes the form of:\
+A request all takes the form of:\
 `{a.prefix}.sync.sandbox.{s.id}.all_files=1`
 
 Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sandbox where the files are located. 
@@ -145,10 +146,22 @@ Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sa
 
 ---
 
+# Useful Command Line Args
+
+Command line args for MFS can be printed out using `-h` or `--help`. Some of the more interesting command line arguments are:
+
+```
+-esb | --send-bandwidth bytes  : enforce send bandwidth of a certain number of bytes per second
+--ssl password                 : encrypt with SSL (requires ssl feature during MADARA build)
+--lz4                          : use LZ4 compression (requires lz4 feature during MADARA build)    
+```
+
+---
+
 # Example Requester Invocation
 
 ```
-$MADARA_ROOT/bin/mfs -0f $MADARA_ROOT/examples/settings/mfs_sandboxes.mf -m 239.255.0.1:4150 -t 15 &
+$MADARA_ROOT/bin/mfs -0f $MADARA_ROOT/examples/settings/mfs_sandboxes.mf -m 239.255.0.1:4150 -esb 4000000 &
 $MADARA_ROOT/bin/karl -i $MADARA_ROOT/examples/settings/mfs_request.mf -y 1 -ky -t 15 -m 239.255.0.1:4150
 ```
 

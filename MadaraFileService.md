@@ -169,6 +169,8 @@ $MADARA_ROOT/bin/karl -i $MADARA_ROOT/examples/settings/mfs_request.mf -y 1 -ky 
 
 # FileFragmenter Usage
 
+The Madara File Service (MFS) was written to allow programmatic and automated file transfer. To facilitate receiving file fragments and piecing them back together, we have written a helper class called [FileFragmenter](https://madara.readthedocs.io/en/latest/dc/d4a/classmadara_1_1knowledge_1_1FileFragmenter.html). FileFragmenter can split a file into pieces (which we use in MFS) or piece them back together from the knowledge base. Below, you'll see some examples of how to use the class in C++ and Python.
+
 ## C++
 
 ```

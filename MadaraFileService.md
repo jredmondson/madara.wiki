@@ -16,6 +16,7 @@ Table of Contents
    * [Sandboxes](#sandboxes)
    * [Digests](#digests)
    * [Requests](#requests)
+   * [Fragment Requests](#fragment-requests)
    * [Responses](#responses)
    * [Delete Requests](#delete-requests)
    * [Delete All Requests](#delete-all-requests)
@@ -78,9 +79,9 @@ This allows requesters to simply repeat their requests and the MFS will handle t
 
 ---
 
-# Request Fragments
+# Fragment Requests
 
-You can also specify fragments of a file be sent over the network. This is very useful if you made a request for a full file, but only part of the file arrived. Request Fragments are initiated in a very similar way to requesting a full file. The MFS has on-receive filters that respond to any knowledge sent by other applications with the same MADARA endpoints and with the same buffer filters (e.g., encryption and compression). The Request Fragments are enqueued into buffer that exists between the on-receive filter and a response generator that handles these requests in the queue. The main difference between a Request and a Request Fragment is that the latter has a type of an integer array instead of an integer value of the last modified timestamp.
+You can also specify fragments of a file be sent over the network. This is very useful if you made a request for a full file, but only part of the file arrived. Fragment Requests are initiated in a very similar way to requesting a full file. The MFS has on-receive filters that respond to any knowledge sent by other applications with the same MADARA endpoints and with the same buffer filters (e.g., encryption and compression). The Fragment Requests are enqueued into buffer that exists between the on-receive filter and a response generator that handles these requests in the queue. The main difference between a Request and a Fragment Request is that the latter has a type of an integer array instead of an integer value of the last modified timestamp.
 
 A request fragment takes the form of:\
 `{a.prefix}.sync.sandbox.{s.id}.file.{f.name}=[{f.frag#},{f.frag#}...]`

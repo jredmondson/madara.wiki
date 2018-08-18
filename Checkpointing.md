@@ -16,7 +16,8 @@ Table of Contents
    * [2. Binary Checkpointing](#2-binary-checkpointing)
    * [3. Configuring with CheckpointSettings](#3-configuring-with-checkpointsettings)
    * [4. Checkpoint Streaming](#4-checkpoint-streaming)
-   * [5. Debugging Checkpoints](#5-debugging-checkpoints)
+   * [5. Reading Checkpoints](#5-reading-checkpoints)
+   * [6. Debugging Checkpoints](#6-debugging-checkpoints)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 
@@ -165,7 +166,7 @@ To see some helpful examples of ways to use prefixes, check out the [test_checkp
 
 Normally, checkpoints are saved only when `save_checkpoint` is called, and while differential checkpoints are supported, they only save the current values in the `KnowledgeBase`. To ensure all knowledge that passes through the `KnowledgeBase`, i.e., even update to every `KnowledgeRecord`, `save_checkpoint` would need to be called at least as frequently as the most frequently updated record. As an alternative for this use case, Madara provides a streaming capability to automatically generate comprehensive checkpoints over time which will contain all modifications to records.
 
-To start streaming, call `KnowledgeBase::attach_streamer()` with a `CheckpointStreamer` object. A `CheckpointStreamer` object is constructed with a `CheckpointSettings` object which configures the checkpointing in same ways as above, except that `reset_checkpoint` is ignored; streaming acts separately from the differential checkpointing system. The constructor also takes a reference to the `KnowledgeBase` it will attached to, and a hertz rate. Updates will not be written to the disk immediately. The are batched in-memory, and written at the hertz rate given. If during a period no updates occured, the disk will not be written to at all.
+To start streaming, call [`KnowledgeBase::attach_streamer()`](https://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html#ab126b6a8f208c92526768dded211c5ff) with a [`CheckpointStreamer`](https://madara.readthedocs.io/en/latest/d3/d6f/classmadara_1_1knowledge_1_1CheckpointStreamer.html) object. A `CheckpointStreamer` object is constructed with a `CheckpointSettings` object which configures the checkpointing in same ways as above, except that `reset_checkpoint` is ignored; streaming acts separately from the differential checkpointing system. The constructor also takes a reference to the `KnowledgeBase` it will attached to, and a hertz rate. Updates will not be written to the disk immediately. The are batched in-memory, and written at the hertz rate given. If during a period no updates occured, the disk will not be written to at all.
 
 For example:
 
@@ -181,7 +182,45 @@ kb.set("var1", 2); // will also be written, in addition to the previous value
 
 ----
 
-# 5. Debugging Checkpoints
+# 5. Reading Checkpoints
+
+The `KnowledgeBase` itself provides a [`load_context` member function](InteractingWithTheKnowledgeBase#5c-loading-a-checkpoint) which loads a checkpoint with a variety of settings, including filtering by variable name
+prefix, and limiting to a time range. This function is implemented using a [`CheckpointReader`](https://madara.readthedocs.io/en/latest/d1/d9f/classmadara_1_1knowledge_1_1CheckpointReader.html) class, which may
+be used directly to iterate over a checkpoint, and handle record updates one-at-a-time. This may be useful,
+for example, for playing back updates in directly managed way, and converting checkpoint files into other formats.
+
+The `CheckpointReader` class constructor takes a [`CheckpointSettings`](https://madara.readthedocs.io/en/latest/df/dc0/classmadara_1_1knowledge_1_1CheckpointSettings.html) class, and uses its contents just like
+`load_context` (except it ignores the `clear_knowledge` flag, since it doesn't directly interact with `KnowledgeBase`).
+It provides a `next()` member function which returns the next update (not filtered by the settings given), starting from the first written. Note that these are not necessarily in time-of-insertion (to `KnowledgeBase`) order, unless the checkpoint is from the streaming checkpoint system. The return value is a `std::pair<std::string, KnowledgeRecord>` containing the variable name, and new value. When no updates remain, this function returns an empty string for the variable name.
+
+For example, to print the contents of a checkpoint, you might use the following:
+
+```cpp
+#include "madara/knowledge/KnowledgeBase.h"
+using namespace madara::knowledge;
+
+...
+
+CheckpointSettings settings;
+settings.filename = "mycheckpoint.kb";
+CheckpointReader reader(std::move(settings));
+for(;;) {
+  auto cur = reader.next();
+  if (cur.first == "") { break; }
+  std::out << reader.first << ": " << reader.second;
+}
+```
+
+This class also provides additional member functions:
+
+* `start()` opens the checkpoint and performs the initialization, but stops before reading any updates. Subsequent calls to `next()` will return updates. This call is optional, as `next()` will call it automatically if need be.
+* `get_total_read()` returns the total number of bytes read from the checkpoint so far.
+* `get_file_header()` returns a pointer to the checkpoint's [`FileHeader`](https://madara.readthedocs.io/en/latest/d9/d60/classmadara_1_1knowledge_1_1FileHeader.html) metadata. Must call `start()` or `next()` first. If not, returns `nullptr`.
+* `is_open()` returns true if the reader has an open checkpoint file. Open files are closed when the reader is destructed.
+
+----
+
+# 6. Debugging Checkpoints
 Need to see what you've saved without writing code with `KnowledgeBase::load_context`. Need to just quickly inspect binary or text checkpointings? The KaRL interpreter has you covered. `karl` is located in the `$MADARA_ROOT/bin`  directory on your file system, and it's so useful for debugging that we recommend people add `$MADARA_ROOT/bin` to their PATH variable, just so they can run `karl` from the command line instead of `$MADARA_ROOT/bin/karl` (which can be annoying).
 
 Anyway, here's how to load a text checkpoint (the results of `save_as_karl`) and print out the knowledge.

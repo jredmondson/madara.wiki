@@ -174,7 +174,8 @@ For example:
 KnowledgeBase kb;
 CheckpointSettings settings;
 settings.filename = "stream.stk";
-kb.attach_streamer(std::move(settings), kb, 100); // write up to 100 times per second
+auto streamer = utility::mk_unique<CheckpointStreamer>(std::move(settings), kb, 100);
+kb.attach_streamer(std::move(streamer)); // write up to 100 times per second
 
 kb.set("var1", 1); // will be written to disk within 10 ms
 kb.set("var1", 2); // will also be written, in addition to the previous value

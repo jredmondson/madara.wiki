@@ -96,9 +96,11 @@ By default, all arguments on the command line that do not match reserved command
 
 Will print out:
 
-```Knowledge in Knowledge Base:
+```
+Knowledge in Knowledge Base:
 agent.0.location=32.000000, 70.111200, 1000.000000
-agent.0.orientation=60.077000, 108.531700, 42.979100```
+agent.0.orientation=60.077000, 108.531700, 42.979100
+```
 
 Now, let's instead save that knowledge as a text file and a binary file. We'll call these new knowledge bases `agent_info.mf` and `agent_info.kb`.
 
@@ -132,7 +134,8 @@ As an example of how this works, consider the following counting logic.
 
 The result of running this option will be:
 
-```Knowledge in Knowledge Base:
+```
+Knowledge in Knowledge Base:
 .count=1
 
 Knowledge in Knowledge Base:
@@ -163,6 +166,7 @@ Knowledge in Knowledge Base:
 .count=10
 
 Knowledge in Knowledge Base:
-.count=11```
+.count=11
+```
 
 And the evaluation will short-circuit before the timeout of 15 seconds. You can use karl to evaluate knowledge as it comes across the network and can make very complicated logics to check for success or failure conditions. For an example of a more complicated success/fail check, see the [line intersection test](https://github.com/jredmondson/gams/blob/master/resources/karl/line_intersection/karl_zone_coverage_check.mf).

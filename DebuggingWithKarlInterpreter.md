@@ -46,39 +46,123 @@ The above would print out any variable in the knowledge base that begins with `a
 
 ---
 
-# Saving Data For Later
+# Saving Data
 
 There are various command line arguments for saving data in text and binary formats. Text formats are human-readable but slower to save and load. Binary formats are fast but illegible to humans without loading the formats in karl or any MADARA application through the `KnowledgeBase::load_context` function.
 
 To save data in binary formats, you have the following options:
 
 1. `-sb`: save the full context to a file
-2. `-sc`: save a diff to a file
+2. `-sc`: save a diff to a file. This option should be paired with a `-0b` (see [Loading Initial Data](#loading-initial-data) to get useful results
 
 To save data in text formats, you have the following options:
 
 1. `-s`: save the knowledge base in the KaRL language
 2. `-sj`: save the knowledge base in JSON
 
-You can shape what data is saved by adding prefixes to the save function with the `-scp` option. For instance, if you'd like to save only `agent.0` and `agent.1` prefixes to a binary knowledge base, then you can do the following:
+By default all variables are saved. You can shape what data is saved by adding prefixes to the save function with the `-scp` option. For instance, if you'd like to save only `agent.0` and `agent.1` prefixes to a binary knowledge base, then you can do the following:
 
 ```$MADARA_ROOT/bin/karl -scp 'agent.0' -scp 'agent.1' -sb test.kb -k -t 15 -m 239.255.0.1:4150```
 
 ---
 
-# Loading Initial Data
+# Loading Data
 
 Data can be loaded from a text-based format or a binary format. Text formats are human-readable but slower to save and load. Binary formats are fast but illegible to humans.
 
 There are several different modes of loading contexts. You can load files initially or you could repeatedly load files (e.g., to evaluate a KaRL script at a certain periodicity). In this section, we'll only discuss data loading.
 
-There is only one text format for data currently supported by KaRL for loading. You can load KaRL in the following ways:
+To load data in binary formats, you can use the following:
 
+1. `-0b`: load the results of any `-sb` or -`sc` operation from karl or `KnowledgeBase::save_context` or `KnowledgeBase::save_checkpoint`
 
+To load data in text formats, you can use the following:
 
+1. `-0f`: load the knowledge base in the KaRL language
 
+By default all variables are loaded. You can shape what variable prefixes you want to load with the `-lcp` option. This option is similar to `-scp`. As an example, if you'd like to just print the variables that start with `agent.0` contained in a saved knowledge base, you could do the following:
 
+```$MADARA_ROOT/bin/karl -lcp 'agent.0' -0b test.kb -k```
 
+---
 
+# Executing Logic
 
+KaRL can be used to build a knowledge base or even an executable system from scratch. There are examples of self-stabilizing systems with karl, but most people just use karl to create a Knowledge Base that can then be used to seed information in another application, agent, etc.
 
+By default, all arguments on the command line that do not match reserved command line options are logics. For instance:
+
+```$MADARA_ROOT/bin/karl -k "agent.0.location=[32.0, 70.1112, 1000] ; agent.0.orientation=[60.077, 108.5317, 42.9791]"```
+
+Will print out:
+
+```Knowledge in Knowledge Base:
+agent.0.location=32.000000, 70.111200, 1000.000000
+agent.0.orientation=60.077000, 108.531700, 42.979100```
+
+Now, let's instead save that knowledge as a text file and a binary file. We'll call these new knowledge bases `agent_info.mf` and `agent_info.kb`.
+
+```$MADARA_ROOT/bin/karl -k "agent.0.location=[32.0, 70.1112, 1000] ; agent.0.orientation=[60.077, 108.5317, 42.9791]" -s agent_info.mf -sb agent_info.kb```
+
+See [Saving Data](#saving-data) for more options on saving knowledge.
+
+You could then load that information later, from any terminal or any agent that has access to these files, with either:
+
+```$MADARA_ROOT/bin/karl -k -0f agent_info.mf```
+
+or
+
+```$MADARA_ROOT/bin/karl -k -0b agent_info.kb```
+
+See [Loading Data](#loading-data) for more options on loading knowledge
+
+---
+
+## Periodically Executing Logic
+
+For persistent monitoring of executing systems, you often want to periodically evaluate a logic to detect failures during knowledge transfer of active systems. Here are some of the relevant options to keep in mind:
+
+1. Any logics that you specify (a non-reserved keyword on the command line) will be evaluated either once (by default) or periodically by specifying `-y some_period_in_s`. So, `-y 0.5` would mean to evaluate the logic every half second.
+2. You can save logics and use them later by specifying the `-i` option with a KaRL script. Pairing `-i` with `-y some_period_in_s` will evaluate any files and logics you specify on the command line at the period you specify.
+3. If you actually want to check for a condition in the logic (the return value is not zero), then use the `-c` option.
+
+As an example of how this works, consider the following counting logic.
+
+```$MADARA_ROOT/bin/karl -ky -y 1 "++.count ;> .count > 10" -t 15 -c```
+
+The result of running this option will be:
+
+```Knowledge in Knowledge Base:
+.count=1
+
+Knowledge in Knowledge Base:
+.count=2
+
+Knowledge in Knowledge Base:
+.count=3
+
+Knowledge in Knowledge Base:
+.count=4
+
+Knowledge in Knowledge Base:
+.count=5
+
+Knowledge in Knowledge Base:
+.count=6
+
+Knowledge in Knowledge Base:
+.count=7
+
+Knowledge in Knowledge Base:
+.count=8
+
+Knowledge in Knowledge Base:
+.count=9
+
+Knowledge in Knowledge Base:
+.count=10
+
+Knowledge in Knowledge Base:
+.count=11```
+
+And the evaluation will short-circuit before the timeout of 15 seconds. You can use karl to evaluate knowledge as it comes across the network and can make very complicated logics to check for success or failure conditions. For an example of a more complicated success/fail check, see the [line intersection test](https://github.com/jredmondson/gams/blob/master/resources/karl/line_intersection/karl_zone_coverage_check.mf).

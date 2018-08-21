@@ -104,7 +104,9 @@ agent.0.orientation=60.077000, 108.531700, 42.979100
 
 Now, let's instead save that knowledge as a text file and a binary file. We'll call these new knowledge bases `agent_info.mf` and `agent_info.kb`.
 
-```$MADARA_ROOT/bin/karl -k "agent.0.location=[32.0, 70.1112, 1000] ; agent.0.orientation=[60.077, 108.5317, 42.9791]" -s agent_info.mf -sb agent_info.kb```
+```
+$MADARA_ROOT/bin/karl -k "agent.0.location=[32.0, 70.1112, 1000] ; agent.0.orientation=[60.077, 108.5317, 42.9791]" -s agent_info.mf -sb agent_info.kb
+```
 
 See [Saving Data](#saving-data) for more options on saving knowledge.
 

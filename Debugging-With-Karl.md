@@ -172,3 +172,93 @@ Knowledge in Knowledge Base:
 ```
 
 And the evaluation will short-circuit before the timeout of 15 seconds. You can use karl to evaluate knowledge as it comes across the network and can make very complicated logics to check for success or failure conditions. For an example of a more complicated success/fail check, see the [line intersection test](https://github.com/jredmondson/gams/blob/master/resources/karl/line_intersection/karl_zone_coverage_check.mf).
+
+---
+
+# Keeping Track of Originator Stats
+
+The `karl` command line tool can keep track of variable and originator stats by using the `-ps` and `-py` arguments. If either of these are used, an aggregate filter is added to the transport with tracks stats of variable updates by originator. These stats are then printed out at the appropriate, user-specified time.
+
+As an example of how this works, consider the following counting logic.
+
+```$MADARA_ROOT/bin/karl -y 1 -py -t 15 -m 239.255.0.1:4150```
+
+This would launch karl for 15s and every 1s, it will print out originator and variable stats. For instance, when paired with the Madara File Service (MFS), an example printout for the above is the following:
+
+```
+****Originator Stats****
+from: mfs_agent: 15 updates (@1.15hz)(@0.12KB/s)
+****Variable Stats****
+agent.0.sandbox.files.description:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.04KB/s)
+agent.0.sandbox.files.file.build_checkpoint.sh.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.build_checkpoint.sh.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.init.mf.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.init.mf.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/chapter16.mp3.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/chapter16.mp3.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/chapter6.mp3.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/chapter6.mp3.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/init.mf.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/init.mf.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/tpn.mobi.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.file.samples/tpn.mobi.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.files.name:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.01KB/s)
+agent.0.sandbox.projects.description:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.04KB/s)
+agent.0.sandbox.projects.file.mfs.out.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.projects.file.mfs.out.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.projects.file.new_file.out.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.projects.file.new_file.out.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.projects.file.test_checkpointing.out.last_modified:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.projects.file.test_checkpointing.out.size:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.00KB/s)
+agent.0.sandbox.projects.name:
+  from: mfs_agent: 15 updates (@1.15hz)(@0.02KB/s)
+```
+
+---
+
+## Reducing Stats Printouts
+
+Printouts can be limited for variable stats by a set of prefixes defined on the command line with the `-kp` option. For instance, the above printouts can be reduced to just the `new_file.out` file prefixes by saying `-kp agent.0.sandbox.projects.file.new_file.out`, like the following:
+
+```$MADARA_ROOT/bin/karl -kp agent.0.sandbox.projects.file.new_file.out -y 1 -py -t 15 -m 239.255.0.1:4150```
+
+Which results in the example following printout (compare to the above):
+
+```
+****Originator Stats****
+from: mfs_agent: 16 updates (@1.14hz)(@0.12KB/s)
+****Variable Stats****
+agent.0.sandbox.projects.file.new_file.out.last_modified:
+  from: mfs_agent: 16 updates (@1.14hz)(@0.00KB/s)
+agent.0.sandbox.projects.file.new_file.out.size:
+  from: mfs_agent: 16 updates (@1.14hz)(@0.00KB/s)
+```
+
+---
+
+## A note about originator strings
+
+By default, if no host is specified when creating knowledge base transports, the underlying KB will generate a UUID to uniquely identify itself to other KBs. This unique identifier is used to distinguish hosts for the purpose of dropping messages and some authentication activities. These strings can be a max of 64 chars long, and default terminal windows are 80 columns wide. If you are having trouble understanding the output of the Originator Stats printouts, you can either grow your terminal wider than 80 columns, or you can change the hostname of your agents to something short, unique and useful.
+
+For instance, the Madara File Service (MFS) can be started with a hostname via its `-o` option. A reasonably unique identifier for an instance of MFS might be `<servername>.mfs`. To create an instance of mfs like this, you can call mfs on the command line with `$MADARA_ROOT/bin/mfs -o "server1.mfs"`

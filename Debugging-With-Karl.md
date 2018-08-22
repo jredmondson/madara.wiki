@@ -4,6 +4,23 @@ When you compile MADARA, you also compile a few useful tools that can help you w
 
 ---
 
+Table of Contents
+=================
+
+   * [The KaRL Interpreter](#the-karl-interpreter)
+   * [Main Features](#main-features)
+   * [Connecting to other Agents](#connecting-to-other-agents)
+   * [Shaping what is Printed](#shaping-what-is-printed)
+   * [Saving Data](#saving-data)
+   * [Loading Data](#loading-data)
+   * [Executing Logic](#executing-logic)
+      * [Periodically Executing Logic](#periodically-executing-logic)
+   * [Keeping Track of Originator Stats](#keeping-track-of-originator-stats)
+      * [Reducing Stats Printouts](#reducing-stats-printouts)
+      * [A note about originator strings](#a-note-about-originator-strings)
+
+---
+
 # Main Features
 
 The `karl` command-line interpreter is a full-featured process with interactive help (`-h` | `--help`), configurable transport, and built-in knowledge base. It includes the following capabilities:

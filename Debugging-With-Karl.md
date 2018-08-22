@@ -53,7 +53,7 @@ There are three main options for printing in karl. These options are:
 
 1. `-k`: printing knowledge at the end, when everything is finished (such as KaRL logic evaluations)
 2. `-ky`: printing knowledge at a certain period. This must be used in conjunction with a period (`-y` and a wait period, in seconds--e.g., `-y 0.5` for a half-second period between evaluations/prints).
-3. `--debug`: higher level debugging which includes adding an on-receive filter that shows the full TransportContext information of sender, bandwidth usage, etc.
+3. `--debug`: higher level debugging which includes adding an on-receive filter that shows the full TransportContext information of sender, bandwidth usage, etc. every time a message is received from another KnowledgeBase
 
 In addition, you can tailor what is printed out in `-k` and `-ky` by using the `-kp` option, which adds a knowledge variable prefix that you are interested in. To print out specific variables from a multicast ip every 1 second for 15 seconds, you can do the following:
 

@@ -1,6 +1,6 @@
 Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource Allocation project!
 
-[Main Page](http://madara.ai) | [Installation](Installation) | [Youtube Tutorials](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3) | [Style and Coding Guide](Style-and-Coding-Guide) | [Developer Guidelines](Developer-Guidelines)
+[Main Page](http://madara.ai) | [Installation](Installation) | [Youtube Tutorials](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3)
 
 ***
 
@@ -23,3 +23,9 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 # Python
 **Python Programming Guide**\
 [Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) ([Custom Types](Python-Custom-KnowledgeRecord-Types)) | [Networking](PythonInteractingWithTheTransport) | [Containers](PythonKnowledgeContainers) | [Knowledge Performance](KnowledgePerformance) | [Debugging Applications](Debugging-With-Karl)
+
+***
+
+# Repository Developers
+
+[Style and Coding Guide](Style-and-Coding-Guide) | [Developer Guidelines](Developer-Guidelines)

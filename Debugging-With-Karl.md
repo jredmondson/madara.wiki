@@ -194,7 +194,7 @@ And the evaluation will short-circuit before the timeout of 15 seconds. You can 
 
 # Keeping Track of Originator Stats
 
-The `karl` command line tool can keep track of variable and originator stats by using the `-ps` and `-py` arguments. If either of these are used, an aggregate filter is added to the transport with tracks stats of variable updates by originator. These stats are then printed out at the appropriate, user-specified time.
+The `karl` command line tool can keep track of variable and originator stats by using the `-ps` and `-py` arguments. If either of these are used, an aggregate filter is added to the transport that tracks stats of variable updates by originator. These stats are then printed out at the appropriate, user-specified time.
 
 As an example of how this works, consider the following counting logic.
 

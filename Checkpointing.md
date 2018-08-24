@@ -183,7 +183,7 @@ knowledge::CheckpointSettings settings;
 
 settings.filename = "stream.stk";
 
-auto streamer = utility::mk_unique<knowledge::CheckpointStreamer>(std::move(settings), kb, 100);
+auto streamer = std::make_unique<knowledge::CheckpointStreamer>(std::move(settings), kb, 100);
 kb.attach_streamer(std::move(streamer)); // write up to 100 times per second
 
 kb.set("var1", 1); // will be written to disk within 10 ms

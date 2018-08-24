@@ -259,8 +259,9 @@ This is just the tip of the iceberg with the KaRL interpreter. The interpreter i
 
 # 7. Checkpoint Player
 
-In addition to the ability to read checkpoints and iterate through them as shown earlier, you can also attach a player that will update a knowledge base in accordance to the time differences in a Serialized Temporal Knowledge base (STK). The following illustrates the usage of `knowledge::CheckpointPlayer`
+In addition to the ability to read checkpoints and iterate through them as shown earlier, you can also attach a player that will update a knowledge base in accordance to the time differences in a Serialized Temporal Knowledge base (STK).
 
+The following illustrates the usage of `knowledge::CheckpointPlayer`:
 ```cpp
 using knowledge = madara::knowledge;
 using utility = madara::utility;

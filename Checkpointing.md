@@ -18,6 +18,7 @@ Table of Contents
    * [4. Checkpoint Streaming](#4-checkpoint-streaming)
    * [5. Reading Checkpoints](#5-reading-checkpoints)
    * [6. Debugging Checkpoints](#6-debugging-checkpoints)
+   * [7. Checkpoint Player](#7-checkpoint-player)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 
@@ -241,6 +242,37 @@ karl -0b my_database.kb -k
 The above tells the KaRL interpreter to load an initial binary checkpoint located at my_database.kb and then to print the resulting, final knowledge
 
 This is just the tip of the iceberg with the KaRL interpreter. The interpreter is actually network transport capable, and can be configured with UDP unicast, broadcast, or multicast or even 0MQ to listen to or even send knowledge to other agents using MADARA. It's a great tool for debugging. To see all of the powerful options, simply pass in `-h` or `--help` to get detailed usage information.
+
+----
+
+# 7. Checkpoint Player
+
+In addition to the ability to read checkpoints and iterate through them as shown earlier, you can also attach a player that will update a knowledge base in accordance to the time differences in a Serialized Temporal Knowledge base (STK). The following illustrates the usage of `knowledge::CheckpointPlayer`
+
+```
+using knowledge = madara::knowledge;
+using utility = madara::utility;
+
+knowledge::CheckpointSettings settings;
+knowledge::KnowledgeBase kb;
+
+// configure checkpoint settings
+settings.filename = "knowledge_changes.stk"
+settings.playback_simtime = true;
+
+// create the CheckpointPlayer
+knowledge::CheckpointPlayer player (kb.get_context (), settings);
+
+// start the player thread, which will update the KB in approximate time
+player.start();
+
+// print the contents of the kb over 10s
+for (int i = 0; i < 10; ++i)
+{
+  kb.print ();
+  utility::sleep (1.0);
+}
+```
 
 ----
 

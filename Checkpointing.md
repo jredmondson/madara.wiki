@@ -263,6 +263,7 @@ In addition to the ability to read checkpoints and iterate through them as shown
 
 The following illustrates the usage of `knowledge::CheckpointPlayer`:
 ```cpp
+#include "madara/knowledge/CheckpointPlayer.h"
 #include "madara/knowledge/KnowledgeBase.h"
 #include "madara/utility/Utility.h"
 
@@ -273,7 +274,7 @@ knowledge::CheckpointSettings settings;
 knowledge::KnowledgeBase kb;
 
 // configure checkpoint settings
-settings.filename = "knowledge_changes.stk"
+settings.filename = "knowledge_changes.stk";
 settings.playback_simtime = true;
 
 // create the CheckpointPlayer

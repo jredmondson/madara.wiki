@@ -263,6 +263,9 @@ In addition to the ability to read checkpoints and iterate through them as shown
 
 The following illustrates the usage of `knowledge::CheckpointPlayer`:
 ```cpp
+#include "madara/knowledge/KnowledgeBase.h"
+#include "madara/utility/Utility.h"
+
 namespace knowledge = madara::knowledge;
 namespace utility = madara::utility;
 

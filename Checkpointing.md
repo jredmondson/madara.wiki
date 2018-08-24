@@ -76,7 +76,7 @@ There are two binary checkpointing mechanisms with direct support in the Knowled
 A demonstration of this optimized saving and loading format is shown below. `save_context` first.
 
 **Saving and loading the entire KnowledgeBase to/from binary file**
-~~~~~~ 
+~~~~~~cpp
 #include "madara/knowledge/KnowledgeBase.h"
 #include "madara/utility/Utility.h"
 
@@ -113,7 +113,7 @@ int main (int argc, char ** argv)
 A demonstration of this optimized diff-based saving and loading is shown below. Note that you can layer checkpoints on the same file by simply saving to the same file location, as shown below, or you can also save each diff to a different file. If you save to the same file, you can load a single checkpoint in that file or even a range of checkpoints from the file. We'll discuss the usage of [CheckpointSettings](http://madara.readthedocs.io/en/latest/df/dc0/classmadara_1_1knowledge_1_1CheckpointSettings.html) later.
 
 **Saving and loading diffs to/from binary file**
-~~~~~~ 
+~~~~~~cpp
 #include "madara/knowledge/KnowledgeBase.h"
 #include "madara/utility/Utility.h"
 
@@ -249,7 +249,7 @@ This is just the tip of the iceberg with the KaRL interpreter. The interpreter i
 
 In addition to the ability to read checkpoints and iterate through them as shown earlier, you can also attach a player that will update a knowledge base in accordance to the time differences in a Serialized Temporal Knowledge base (STK). The following illustrates the usage of `knowledge::CheckpointPlayer`
 
-```
+```cpp
 using knowledge = madara::knowledge;
 using utility = madara::utility;
 

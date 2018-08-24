@@ -32,7 +32,7 @@ When you call save_as_karl, the KnowledgeBase will save its variables in a `var1
 
 
 **Saving and loading the entire KnowledgeBase to/from text file**
-~~~~~~ 
+~~~~~~cpp
 #include "madara/knowledge/KnowledgeBase.h"
 #include "madara/utility/Utility.h"
 

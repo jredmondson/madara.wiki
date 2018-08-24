@@ -207,16 +207,20 @@ For example, to print the contents of a checkpoint, you might use the following:
 
 ```cpp
 #include "madara/knowledge/KnowledgeBase.h"
-using namespace madara::knowledge;
 
-...
+namespace knowledge = madara::knowledge;
 
-CheckpointSettings settings;
+knowledge::CheckpointSettings settings;
 settings.filename = "mycheckpoint.kb";
-CheckpointReader reader(std::move(settings));
-for(;;) {
-  auto cur = reader.next();
-  if (cur.first == "") { break; }
+
+knowledge::CheckpointReader reader (std::move (settings));
+
+for(;;)
+{
+  auto cur = reader.next ();
+  if (cur.first == "")
+    break;
+
   std::out << reader.first << ": " << reader.second;
 }
 ```

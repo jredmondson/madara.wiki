@@ -9,6 +9,7 @@ Table of Contents
 
    * [The Madara Bundler](#the-madara-bundler)
    * [Main Features](#main-features)
+   * [Standard](#standard)
    * [Command Line Arguments](#command-line-arguments)
    * [Example Usage](#example-usage)
 
@@ -26,6 +27,14 @@ The `mabundle` command-line interpreter is a full-featured process with interact
 6. Automatic generation of a standard manifest file for the bundle
 
 There are dozens of command-line options above-and-beyond those listed above. These are just some of the major ones that may help with debugging. See `-h` and `--help` for more options
+
+---
+
+# Standard
+
+The tool and bundling approach adheres to the following directory conventions and naming standards:
+
+[Madara Bundle Specification](https://docs.google.com/spreadsheets/d/1nW0sB3L9bk7MfBpi7-2NqEP4ux9uP7FIhspL1QZDxMQ/edit?usp=sharing)
 
 ---
 

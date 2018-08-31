@@ -1,6 +1,6 @@
 # The Madara Bundler
 
-To aid in transferring files between robotic agents, especially mission forensics, MADARA includes a specification for a bundle format that may contain numerous KBs, STKs, media files, documentation, binaries, scripts, and any other number of files that you may want to transfer as a single file. We base our bundle format on the [Frictionless Data Format](https://frictionlessdata.io/specs/data-package/). Mabundle is currently available in the mabundle branch and has not yet been merged into the master branch.
+To aid in transferring files between robotic agents, especially mission forensics, MADARA includes a specification for a bundle format that may contain numerous KBs, STKs, media files, documentation, binaries, scripts, and any other number of files that you may want to transfer as a single file. We base our bundle format on the [Frictionless Data Format](https://frictionlessdata.io/specs/data-package/). Mabundle is currently available in the `mabundle` branch and has not yet been merged into the master branch.
 
 ---
 

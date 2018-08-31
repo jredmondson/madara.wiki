@@ -10,6 +10,7 @@ Table of Contents
    * [The Madara Bundler](#the-madara-bundler)
    * [Main Features](#main-features)
    * [Command Line Arguments](#command-line-arguments)
+   * [Example Usage](#example-usage)
 
 ---
 
@@ -30,3 +31,26 @@ There are dozens of command-line options above-and-beyond those listed above. Th
 
 # Command Line Arguments
 
+```
+options:
+  [-ac|--contributor json] json of contributor info
+  [-as|--source json]      json of source of resources
+  [-d|--dest-path path]    directory to generate manifest to
+  [-e|--description text]  description of bundle contents
+  [-h|--help]              print help menu (i.e., this menu)
+  [-k|--keyword word]      a keyword to associate with the bundle
+  [-l|--license json]      json of a license
+  [-s|--source-path path]  directory to read files from
+  [-t|--title title]       the manifest title
+  [-v|--version MAJ.MIN.REV] sets version to MAJOR.MINOR.REV
+```
+
+---
+
+# Example Usage
+
+As an example of using most of the command line arguments, consider the following:
+
+```bash
+$MADARA_ROOT/bin/mabundle -ac "{ \"email\" : \"james.edmondson@shield.ai\", \"title\" : \"James Edmondson\", \"role\" : \"Senior Principal Research Scientist\", \"organization\" : \"Shield AI\" }" -as "{ \"email\" : \"david.kyle@shield.ai\", \"title\" : \"David Kyle\" }" -k "experiments" -k "outdoors" -k "search" -t "Demonstration for Navy Seals" -v 0.0.1 -n "new_bundle" -l "{ \"name\" : \"shield-ai-1.0.0\", \"title\" : \"Shield AI Proprietary License\" }" --description "Contains raw STKs and logs from experiments and demos performed over 1 week at the Navy Seal training grounds."
+```

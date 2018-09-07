@@ -26,6 +26,12 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 
 ***
 
+# Universal Tools
+
+[Debugging with Karl](Debugging-With-Karl) | [Madara File Service](MadaraFileService)
+
+***
+
 # Repository Developers
 
 [Style and Coding Guide](Style-and-Coding-Guide) | [Developer Guidelines](Developer-Guidelines)

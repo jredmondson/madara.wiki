@@ -178,7 +178,7 @@ import madara.transport as transport
 # Create transport settings for a multicast transport
 settings = transport.QoSTransportSettings()
 settings.hosts.append("239.255.0.1:4150")
-settings.type = transport.TranportTypes.MULTICAST
+settings.type = transport.TransportTypes.MULTICAST
 
 # set the send bandwidth limit to 100,000 bytes per second.
 settings.set_send_bandwidth_limit(100000)
@@ -201,7 +201,7 @@ import madara.transport as transport
 # Create transport settings for a multicast transport
 settings = transport.QoSTransportSettings()
 settings.hosts.append("239.255.0.1:4150")
-settings.type = transport.TranportTypes.MULTICAST
+settings.type = transport.TransportTypes.MULTICAST
 
 # set the total bandwidth limit to 100,000 bytes per second.
 settings.set_total_bandwidth_limit(100000)
@@ -219,16 +219,16 @@ _Example of enforcing a transport latency deadline_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("239.255.0.1:4150");
-settings.type = transport.TranportTypes.MULTICAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("239.255.0.1:4150")
+settings.type = transport.TransportTypes.MULTICAST
 
 # set the total bandwidth limit to 100,000 bytes per second.
-settings.set_deadline(10);
+settings.set_deadline(10)
 ~~~~~~
 
 ----
@@ -263,34 +263,34 @@ _Example of enforcing a send bandwidth limit via filtering_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Do not allow more than 100k bytes per second
 def enforce_send_limit(args, variables):
  * by default, we return an empty record, which means remove it
-  result = madara.KnowledgeRecord;
+  result = madara.KnowledgeRecord
 
   if len(args) > 0:
    * only modify the return value with arg[0] if we are under 100KB/s
     if args[3].to_integer () < 100000:
-      result = args[0];
+      result = args[0]
 
-  return result;
+  return result
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("239.255.0.1:4150");
-settings.type = transport.TranportTypes.MULTICAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("239.255.0.1:4150")
+settings.type = transport.TranportTypes.MULTICAST
 
 # add the above filter for all file types, applied before sending
 settings.add_send_filter (madara.KnowledgeRecord.ValueTypes.ALL_TYPES,
-                          enforce_send_limit);
+                          enforce_send_limit)
 settings.add_rebroadcast_filter (madara.KnowledgeRecord.ValueTypes.ALL_TYPES,
-                          enforce_send_limit);
+                          enforce_send_limit)
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 ----
@@ -303,32 +303,32 @@ _Example of enforcing a network latency deadline via filtering_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 def filter_deadlines(args, variables):
  * by default, we return an empty record, which means remove it
-  result = madara.KnowledgeRecord;
+  result = engine.KnowledgeRecord
 
   if len(args) >= 7):
    * args[5] is sent time, args[6] is current time
    * keep any packet with a latency of less than 5 seconds
     if args[6].to_integer () - args[5].to_integer () < 5:
-      result = args[0];
+      result = args[0]
 
-  return result;
+  return result
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("239.255.0.1:4150");
-settings.type = transport.TranportTypes.MULTICAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("239.255.0.1:4150")
+settings.type = transport.TransportTypes.MULTICAST
 
 # add the above filter for all file types, applied before sending
-settings.add_send_filter (madara.KnowledgeRecord.ValueTypes.ALL_TYPES,
-                          filter_deadlines);
+settings.add_send_filter (engine.KnowledgeRecord.ValueTypes.ALL_TYPES,
+                          filter_deadlines)
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 ----
@@ -343,42 +343,42 @@ _Example of shaping a payload before it gets sent out_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 def add_item_tag(args, variables):
  * by default, we return an empty record, which means remove it
-  result = madara.KnowledgeRecord;
+  result = madara.KnowledgeRecord
 
  * if we have an arg and it is a string value
   if len(args) > 0 && args[0].is_string_type ():
    * encase it in an <item> tag
-    encased = "<item>";
-    encased += args[0].to_string ();
-    encased += "</item>";
+    encased = "<item>"
+    encased += args[0].to_string ()
+    encased += "</item>"
 
-    result.set_value (encased);
+    result.set_value (encased)
 
-  return result;
+  return result
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("239.255.0.1:4150");
-settings.type = transport.TranportTypes.MULTICAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("239.255.0.1:4150")
+settings.type = transport.TranportTypes.MULTICAST
 
 # add the above filter to string types
-settings.add_send_filter(madara.Knowledge_Record.ValueTypes.STRING, add_item_tag);
+settings.add_send_filter(madara.Knowledge_Record.ValueTypes.STRING, add_item_tag)
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 
 # each of these will be encased in an item tag after filtering
-knowledge.set("name", "John Smith");
-knowledge.set("occupation", "Banker");
+knowledge.set("name", "John Smith")
+knowledge.set("occupation", "Banker")
 
 # each of these will not be encased because they are not strings
-knowledge.set("age", Madara::Knowledge_Record::Integer (43));
-knowledge.set("money", 553200.50);
+knowledge.set("age", Madara::Knowledge_Record::Integer (43))
+knowledge.set("money", 553200.50)
 ~~~~~~
 
 ----
@@ -391,16 +391,16 @@ _Example of adding peers to trusted list_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # only trust the agents "agent2" and "agent3"
-settings = transport.QoSTransportSettings();
-settings.add_trusted_peer("agent2");
-settings.add_trusted_peer("agent3");
+settings = transport.QoSTransportSettings()
+settings.add_trusted_peer("agent2")
+settings.add_trusted_peer("agent3")
 
 # others could add "agent1" to their trusted list
-knowledge = engine.KnowledgeBase("agent1", settings);
+knowledge = engine.KnowledgeBase("agent1", settings)
 ~~~~~~
 
 The above code has agent1 set his unique identifier to "agent1". Let's show how we could make a peer that doesn't trust knowledge from the above entity.
@@ -409,15 +409,15 @@ _Example of adding peers to banned list_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Do not trust "agent1"
-settings = transport.QoSTransportSettings();
-settings.add_banned_peer ("agent1");
+settings = transport.QoSTransportSettings()
+settings.add_banned_peer ("agent1")
 
 # others could add "agent1" to their trusted list
-knowledge = engine.KnowledgeBase("agent2", settings);
+knowledge = engine.KnowledgeBase("agent2", settings)
 ~~~~~~
 
 ----
@@ -436,14 +436,14 @@ _Example of setting a deterministic non-bursty packet drop policy_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
-settings = transport.QoSTransportSettings();
+settings = transport.QoSTransportSettings()
 # Set a drop rate of 20% in a deterministic manner (1 drop, then 4 successful sends)
-settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_DETERMINISTIC);
+settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_DETERMINISTIC)
 
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 *Burst usage*
@@ -454,14 +454,14 @@ _Example of setting a deterministic bursty packet drop policy_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
-settings = transport.QoSTransportSettings();
+settings = transport.QoSTransportSettings()
 # Set a drop rate of 20% in a deterministic manner with 2 successive drops (burst rate = 2)
-settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_DETERMINISTIC, 2);
+settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_DETERMINISTIC, 2)
 
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 ----
@@ -478,15 +478,15 @@ _Example of setting a deterministic non-bursty packet drop policy_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
-settings = transport.QoSTransportSettings();
+settings = transport.QoSTransportSettings()
 
 # Set a drop rate of 20% in a probablistic manner
-settings.update_drop_rate(.2, transport.DropTypes.PACKET_PROBABLISTIC);
+settings.update_drop_rate(.2, transport.DropTypes.PACKET_PROBABLISTIC)
 
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 *Burst usage*
@@ -497,15 +497,15 @@ _Example of setting a deterministic bursty packet drop policy_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
-settings = transport.QoSTransportSettings();
+settings = transport.QoSTransportSettings()
 
 # Set a drop rate of 20% in a deterministic manner with 2 successive drops (burst rate = 2)
-settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_PROBABLISTIC, 2);
+settings.update_drop_rate(.2, transport.DropTypes.PACKET_DROP_PROBABLISTIC, 2)
 
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 ----
@@ -521,9 +521,9 @@ The preferred way to aggregate knowledge in a larger application, especially, is
 The Python module and all submodules, classes, and functions are documented to work with the Python help system. To start browsing the inline help, try the following inside of a python interpreter:
 
 ~~~~~~
-import madara;
-help (madara);
-help (madara.knowledge);
+import madara
+help (madara)
+help (madara.knowledge)
 ~~~~~~
 
 

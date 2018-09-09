@@ -52,57 +52,57 @@ import madara.knowledge as engine;
 import madara.transport as transport;
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("127.0.0.1:45000");
-settings.hosts.append("127.0.0.1:45001");
-settings.type = transport.TranportTypes.UDP;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("127.0.0.1:45000")
+settings.hosts.append("127.0.0.1:45001")
+settings.type = transport.TransportTypes.UDP
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("agent1", settings);
+knowledge = engine.KnowledgeBase("agent1", settings)
 
 # set our id to 0 and let the other agent know that we are ready
-knowledge.set(".id", 0);
-knowledge.set("agent{.id}.ready", 1);
+knowledge.set(".id", 0)
+knowledge.set("agent{.id}.ready", 1)
 ~~~~~~
 
 _Example of multicast transport constructor_ ([Multicast IP range](http://www.iana.org/assignments/multicast-addresses/multicast-addresses.xhtml))
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("239.255.0.1:4150");
-settings.type = transport.TranportTypes.MULTICAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("239.255.0.1:4150")
+settings.type = transport.TransportTypes.MULTICAST
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("agent1", settings);
+knowledge = engine.KnowledgeBase("agent1", settings)
 
 # set our id to 0 and let the other agent know that we are ready
-knowledge.set(".id", 0);
-knowledge.set("agent{.id}.ready", 1);
+knowledge.set(".id", 0)
+knowledge.set("agent{.id}.ready", 1)
 ~~~~~~
 
 _Example of broadcast transport constructor_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("192.168.1.255:15000");
-settings.type = transport.TranportTypes.BROADCAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("192.168.1.255:15000")
+settings.type = transport.TransportTypes.BROADCAST
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("agent1", settings);
+knowledge = engine.KnowledgeBase("agent1", settings)
 
 # set our id to 0 and let the other agent know that we are ready
-knowledge.set(".id", 0);
-knowledge.set("agent{.id}.ready", 1);
+knowledge.set(".id", 0)
+knowledge.set("agent{.id}.ready", 1)
 ~~~~~~
 
 ----
@@ -118,36 +118,36 @@ _Example of sending a packet with a rebroadcast ttl of 3_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
+settings = transport.QoSTransportSettings()
 
 # set rebroadcast ttl to 3.
-settings.set_rebroadcast_ttl(3);
+settings.set_rebroadcast_ttl(3)
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 _Example of enabling participation in rebroadcasts_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
+settings = transport.QoSTransportSettings()
 
 # enable participation in rebroadcasts up to 255 ttl
-settings.enable_participant_ttl (255);
+settings.enable_participant_ttl (255)
 
 # Our own packets will have a ttl of 2
-settings.set_rebroadcast_ttl (2);
+settings.set_rebroadcast_ttl (2)
 
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 ----
@@ -172,19 +172,19 @@ _Example of enforcing a send bandwidth limit_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("239.255.0.1:4150");
-settings.type = transport.TranportTypes.MULTICAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("239.255.0.1:4150")
+settings.type = transport.TranportTypes.MULTICAST
 
 # set the send bandwidth limit to 100,000 bytes per second.
-settings.set_send_bandwidth_limit(100000);
+settings.set_send_bandwidth_limit(100000)
 
 # create a knowledge base with the multicast transport settings
-knowledge = engine.KnowledgeBase("", settings);
+knowledge = engine.KnowledgeBase("", settings)
 ~~~~~~
 
 *Enforcing send bandwidth limits based on received bandwidth*
@@ -195,16 +195,16 @@ _Example of enforcing a total bandwidth limit_
 
 ~~~~~~
 # import the submodules and give them shorter aliases
-import madara.knowledge as engine;
-import madara.transport as transport;
+import madara.knowledge as engine
+import madara.transport as transport
 
 # Create transport settings for a multicast transport
-settings = transport.QoSTransportSettings();
-settings.hosts.append("239.255.0.1:4150");
-settings.type = transport.TranportTypes.MULTICAST;
+settings = transport.QoSTransportSettings()
+settings.hosts.append("239.255.0.1:4150")
+settings.type = transport.TranportTypes.MULTICAST
 
 # set the total bandwidth limit to 100,000 bytes per second.
-settings.set_total_bandwidth_limit(100000);
+settings.set_total_bandwidth_limit(100000)
 ~~~~~~
 
 Note that even though this is keying off received bandwidth, it affects messages being sent (i.e., enforcement is applied when the agent attempts to send or rebroadcast knowledge to the network).

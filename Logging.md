@@ -9,25 +9,23 @@ Logging is the process of printing useful information to a console or file that 
 
 ----
 
+
 # Logging
 
 ----
 Table of Contents
 =================
 
-   * [Logging Basics](#logging-basics)
-   * [1 Input basics and behavior](#1-input-basics-and-behavior)
-   * [2.Logging level](#2-logging-level)
-   * [3.Timestamp output prefix](#3-timestamp-output-prefix)
-   * [4.Thread Local](#4-thread-local)
+   * [Input basics and behavior](#1-input-basics-and-behavior)
+   * [Logging level](#2-logging-level)
+   * [Timestamp output prefix](#3-timestamp-output-prefix)
+   * [Thread Local](#4-thread-local)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 
 ----
 
-# Logging Basics
-
-# 1. Input basics and behavior
+# Input basics and behavior
 The inputs are an integer for level, and a printf like string along with required parameters defined by the input string. The level is optional, as it can be set via a setter method. However, the logging output can be prefixed with custom printf like keystrings. Further, the input print like string also supports these custom Madara keystrings.
 Supporting functional methods define how to work with the logger class.
 * clear(void) -- Clears all log targets 
@@ -55,8 +53,23 @@ int main (int, char **)
   return 0;
 }
 ~~~~~~ 
+----
 
+# More Information
 
+If you are looking for code examples and guides, your best bet would be to start with the [tutorials](https://github.com/jredmondson/madara/tree/master/tutorials) (located in the tutorials directory of the MADARA root directory--see the [README.txt](https://github.com/jredmondson/madara/blob/master/tutorials/README.txt) file for descriptions). After that, there are many dozens of [tests](https://github.com/jredmondson/madara/tree/master/tests) that showcase and profile the many functions, classes, and functionalities available to MADARA users.
+
+Users may also browse the [Library Documentation](http://madara.readthedocs.org) for all MADARA functions, classes, etc. and the [Wiki pages](https://github.com/jredmondson/madara/wiki) on this website.
 
 ----
+
+## Video Tutorials
+
+[First Steps in MADARA](http://www.youtube.com/watch?v=TS3y1a3yX1E&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=1): Covers installation and a Hello World program.\
+[Intro to Networking](http://www.youtube.com/watch?v=kThUlBxzIQw&list=PL2htjCHh_RcxB7ehL96pTjOm6xbOOpy5J&index=2): Covers creating a multicast transport and coordination and image sharing between multiple agents.
+
+----
+
+<b>C++ Guide Series</b>\
+[Architecture](MadaraArchitecture) | Knowledge Base | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance)
 

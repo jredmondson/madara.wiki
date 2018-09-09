@@ -27,7 +27,7 @@ Supporting functional methods define how to work with the logger class. Thread l
 * clear(void) -- Clears all log targets 
 * set_level (int level)  -- Sets the maximum logging detail level
 * int get_level (void)   -- Gets the maximum logging detail level
-* void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is specific 
+* void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is specific
                             to its OS.
 * void add_syslog (void) -- Add logger output to the OS's syslog
 * std::string get_tag (void) -- Returns tag used for the syslog

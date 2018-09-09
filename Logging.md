@@ -28,12 +28,16 @@ Supporting functional methods define how to work with the logger class. Thread l
 * set_level (int level)  -- Sets the maximum logging detail level
 * int get_level (void)   -- Gets the maximum logging detail level
 * void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is OS specific
+
 * void add_syslog (void) -- Add logger output to the OS's syslog
 * std::string get_tag (void) -- Returns tag used for the syslog
 * void set_tag (const std::string & tag) -- Set the tag used for the syslog
 * void add_file (const std::string & filename) -- Set the file to write logger output.
 
 The approach used allows to write to various terminals and multiple log files, while filtering using a "level."
+
+Another technical point is that there is only a single static logger instance, so it can be used at large in the system. However, see the Thread Local section to understand how thread specific information can be used.
+
 
 _Example use case of logging in Madara_
 
@@ -53,9 +57,6 @@ int main (int, char **)
   logger::global_logger->set_level (logger::LOG_DETAILED);
   logger::global_logger->clear ();
   logger::global_logger->add_file ("test_logging_to_file.txt");
-
-  logger::global_logger->add_term ();
-  logger::global_logger->add_syslog ();
 
 
   return 0;

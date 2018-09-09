@@ -23,8 +23,17 @@ Table of Contents
 
 # Input basics and behavior
 The inputs are an integer for level, and a printf like string along with required parameters defined by the input string. The level is optional, as it can be set via a setter method. However, the logging output can be prefixed with custom printf like keystrings. Further, the input print like string also supports these custom Madara keystrings.
-Supporting functional methods define how to work with the logger class.
+Supporting functional methods define how to work with the logger class. Thread local methods are listed elsewhere.
 * clear(void) -- Clears all log targets 
+* set_level (int level)  -- Sets the maximum logging detail level
+* int get_level (void)   -- Gets the maximum logging detail level
+* void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is specific to its OS.
+* void add_syslog (void) -- Add logger output to the OS's syslog
+* std::string get_tag (void) -- Returns tag used for the syslog
+* void set_tag (const std::string & tag) -- Set the tag used for the syslog
+* void add_file (const std::string & filename) -- Set the file to write logger output.
+
+The approach used allows to write to various terminals and multiple log files, while filtering using a "level."
 
 _Example use case of logging in Madara_
 
@@ -49,6 +58,9 @@ int main (int, char **)
   return 0;
 }
 ~~~~~~ 
+
+
+
 ----
 
 # More Information
@@ -68,4 +80,3 @@ Users may also browse the [Library Documentation](http://madara.readthedocs.org)
 
 <b>C++ Guide Series</b>\
 [Architecture](MadaraArchitecture) | Knowledge Base | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance)
-

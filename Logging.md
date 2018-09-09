@@ -9,8 +9,6 @@ Logging is the process of printing useful information to a console or file that 
 
 ----
 
-----
-
 # Logging
 
 ----

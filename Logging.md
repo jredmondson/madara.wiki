@@ -28,7 +28,6 @@ Supporting functional methods define how to work with the logger class. Thread l
 * set_level (int level)  -- Sets the maximum logging detail level
 * int get_level (void)   -- Gets the maximum logging detail level
 * void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is OS specific
-
 * void add_syslog (void) -- Add logger output to the OS's syslog
 * std::string get_tag (void) -- Returns tag used for the syslog
 * void set_tag (const std::string & tag) -- Set the tag used for the syslog
@@ -54,6 +53,9 @@ int main (int, char **)
   logger::global_logger->set_level (logger::LOG_DETAILED);
   logger::global_logger->clear ();
   logger::global_logger->add_file ("test_logging_to_file.txt");
+
+  logger::global_logger->add_term ();
+  logger::global_logger->add_syslog ();
 
 
   return 0;

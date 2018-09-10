@@ -180,9 +180,15 @@ size_t received_size = fragmenter.from_kb("agent.0.sandbox.files.file.my_file.co
 
 ## Python
 
+FileFragmenter example usage is below.
+
 ```
 fragmenter = madara.knowledge.FileFragmenter()
 received_size = fragmenter.from_kb("agent.0.sandbox.files.file.my_file.contents",kb)
 file_size = fragmenter.file_size
 file_contents = fragmenter.file_contents
 ```
+
+Additionally, we have created an example [FileReceiver.py](https://github.com/jredmondson/madara/blob/mfs/tests/python/FileReceiver.py) file that can be modified to receive files over ZMQ, Multicast, etc.
+
+# 

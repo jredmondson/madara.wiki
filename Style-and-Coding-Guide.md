@@ -10,7 +10,7 @@ To keep coding consistent, legible and easy-to-read, please use the following st
 
 1. **namespaces** are lower case. Namespaces are technically snake_case, but should ideally only be one word (no underscores if at all possible). Be pithy and succinct with namespaces. Examples: `madara`, `madara::knowledge`
 1. **Classes** are UppercaseFollowedByLowercaseForEachWord. Examples: `KnowledgeBaseImpl`
-1. **functions** are snake_case. Examples: `save_checkpoint`, `save_context`, etc.
+1. **functions** and **variables** are snake_case. Examples: `save_checkpoint`, `save_context`, `my_var`, etc.
 1. **MACROS** and **ENUMS** are UPPER_SNAKE_CASE. There are a few examples of lower_snake_case in the repository, but try to keep to UPPER_SNAKE_CASE for all future code and features. Examples: `LOG_ALWAYS`, `LOG_MAJOR`
 1. **Filenames** are UppercaseFollowedByLowercaseForEachWord. Filenames always reflect the contents of the file. Class implementations should be separated into their own file names wherever possible. Examples: `KnowledgeBaseImpl.h`, `KnowledgeBaseImpl.cpp`.
 1. **Indentation** is always 2 spaces, no tabs. 2 spaces aids in legibility of indentation in all editors and forms.

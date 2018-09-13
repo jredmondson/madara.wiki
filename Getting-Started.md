@@ -21,6 +21,8 @@ $GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams zmq ssl
 
 In the above, we set CORES to 4 to say we want to build with 4 threads for speed. We set GAMS_ROOT to our home directory and a new gams directory, move into the home directory, and install all of our prerequisites and software. It should be as simple as that.
 
+**MAKE SURE YOU FOLLOW THE DIRECTIONS AND UPDATE YOUR BASHRC FILE!**
+
 ## Update Example
 
 To update, you can either run what you did earlier or add the `noclean` option to the `base_build.sh` command. If you want to see help for what all `base_build.sh` supports, try `help` or `--help`.
@@ -56,7 +58,7 @@ $GAMS_ROOT/scripts/projects/gpc.pl --path container_test --container MyContainer
 container_test/action.sh compile
 ```
 
-Believe it or not, you just compiled a custom GAMS and MADARA controller. This controller can be found in the container_test/src/controller.cpp, and it has all kinds of command line arguments you can play with to configure your agent. These include different networking transports, checkpoint saving options, etc. Play around with it and see what you can do.
+Believe it or not, you just compiled a custom GAMS and MADARA controller. This controller can be found in the container_test/src/controller.cpp,nc and it has all kinds of command line arguments you can play with to configure your agent. These include different networking transports, checkpoint saving options, etc. Play around with it and see what you can do.
 
 For information on how to change your project/workspace to accommodate other libraries, see [Module 3 of the Youtube tutorial series](https://www.youtube.com/watch?v=lyEub9WYQB4&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3&index=3).
 
@@ -65,3 +67,31 @@ For information on how to change your project/workspace to accommodate other lib
 
 # Method 2: Custom Makefiles and Projects
 
+
+## MADARA-only Projects
+
+At minimum, custom Makefiles for MADARA-only projects should include the following:
+
+* includes: $MADARA_ROOT/include, $CAPNP_ROOT/c++/src, $BOOST_ROOT (on Linux, may be in system paths)
+* library path: $MADARA_ROOT/lib, $CAPNP_ROOT/c++/libs, $BOOST_ROOT_LIB (On Linux, may be in system paths)
+* libraries: MADARA, capnp, capnp-json, kj, boost_system, boost_filesystem
+
+Once you've setup your VS solution or Makefile for the above, then you can write your first application. Let's do that now and call it the typical `hello_world.cpp`.
+
+```c
+#include "madara/knowledge/KnowledgeBase.h"
+
+// namespace shortcut (these can be really helpful in MADARA)
+namespace knowledge = madara::knowledge;
+
+int main (int argc, char ** argv)
+{
+  knowledge::KnowledgeBase kb;
+
+  kb.set ("greeting", "Hello, World!");
+
+  kb.print ();
+
+  return 0;
+}
+```

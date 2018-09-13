@@ -4,6 +4,20 @@ We've tried to make getting started with MADARA for multi-agent programming as e
 
 ----
 
+Table of Contents
+=================
+
+   * [Getting Started with MADARA](#getting-started-with-madara)
+   * [Installation](#installation)
+      * [Installation Example](#installation-example)
+      * [Update Example](#update-example)
+   * [Creating Your First C   Program](#creating-your-first-c-program)
+   * [Method 1: gpc.pl generation](#method-1-gpcpl-generation)
+   * [Method 2: Custom Makefiles and Projects](#method-2-custom-makefiles-and-projects)
+      * [MADARA-only Projects](#madara-only-projects)
+
+----
+
 # Installation
 
 [Installation Wiki](https://github.com/jredmondson/madara/wiki/Installation)

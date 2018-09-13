@@ -1,11 +1,11 @@
 Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource Allocation project!
 
-[Main Page](http://madara.ai) | [Installation](Installation) | [Youtube Tutorials](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3)
+[Main Page](http://madara.ai) | [Getting Started](Getting-Started) | [Installation](Installation) | [Youtube Tutorials](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3)
 
 ***
 
 # C++
-[API Docs](http://madara.readthedocs.io/)
+[API Docs](http://madara.readthedocs.io/) | [Getting Started](Getting-Started)
 
 **C++ Programming Guide**:\
 [Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) ([Data Sharing](KnowledgeBase-Data-Sharing), [Custom Types](Custom-KnowledgeRecord-Types)) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance) | [Debugging Applications](Debugging-With-Karl)
@@ -13,12 +13,14 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 ***
 
 # Java
-[API Docs](https://www.javadoc.io/doc/ai.madara/madara)
+[API Docs](https://www.javadoc.io/doc/ai.madara/madara) | [Getting Started](Getting-Started)
 
 **Java Programming Guide**\
 [Architecture](JavaMadaraArchitecture) | [Knowledge Base](JavaInteractingWithTheKnowledgeBase) ([Custom Types](Java-Custom-KnowledgeRecord-Types)) | [Networking](JavaInteractingWithTheTransport) | [Containers](JavaKnowledgeContainers) | [Threads](JavaWorkingWithThreads) | [Knowledge Performance](KnowledgePerformance) | [Debugging Applications](Debugging-With-Karl)
 
 ***
+
+[Getting Started](Getting-Started)
 
 # Python
 **Python Programming Guide**\

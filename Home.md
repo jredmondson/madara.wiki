@@ -20,9 +20,10 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 
 ***
 
+# Python
+
 [Getting Started](Getting-Started)
 
-# Python
 **Python Programming Guide**\
 [Architecture](PythonMadaraArchitecture) | [Knowledge Base](PythonInteractingWithTheKnowledgeBase) ([Custom Types](Python-Custom-KnowledgeRecord-Types)) | [Networking](PythonInteractingWithTheTransport) | [Containers](PythonKnowledgeContainers) | [Knowledge Performance](KnowledgePerformance) | [Debugging Applications](Debugging-With-Karl)
 

@@ -58,6 +58,9 @@ container_test/action.sh compile
 
 Believe it or not, you just compiled a custom GAMS and MADARA controller. This controller can be found in the container_test/src/controller.cpp, and it has all kinds of command line arguments you can play with to configure your agent. These include different networking transports, checkpoint saving options, etc. Play around with it and see what you can do.
 
+For information on how to change your project/workspace to accommodate other libraries, see [Module 3 of the Youtube tutorial series](https://www.youtube.com/watch?v=lyEub9WYQB4&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3&index=3).
+
+
 ----
 
 # Method 2: Custom Makefiles and Projects

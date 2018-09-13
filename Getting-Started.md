@@ -41,3 +41,5 @@ Essentially, `noclean` tells the build system that you don't want to remove prev
 
 # Creating Your First C++ Program
 
+There are two ways to make a MADARA or GAMS application with all of the libraries and dependencies linked appropriately. The first way is to use the `$GAMS_ROOT/scripts/projects/gpc.pl` script to generate a custom controller with a MakefileProjectCreator build system that can target builds to Windows, Linux, and Apple. However, this can also create a lot of scaffolding and command arguments that you don't need. So, let's go over the core linking requirements for C++.
+

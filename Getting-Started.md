@@ -22,7 +22,7 @@ Table of Contents
 
 [Installation Wiki](https://github.com/jredmondson/madara/wiki/Installation)
 
-Our recommendation is to use Linux and use the Linux build scripts. They're used by our most concentrated user base. The main question you want to ask yourself is `what all do I really want to install?` because MADARA and GAMS have a lot of features. So, let's go over a common install. How about installing MADARA and GAMS with UDP and ZMQ networking transports that are SSL-capable?
+Our recommendation is to use Linux as an operating system and use the Linux build scripts. They're used by our most concentrated user base. The main question you want to ask yourself is `what all do I really want to install?` because MADARA and GAMS have a lot of features. So, let's go over a common install. How about installing MADARA and GAMS with UDP and ZMQ networking transports that are SSL-capable?
 
 ## Installation Example
 

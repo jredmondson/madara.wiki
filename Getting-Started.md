@@ -95,3 +95,6 @@ int main (int argc, char ** argv)
   return 0;
 }
 ```
+
+The above application creates a MADARA `KnowledgeBase`, saves a variable called `greeting` with the value `Hello, World!` and then prints out the greeting. You're well on your way to making your first multi-agent system! Continue on with the C++ guide.
+

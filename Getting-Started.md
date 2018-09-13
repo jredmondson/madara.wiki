@@ -41,5 +41,24 @@ Essentially, `noclean` tells the build system that you don't want to remove prev
 
 # Creating Your First C++ Program
 
-There are two ways to make a MADARA or GAMS application with all of the libraries and dependencies linked appropriately. The first way is to use the `$GAMS_ROOT/scripts/projects/gpc.pl` script to generate a custom controller with a MakefileProjectCreator build system that can target builds to Windows, Linux, and Apple. However, this can also create a lot of scaffolding and command arguments that you don't need. So, let's go over the core linking requirements for C++.
+There are two solid ways to make a MADARA or GAMS application with all of the libraries and dependencies linked appropriately. The first way is to use the `$GAMS_ROOT/scripts/projects/gpc.pl` script to generate a custom controller with a MakefileProjectCreator build system that can target builds to Windows, Linux, and Apple. However, this can also create a lot of scaffolding and command arguments that you don't need. The second common option is to create a custom application and Makefile yourself (for Linux) or a Visual Studio project (Windows).
+
+# Method 1: gpc.pl generation
+
+The `gpc.pl` generator should have the most up-to-date generation and compilation process. It is covered in various places including the [Youtube Tutorial Series](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3), created by SEI at CMU.
+
+**Generating an Agent Controller**
+
+Let's get right into an example that generates and builds everything you need
+
+```bash
+$GAMS_ROOT/scripts/projects/gpc.pl --path container_test --container MyContainer
+container_test/action.sh compile
+```
+
+Believe it or not, you just compiled a custom GAMS and MADARA controller. This controller can be found in the container_test/src/controller.cpp, and it has all kinds of command line arguments you can play with to configure your agent. These include different networking transports, checkpoint saving options, etc. Play around with it and see what you can do.
+
+----
+
+# Method 2: Custom Makefiles and Projects
 

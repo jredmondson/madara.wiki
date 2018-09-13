@@ -72,9 +72,9 @@ For information on how to change your project/workspace to accommodate other lib
 
 At minimum, custom Makefiles for MADARA-only projects should include the following:
 
-* includes: $MADARA_ROOT/include, $CAPNP_ROOT/c++/src, $BOOST_ROOT (on Linux, may be in system paths)
-* library path: $MADARA_ROOT/lib, $CAPNP_ROOT/c++/libs, $BOOST_ROOT_LIB (On Linux, may be in system paths)
-* libraries: MADARA, capnp, capnp-json, kj, boost_system, boost_filesystem
+* includes: `$MADARA_ROOT/include`, `$CAPNP_ROOT/c++/src`, `$BOOST_ROOT` (on Linux, may be in system paths)
+* library path: `$MADARA_ROOT/lib`, `$CAPNP_ROOT/c++/libs`, `$BOOST_ROOT_LIB` (On Linux, may be in system paths)
+* libraries: `MADARA`, `capnp`, `capnp-json`, `kj`, `boost_system`, `boost_filesystem`
 
 Once you've setup your VS solution or Makefile for the above, then you can write your first application. Let's do that now and call it the typical `hello_world.cpp`.
 

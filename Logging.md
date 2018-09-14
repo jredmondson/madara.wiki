@@ -24,7 +24,7 @@ Table of Contents
 # Input basics and behavior
 The inputs are an integer for level, and a printf like string along with required parameters defined by the input string. The level is optional, as it can be set via a setter method. However, the logging output can be prefixed with custom printf like keystrings. Further, the input print like string also supports these custom Madara keystrings.
 Supporting functional methods define how to work with the logger class. Thread local methods are listed elsewhere.
-* clear(void) -- Clears all log targets 
+* `clear(void)` -- Clears all log targets 
 * set_level (int level)  -- Sets the maximum logging detail level
 * int get_level (void)   -- Gets the maximum logging detail level
 * void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is OS specific

@@ -189,7 +189,7 @@ file_size = fragmenter.file_size
 file_contents = fragmenter.file_contents
 ```
 
-2nd option: we have created an example [FileReceiver.py](https://github.com/jredmondson/madara/blob/mfs/tests/python/FileReceiver.py) file that can be modified to receive files over ZMQ, Multicast, etc.
+2nd option: we have created an example [file_receiver.py](https://github.com/jredmondson/madara/blob/master/port/python/tests/file_receiver.py) file that can be modified to receive files over ZMQ, Multicast, etc.
 
 3rd option: we now include a function called get_file_progress which works similarly to the FileFragmenter.from_kb
 

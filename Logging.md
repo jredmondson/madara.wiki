@@ -51,9 +51,7 @@ namespace utility = madara::utility;
 
 int main (int, char **)
 {
-  madara::knowledge::KnowledgeBase knowledge;
-
-  // set our id to 0 and let other threads know that we are ready
+  logger::global_logger.get()->set_timestamp_format("%x %X: ");
   logger::global_logger->set_level (logger::LOG_DETAILED);
   logger::global_logger->clear ();
   logger::global_logger->add_file ("test_logging_to_file.txt");
@@ -61,8 +59,6 @@ int main (int, char **)
   logger::global_logger->add_term ();
   loggering.log (logger::LOG_ERROR,"This is a %s with level %d!\n","test",
                   logger::global_logger->get_level());
-
-  
   return 0;
 }
 
@@ -70,10 +66,10 @@ Build the test program.
 
 somelinux:~.$/a.out 2>&1 tmp.out
 somelinux:~$cat tmp.out
-09/15/18 12:17:55 0 10648.387707 (): CounterThread::Run MTZ: 0 This is a test 3!
+09/15/18 12:17:55: This is a test with level 3!
 
 somelinux:~$cat test_logging_to_file.txt
-09/15/18 12:17:55 0 10648.387707 (): CounterThread::Run MTZ: 0 This is a test 3!
+09/15/18 12:17:55: This is a test with level 3!
 
 ~~~~~~ 
 
@@ -92,7 +88,8 @@ match the assigned level. The level can be overriden by logging method params an
 ----
 
 # Timestamp output prefix
-Each logging output line is prefixed with a printf format.
+Each logging output line is prefixed and customizable via a strftime format. Proprietary keystrings
+were added for thread local purposes, otherwise refer to the man pages for strftime. 
 ~~~~~~ 
 #include "madara/logger/GlobalLogger.h"
 #include "madara/utility/Utility.h"
@@ -102,22 +99,66 @@ namespace utility = madara::utility;
 
 int main (int, char **)
 {
-  madara::knowledge::KnowledgeBase knowledge;
-
-  // set our id to 0 and let other threads know that we are ready
-  knowledge.print ("Printing to file madara_log_file_only.txt\n");
+  logger::global_logger.get()->set_timestamp_format("%x %X: ");
   logger::global_logger->set_level (logger::LOG_DETAILED);
 
-  logger::global_logger->add_term ();
-  logger.log (logger::LOG_ERROR,"This is a %s with level %d!","test",
-                  logger::global_logger->get_level());
-  
   int lvl = logger::global_logger.get()->get_level();
   madara_logger_ptr_log (logger::global_logger.get(),logger::LOG_ALWAYS,
-                         "CounterThread::Run MTZ: %MTZ This is a test %d",lvl);
+                         "This is a test %d",lvl);
+
+  logger::global_logger.get()->set_timestamp_format("%x %X Your Prop data: ");
+  madara_logger_ptr_log (logger::global_logger.get(),logger::LOG_ALWAYS,
+                         "CounterThread::Run MTZ: %MTZ This is a test %d\n",lvl);
 }
+
+Build the test program.
+
+somelinux:~.$/a.out > tmp.out
+somelinux:~$cat tmp.out
+09/15/18 13:00:56: This is a test 3
+09/15/18 13:00:56 Your Prop data: This is a test 3
 ~~~~~~ 
 
+----
+# Thread Local
+In order to provide better contextual information with threads, additional information is
+stored and avilable in the logging class.
+~~~~~~ 
+%MGT - ulong - Get current time in seconds (only avail in as logging param).
+%MTN - std::string - Thread name
+%MTZ - double - Hertz value
+
+These value are also available as public methods in the current running thread.
+* std::string get_thread_name(void)            -- return thread name
+* void set_thread_name(const std::string name) -- set thread name
+* double get_thread_hertz(void)                -- get thread hertz value
+* void set_thread_hertz(double hertz)          -- set thread hertz value
+~~~~~~ 
+~~~~~~
+#include "madara/logger/GlobalLogger.h"
+#include "madara/utility/Utility.h"
+
+namespace logger = madara::logger;
+namespace utility = madara::utility;
+
+void function()
+{
+  logger::global_logger.get()->set_thread_hertz(333.0);
+  logger::global_logger.get()->set_timestamp_format("%x %X %MTZ %MGT (%MTN): ");
+  logger::global_logger->set_level (logger::LOG_DETAILED);
+
+  int lvl = logger::global_logger.get()->get_level();
+  madara_logger_ptr_log (logger::global_logger.get(),logger::LOG_ALWAYS,
+                         "These are proprietary values for local thread %MTZ %MGT (%MTN)\n");
+}
+
+Build the test program.
+
+somelinux:~.$/a.out
+               
+09/15/18 14:02:18 333 16911.836141 (thread0): These are proprietary values for local thread 333 16911.836141 (thread0)
+
+~~~ 
 ----
 
 ## Video Tutorials

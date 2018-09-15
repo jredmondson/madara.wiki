@@ -134,6 +134,7 @@ These value are also available as public methods in the current running thread.
 * double get_thread_hertz(void)                -- get thread hertz value
 * void set_thread_hertz(double hertz)          -- set thread hertz value
 ~~~~~~ 
+
 ~~~~~~
 #include "madara/logger/GlobalLogger.h"
 #include "madara/utility/Utility.h"
@@ -158,8 +159,7 @@ somelinux:~.$/a.out
                
 09/15/18 14:02:18 333 16911.836141 (thread0): These are proprietary values for local thread 333 16911.836141 (thread0)
 
-~~~ 
-----
+~~~~~~
 ----
 # More Information
 

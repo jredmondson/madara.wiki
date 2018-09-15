@@ -63,7 +63,7 @@ cd $HOME
 $GAMS_ROOT/scripts/linux/base_build.sh
 ```
 
-The only time you need to redo the args is if you need to change MADARA or GAMS features. To check if you have done a successful build since this feature was implemented, look at `$GAMS_ROOT/last_build.lst`. If the file contains options separated by newlines, then you have run GAMS with a full build since this feature was enabled. Only builds without `noclean` will be saved to `last_build.lst`
+The only time you need to redo the args is if you need to change MADARA or GAMS features. To check if you have done a successful build since this auto-upgrade feature was implemented, look at `$GAMS_ROOT/last_build.lst`. If the file contains options separated by newlines, then you have run GAMS with a full build since this feature was enabled. Only builds without `noclean` will be saved to `last_build.lst`
 
 ----
 

@@ -9,7 +9,6 @@ Logging is the process of printing useful information to a console or file that 
 
 ----
 
-
 Table of Contents
 =================
 
@@ -88,6 +87,8 @@ match the assigned level. The level can be overriden by logging method params an
       LOG_EMERGENCY  LOG_ALWAYS   LOG_ERROR
       LOG_WARNING    LOG_MAJOR    LOG_MINOR
       LOG_TRACE      LOG_DETAILED LOG_MADARA_MAX
+~~~~~~ 
+
 ----
 
 # Timestamp output prefix
@@ -116,13 +117,6 @@ int main (int, char **)
                          "CounterThread::Run MTZ: %MTZ This is a test %d",lvl);
 }
 ~~~~~~ 
-
-
-# More Information
-
-If you are looking for code examples and guides, your best bet would be to start with the [tutorials](https://github.com/jredmondson/madara/tree/master/tutorials) (located in the tutorials directory of the MADARA root directory--see the [README.txt](https://github.com/jredmondson/madara/blob/master/tutorials/README.txt) file for descriptions). After that, there are many dozens of [tests](https://github.com/jredmondson/madara/tree/master/tests) that showcase and profile the many functions, classes, and functionalities available to MADARA users.
-
-Users may also browse the [Library Documentation](http://madara.readthedocs.org) for all MADARA functions, classes, etc. and the [Wiki pages](https://github.com/jredmondson/madara/wiki) on this website.
 
 ----
 

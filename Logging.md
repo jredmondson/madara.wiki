@@ -9,13 +9,15 @@ Logging is the process of printing useful information to a console or file that 
 
 ----
 
+
 Table of Contents
 =================
 
    * [Input basics and behavior](#1-input-basics-and-behavior)
    * [Logging level](#2-logging-level)
-   * [Timestamp output prefix](#3-timestamp-output-prefix)
-   * [Thread Local](#4-thread-local)
+   * [Thread Local](#3-thread-local)
+   * [Timestamp output prefix](#4-timestamp-output-prefix)
+   * [Common macros](#5-common-macros)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 
@@ -23,8 +25,8 @@ Table of Contents
 
 # Input basics and behavior
 The inputs are an integer for level, and a printf like string along with required parameters defined by the input string. The level is optional, as it can be set via a setter method. However, the logging output can be prefixed with custom printf like keystrings. Further, the input print like string also supports these custom Madara keystrings.
-Supporting functional methods define how to work with the logger class. Thread local methods are listed elsewhere.
-* `clear(void)` -- Clears all log targets 
+Supporting functional methods define how to work with the logger class. Thread local methods are listed elsewhere. Specialized thread local methods are shown in the Thread Local section.
+* clear(void) -- Clears all log targets 
 * set_level (int level)  -- Sets the maximum logging detail level
 * int get_level (void)   -- Gets the maximum logging detail level
 * void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is OS specific
@@ -53,19 +55,68 @@ int main (int, char **)
   madara::knowledge::KnowledgeBase knowledge;
 
   // set our id to 0 and let other threads know that we are ready
-  knowledge.print ("Printing to file madara_log_file_only.txt\n");
   logger::global_logger->set_level (logger::LOG_DETAILED);
   logger::global_logger->clear ();
   logger::global_logger->add_file ("test_logging_to_file.txt");
 
+  logger::global_logger->add_term ();
+  loggering.log (logger::LOG_ERROR,"This is a %s with level %d!\n","test",
+                  logger::global_logger->get_level());
 
+  
   return 0;
+}
+
+Build the test program.
+
+somelinux:~.$/a.out 2>&1 tmp.out
+somelinux:~$cat tmp.out
+09/15/18 12:17:55 0 10648.387707 (): CounterThread::Run MTZ: 0 This is a test 3!
+
+somelinux:~$cat test_logging_to_file.txt
+09/15/18 12:17:55 0 10648.387707 (): CounterThread::Run MTZ: 0 This is a test 3!
+
+~~~~~~ 
+
+# Logging level
+
+Logging level is meant to filter out log messages and prioritize certain log messages to be recorded.
+The current type of levels range from tracing, errors, major/minor, and warning etc. By default,
+the log level is -1 which is off. If the level is set to >= 0, then the logging is done to
+match the assigned level. The level can be overriden by logging method params and thread local logging levels.
+~~~~~~ 
+      LOG_EMERGENCY  LOG_ALWAYS   LOG_ERROR
+      LOG_WARNING    LOG_MAJOR    LOG_MINOR
+      LOG_TRACE      LOG_DETAILED LOG_MADARA_MAX
+----
+
+# Timestamp output prefix
+Each logging output line is prefixed with a printf format.
+~~~~~~ 
+#include "madara/logger/GlobalLogger.h"
+#include "madara/utility/Utility.h"
+
+namespace logger = madara::logger;
+namespace utility = madara::utility;
+
+int main (int, char **)
+{
+  madara::knowledge::KnowledgeBase knowledge;
+
+  // set our id to 0 and let other threads know that we are ready
+  knowledge.print ("Printing to file madara_log_file_only.txt\n");
+  logger::global_logger->set_level (logger::LOG_DETAILED);
+
+  logger::global_logger->add_term ();
+  logger.log (logger::LOG_ERROR,"This is a %s with level %d!","test",
+                  logger::global_logger->get_level());
+  
+  int lvl = logger::global_logger.get()->get_level();
+  madara_logger_ptr_log (logger::global_logger.get(),logger::LOG_ALWAYS,
+                         "CounterThread::Run MTZ: %MTZ This is a test %d",lvl);
 }
 ~~~~~~ 
 
-
-
-----
 
 # More Information
 

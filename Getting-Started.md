@@ -49,9 +49,18 @@ export GAMS_ROOT=$HOME/gams
 cd $HOME
 $GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams zmq ssl noclean
 ```
-
 Essentially, `noclean` tells the build system that you don't want to remove previous object files and want to use make depend to track any changes. This is appropriate if you haven't changed any build options since you last built. If your MADARA or GAMS installs malfunction, you may want to try removing the `noclean` option and building fresh, but the `noclean` option is a great way to have fast builds and works for almost all users.
 
+We've recently updated the `base_build.sh` script to auto-build the last successful build you performed that did not involve `noclean`. This is a helpful way to update your last build with all of the same features.
+
+```bash
+export CORES=4
+export GAMS_ROOT=$HOME/gams
+cd $HOME
+$GAMS_ROOT/scripts/linux/base_build.sh
+```
+
+The only time you need to redo the args is if you need to change MADARA or GAMS features.
 
 ----
 

@@ -16,7 +16,7 @@ Table of Contents
    * [Logging level](#2-logging-level)
    * [Thread Local](#3-thread-local)
    * [Timestamp output prefix](#4-timestamp-output-prefix)
-   * [Common macros](#5-common-macros)
+   * [Helpful Macros](#5-helpful-macros)
    * [More Information](#more-information)
       * [Video Tutorials](#video-tutorials)
 
@@ -80,9 +80,9 @@ The current type of levels range from tracing, errors, major/minor, and warning 
 the log level is -1 which is off. If the level is set to >= 0, then the logging is done to
 match the assigned level. The level can be overriden by logging method params and thread local logging levels.
 ~~~~~~ 
-      LOG_EMERGENCY  LOG_ALWAYS   LOG_ERROR
-      LOG_WARNING    LOG_MAJOR    LOG_MINOR
-      LOG_TRACE      LOG_DETAILED LOG_MADARA_MAX
+      LOG_EMERGENCY=0  LOG_ALWAYS=0    LOG_ERROR=1
+      LOG_WARNING=2    LOG_MAJOR=3     LOG_MINOR=4
+      LOG_TRACE=5      LOG_DETAILED=6  LOG_MADARA_MAX=6
 ~~~~~~ 
 
 ----
@@ -155,13 +155,41 @@ void function()
 
 Build the test program.
 
-somelinux:~.$/a.out
+somelinux:~$./a.out
                
 09/15/18 14:02:18 333 16911.836141 (thread0): These are proprietary values for local thread 333 16911.836141 (thread0)
 
 ~~~~~~
 ----
-# Common macros
+# Helpful Macros
+There are some macros defined to override existing global log level and thread local log level,
+if the global log level is >=0 and the incoming param level is <= thread local level.
+
+* madara_logger_ptr_log - Logger that uses logger pointer to log incoming data params. Logs data if the global log level is >=0 and incoming param is <= thread local log level. if global log level is the defaul (-1), then the incoming log level param must be <= thread local log level.
+* madara_logger_log - Same as madara_logger_ptr_log except this macro uses the dereferenced object.
+
+~~~~~~
+
+void function()
+{
+  logger::global_logger->set_level (logger::LOG_DETAILED);//LOG_DETAILED=6
+  logger::global_logger->set_thread_level( 4 );
+
+  madara_logger_ptr_log (logger::global_logger.get(), logger::LOG_WARNING,
+                         "MGT: %MGT  MTN: %MTN  MTZ: %MTZ\n")
+  //This macro will always write its printf like string, as the global log level is >=0
+  //AND the thread local log level is 4 < the incoming param is 2 (LOG_WARNING)
+
+  //next example
+  logger::global_logger->set_level (-1)
+  logger::global_logger->set_thread_level( 4 );
+  madara_logger_ptr_log (logger::global_logger.get(), logger::LOG_WARNING,
+                         "MGT: %MGT  MTN: %MTN  MTZ: %MTZ\n")
+  //This macro will always write its printf like string, as the thread local log level
+  //is 4 < the incoming param is 2 (LOG_WARNING), despite the global log level is inactive.
+}
+~~~~~~
+
 ----
 # More Information
 

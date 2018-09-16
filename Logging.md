@@ -76,9 +76,7 @@ somelinux:~$cat test_logging_to_file.txt
 # Logging level
 
 Logging level is meant to filter out log messages and prioritize certain log messages to be recorded.
-The current type of levels range from tracing, errors, major/minor, and warning etc. By default,
-the log level is -1 which is off. If the level is set to >= 0, then the logging is done to
-match the assigned level. The level can be overriden by logging method params and thread local logging levels.
+The current type of levels range from tracing, errors, major/minor, and warning etc. If the level is set to >= 0, then the logging is done to match the assigned level. The level can be overriden by logging method params and thread local logging levels.
 ~~~~~~ 
       LOG_EMERGENCY=0  LOG_ALWAYS=0    LOG_ERROR=1
       LOG_WARNING=2    LOG_MAJOR=3     LOG_MINOR=4
@@ -165,8 +163,8 @@ somelinux:~$./a.out
 There are some macros defined to override existing global log level and thread local log level,
 if the global log level is >=0 and the incoming param level is <= thread local level.
 
-* madara_logger_ptr_log - Logger that uses logger pointer to log incoming data params. Logs data if the global log level is >=0 and incoming param is <= thread local log level. if global log level is the defaul (-1), then the incoming log level param must be <= thread local log level.
-* madara_logger_log - Same as madara_logger_ptr_log except this macro uses the dereferenced object.
+* madara_logger_ptr_log - Logger that uses logger pointer to log incoming data params. Logs data if the global log level is >=0 and incoming param is <= thread local log level. If global log level is  >= 0, then the incoming log level param must be <= thread local log level.
+* madara_logger_log - Same as madara_logger_ptr_log except this macro uses the referenced object, not the pointer.
 
 ~~~~~~
 

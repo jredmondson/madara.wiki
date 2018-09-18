@@ -124,13 +124,12 @@ stored and avilable in the logging class.
 %MGT - ulong - Get current time in seconds (only avail in as logging param).
 %MTN - std::string - Thread name
 %MTZ - double - Hertz value
-
+~~~~~~ 
 These value are also available as public methods in the current running thread.
 * `std::string get_thread_name(void)`            -- return thread name
 * `void set_thread_name(const std::string name)` -- set thread name
 * `double get_thread_hertz(void)`                -- get thread hertz value
 * `void set_thread_hertz(double hertz)`          -- set thread hertz value
-~~~~~~ 
 
 ~~~~~~
 #include "madara/logger/GlobalLogger.h"

@@ -58,7 +58,7 @@ int main (int, char **)
 
   logger::global_logger->add_term ();
   loggering.log (logger::LOG_ERROR,"This is a %s with level %d!\n","test",
-                  logger::global_logger->get_level());
+                 logger::global_logger->get_level());
   return 0;
 }
 
@@ -163,11 +163,10 @@ somelinux:~$./a.out
 There are some macros defined to override existing global log level and thread local log level,
 if the global log level is >=0 and the incoming param level is <= thread local level.
 
-* madara_logger_ptr_log - Logger that uses logger pointer to log incoming data params. Logs data if the global log level is >=0 and incoming param is <= thread local log level. If global log level is  >= 0, then the incoming log level param must be <= thread local log level.
-* madara_logger_log - Same as madara_logger_ptr_log except this macro uses the referenced object, not the pointer.
+* `madara_logger_ptr_log` - Logger that uses logger pointer to log incoming data params. Logs data if the global log level is >=0 and incoming param is <= thread local log level. If global log level is  >= 0, then the incoming log level param must be <= thread local log level.
+* `madara_logger_log` - Same as `madara_logger_ptr_log` except this macro uses the object itself, not a pointer.
 
 ~~~~~~
-
 void function()
 {
   logger::global_logger->set_level (logger::LOG_DETAILED);//LOG_DETAILED=6

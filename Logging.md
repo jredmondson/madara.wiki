@@ -5,7 +5,7 @@
 
 # Overview
 
-Logging is the process of printing useful information to a console or file that can be used for later analysis or forensics. Logging is especially useful for debugging problems that occurred during an execution of a MADARA-enabled program. In this wiki, we'll describe how to use madara::logger::Logger and some of the helpful features.
+Logging is the process of printing useful information to a console or file that can be used for later analysis or forensics. Logging is especially useful for debugging problems that occurred during an execution of a MADARA-enabled program. In this wiki, we'll describe how to use `madara::logger::Logger` and some of the helpful features.
 
 ----
 
@@ -167,6 +167,7 @@ if the global log level is >=0 and the incoming param level is <= thread local l
 * `madara_logger_log` - Same as `madara_logger_ptr_log` except this macro uses the object itself, not a pointer.
 
 ~~~~~~
+
 void function()
 {
   logger::global_logger->set_level (logger::LOG_DETAILED);//LOG_DETAILED=6
@@ -185,8 +186,8 @@ void function()
   //This macro will always write its printf like string, as the thread local log level
   //is 4 < the incoming param is 2 (LOG_WARNING), despite the global log level is inactive.
 }
+  
 ~~~~~~
-
 ----
 # More Information
 

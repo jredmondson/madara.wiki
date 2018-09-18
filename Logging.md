@@ -25,15 +25,15 @@ Table of Contents
 # Input basics and behavior
 The inputs are an integer for level, and a printf like string along with required parameters defined by the input string. The level is optional, as it can be set via a setter method. However, the logging output can be prefixed with custom printf like keystrings. Further, the input print like string also supports these custom Madara keystrings.
 Supporting functional methods define how to work with the logger class. Thread local methods are listed elsewhere. Specialized thread local methods are shown in the Thread Local section.
-* clear(void) -- Clears all log targets 
-* set_level (int level)  -- Sets the maximum logging detail level
-* int get_level (void)   -- Gets the maximum logging detail level
-* void add_term (void)   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is OS specific
+* `clear(void)` -- Clears all log targets 
+* `set_level (int level)`  -- Sets the maximum logging detail level
+* `int get_level (void)`   -- Gets the maximum logging detail level
+* `void add_term (void)`   -- Adds terminal (often stdin, stderr, etc) to logger outputs that is OS specific
 
-* void add_syslog (void) -- Add logger output to the OS's syslog
-* std::string get_tag (void) -- Returns tag used for the syslog
-* void set_tag (const std::string & tag) -- Set the tag used for the syslog
-* void add_file (const std::string & filename) -- Set the file to write logger output.
+* `void add_syslog (void)` -- Add logger output to the OS's syslog
+* `std::string get_tag (void)` -- Returns tag used for the syslog
+* `void set_tag (const std::string & tag)` -- Set the tag used for the syslog
+* `void add_file (const std::string & filename)` -- Set the file to write logger output.
 
 The approach used allows to write to various terminals and multiple log files, while filtering using a "level."
 
@@ -70,7 +70,6 @@ somelinux:~$cat tmp.out
 
 somelinux:~$cat test_logging_to_file.txt
 09/15/18 12:17:55: This is a test with level 3!
-
 ~~~~~~ 
 
 # Logging level
@@ -127,10 +126,10 @@ stored and avilable in the logging class.
 %MTZ - double - Hertz value
 
 These value are also available as public methods in the current running thread.
-* std::string get_thread_name(void)            -- return thread name
-* void set_thread_name(const std::string name) -- set thread name
-* double get_thread_hertz(void)                -- get thread hertz value
-* void set_thread_hertz(double hertz)          -- set thread hertz value
+* `std::string get_thread_name(void)`            -- return thread name
+* `void set_thread_name(const std::string name)` -- set thread name
+* `double get_thread_hertz(void)`                -- get thread hertz value
+* `void set_thread_hertz(double hertz)`          -- set thread hertz value
 ~~~~~~ 
 
 ~~~~~~
@@ -156,7 +155,6 @@ Build the test program.
 somelinux:~$./a.out
                
 09/15/18 14:02:18 333 16911.836141 (thread0): These are proprietary values for local thread 333 16911.836141 (thread0)
-
 ~~~~~~
 ----
 # Helpful Macros
@@ -167,7 +165,6 @@ if the global log level is >=0 and the incoming param level is <= thread local l
 * `madara_logger_log` - Same as `madara_logger_ptr_log` except this macro uses the object itself, not a pointer.
 
 ~~~~~~
-
 void function()
 {
   logger::global_logger->set_level (logger::LOG_DETAILED);//LOG_DETAILED=6
@@ -186,7 +183,6 @@ void function()
   //This macro will always write its printf like string, as the thread local log level
   //is 4 < the incoming param is 2 (LOG_WARNING), despite the global log level is inactive.
 }
-  
 ~~~~~~
 ----
 # More Information

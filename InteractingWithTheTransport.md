@@ -443,7 +443,7 @@ enforce_send_limit (
     // only modify the return value with arg[0] if we are under 100KB/s
     if (args[3].to_integer () < 100000)
     {
-      result args[0];
+      result = args[0];
     }
   }
 
@@ -495,7 +495,7 @@ filter_deadlines (
     // keep any packet with a latency of less than 5 seconds
     if (args[6].to_integer () - args[5].to_integer () < 5)
     {
-      result args[0];
+      result = args[0];
     }
   }
 

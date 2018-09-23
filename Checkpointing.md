@@ -206,6 +206,7 @@ It provides a `next()` member function which returns the next update (not filter
 For example, to print the contents of a checkpoint, you might use the following:
 
 ```cpp
+#include <iostream>
 #include "madara/knowledge/KnowledgeBase.h"
 
 namespace knowledge = madara::knowledge;
@@ -221,7 +222,7 @@ for(;;)
   if (cur.first == "")
     break;
 
-  std::out << reader.first << ": " << reader.second;
+  std::cout << cur.first << ": " << cur.second;
 }
 ```
 

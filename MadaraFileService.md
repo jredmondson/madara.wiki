@@ -151,6 +151,10 @@ Where `a.prefix` is the agent prefix used by the MFS. `s.id` is the id of the sa
 Command line args for MFS can be printed out using `-h` or `--help`. Some of the more interesting command line arguments are:
 
 ```
+-tdp|--transport-debug-prefix pfx : prefix in the knowledge base to save transport debug info
+-sz|--send-hz hz               : maximum messages per second (inf by default). If used, smoother
+                               : enforcement of sends per second (vs bursty enforcement of send
+                               : bandwidth)
 -esb | --send-bandwidth bytes  : enforce send bandwidth of a certain number of bytes per second
 --ssl password                 : encrypt with SSL (requires ssl feature during MADARA build)
 --lz4                          : use LZ4 compression (requires lz4 feature during MADARA build)    

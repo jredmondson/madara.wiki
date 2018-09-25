@@ -26,6 +26,7 @@ Table of Contents
          * [Example of Logging with a Prefix](#example-of-logging-with-a-prefix)
          * [Example of Logging Levels](#example-of-logging-levels)
    * [Global Loggers](#global-loggers)
+   * [Thread Local Loggers](#thread-local-loggers)
 
 ----
 
@@ -234,7 +235,101 @@ This message is LOG_MAJOR (3)
 
 ---
 
+### Example of Efficient Logging Macros
+
+**Code**
+```c++
+#include "madara/logger/Logger.h"
+
+madara::logger::Logger logger;
+logger.set_level (madara::logger::LOG_MAJOR);
+
+madara_logger_log (logger, madara::logger::LOG_ALWAYS, "This message is LOG_ALWAYS (0)\n");
+madara_logger_log (logger, madara::logger::LOG_ERROR, "This message is an error at LOG_ERROR (1)\n");
+madara_logger_log (logger, madara::logger::LOG_WARNING, "This message is LOG_WARNING (2)\n");
+madara_logger_log (logger, (madara::logger::LOG_MAJOR, "This message is LOG_MAJOR (3)\n");
+madara_logger_log (logger, madara::logger::LOG_MINOR, "This message is LOG_MINOR (4)\n");
+madara_logger_log (logger, madara::logger::LOG_TRACE, "This message is LOG_TRACE (5)\n");
+madara_logger_log (logger, madara::logger::LOG_DETAILED, "This message is LOG_DETAILED (6)\n");
+```
+
+**Console Output**
+```c++
+This message is LOG_ALWAYS (0)
+This message is an error at LOG_ERROR (1)
+This message is LOG_WARNING (2)
+This message is LOG_MAJOR (3)
+```
+
+---
+
 # Global Loggers
 
-MADARA provides a global logger at `madara::logger::global_logger` that is used for all MADARA-related logging events to all configured targets. 
+MADARA provides a global logger at `madara::logger::global_logger` that is used for all MADARA-related logging events to all configured targets. The `global_logger` is not encouraged for usage in your MADARA applications due to the fact that thousands of events are being logged within the MADARA middleware. However, if all of your logging events are at `LOG_ALWAYS`, then it is reasonable to use the `global_logger` to mix your own log events into the mix. The `global_logger` is a singleton instance of `madara::logger::Logger` with static scope (you can use it anywhere).
+
+**Code**
+```c++
+#include "madara/logger/GlobalLogger.h"
+
+madara::logger::Logger logger;
+logger.set_level (madara::logger::LOG_ERROR);
+
+madara_logger_ptr_log (madara::logger::global_logger.get (), madara::logger::LOG_ALWAYS, "This message is LOG_ALWAYS (0)\n");
+```
+
+**Console Output**
+```c++
+This message is LOG_ALWAYS (0)
+```
+
+---
+
+# Thread Local Loggers
+
+While debugging multi-threaded code, you will likely want thread-specific logging to isolate the events within single threads that you are focusing on debugging. To aid in achieving this, `madara::logger::Logger` has a special log level that overrides the levels of the `global_logger` and any custom instances of `madara::logger::Logger`. What this effectively means is that if you use the thread local logger level, it will allow you to have two different log levels: 1) what the thread local logging level specifies in that thread and 2) what every other thread logs at.
+
+
+**Code**
+```c++
+#include "madara/logger/Logger.h"
+
+madara::logger::Logger logger;
+
+// set a log level for the main thread to logging level ERROR (1)
+logger.set_level (madara::logger::LOG_ERROR);
+
+// inside of your new thread "thread0", set the thread local logging level to MAJOR (3)
+madara::logger::set_thread_level (madara::logger::LOG_MAJOR);
+
+// within the main program and your new thread, issue the following log events
+madara_logger_ptr_log (madara::logger::global_logger.get (),
+  madara::logger::LOG_ALWAYS, "This message is LOG_ALWAYS (0)\n");
+madara_logger_ptr_log (madara::logger::global_logger.get (),
+  madara::logger::LOG_MAJOR, "This message is LOG_MAJOR (3)\n");
+madara_logger_ptr_log (madara::logger::global_logger.get (),
+  madara::logger::LOG_MINOR, "This message is LOG_MINOR (4)\n");
+```
+
+**Console Output (main)**
+```c++
+This message is LOG_ALWAYS (0)
+```
+
+**Console Output (thread0)**
+```c++
+This message is LOG_ALWAYS (0)
+This message is LOG_MAJOR (3)
+```
+
+Note that neither thread will print the `LOG_MINOR` event because neither had a log level at that high of a level.
+
+---
+
+# Logging with the KB
+
+While debugging multi-threaded code, you will likely want thread-specific logging to isolate the events within single threads that you are focusing on debugging. To aid in achieving this, `madara::logger::Logger` has a special log level that overrides the levels of the `global_logger` and any custom instances of `madara::logger::Logger`. What this effectively means is that if you use the thread local logger level, it will allow you to have two different log levels: 1) what the thread local logging level specifies in that thread and 2) what every other thread logs at.
+
+
+
+
 

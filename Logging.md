@@ -28,6 +28,9 @@ Table of Contents
    * [Global Loggers](#global-loggers)
    * [Thread Local Loggers](#thread-local-loggers)
    * [Logging to the KnowledgeBase](#logging-to-the-knowledgebase)
+      * [Serialized Temporal Knowledge](#serialized-temporal-knowledge)
+         * [Saving Serialized Temporal Knowledge](#saving-serialized-temporal-knowledge)
+         * [Inspecting Serialized Temporal Knowledge](#inspecting-serialized-temporal-knowledge)
 
 ----
 
@@ -332,6 +335,8 @@ Printing log events to STDERR or files is always expensive. Such log events tend
 
 So are there other options for logging that are faster? Yes. You can use a KnowledgeBase.
 
+---
+
 ## Serialized Temporal Knowledge
 
 The basis of logging to a `KnowledgeBase` is with checkpoints and serialization of KB states to a binary format. We call a layered series of `KnowledgeBase` checkpoints Serialized Temporal Knowledge (STK). STKs are built from an initial set of knowledge and then as modifications are made to the `KnowledgeBase`, these modifications (merged into a Layer) are added to the saved KnowledgeBase in temporal order. Consequently, a STK is a sequence of Layers with each Layer containing one ore more modifications to knowledge.
@@ -340,7 +345,7 @@ There are multiple ways to create a STK, but the recommended way to create a STK
 
 ### Saving Serialized Temporal Knowledge
 
-The following example shows how to enable streaming of knowledge to a file called stream.stk.
+In essence, to log to the KB, you need to modify variables normally and the resulting STK file will be your log of interactions and knowledge changes. The following example shows how to enable streaming of knowledge to a file called stream.stk.
 
 **Saving STKs**
 ```cpp
@@ -375,7 +380,7 @@ kb.print ();
 
 ### Inspecting Serialized Temporal Knowledge
 
-Two tools in the MADARA project are useful in inspecting STKs from the command line: `$MADARA_ROOT/bin/karl` and `$MADARA_ROOT/bin/stk_inspect`. Both are compiled as part of a base install of MADARA with `$GAMS_ROOT/scripts/linux/base_install madara` or any combinations with `madara`.
+To read a log of variables saved to a STK, you need to inspect the STK file. Two tools in the MADARA project are useful for inspecting STKs from the command line: `$MADARA_ROOT/bin/karl` and `$MADARA_ROOT/bin/stk_inspect`. Both are compiled as part of a base install of MADARA with `$GAMS_ROOT/scripts/linux/base_install madara` or any combinations with `madara`.
 
 **Printing final knowledge with karl**
 ```bash
@@ -403,3 +408,70 @@ Knowledge in Knowledge Base:
   var1 = 2
   var2 = 3
 ```
+
+---
+
+## Logging Transport Data to KnowledgeBase
+
+MADARA has built-in logging to KBs which you can take advantage of to help debug networking performance. To enable debugging a transport's operation into your KB, you need to use the function `debug_to_kb` on the `TransportSettings` class instance that you pass into the constructor of a `KnowledgeBase` or the `KnowledgeBase::attach_transport` function.
+
+### Transport Debug Information
+
+The following information is logged to the `KnowledgeBase` when you use the `debug_to_kb` function.
+
+```
+.transport.failed_receives=receives that did not return packets
+.transport.failed_sends=sends that did not succeed
+.transport.received_data=amount of data in bytes that have been received
+.transport.received_data_max=the maximum bytes received in a packet
+.transport.received_data_min=the minimum bytes received in a packet
+.transport.received_packets=the number of received packets
+.transport.sent_data=the amount of data in bytes that have been sent
+.transport.sent_data_max=the maximum bytes sent in a packet
+.transport.sent_data_min=the minimum bytes sent in a packet
+.transport.sent_packets=number of sent packets
+```
+
+### Transport Debug Example Usage
+
+```c++
+#include "madara/transports/TransportSettings.h"
+#include "madara/knowledge/KnowledgeBase.h"
+
+madara::transport::TransportSettings settings;
+settings.debug_to_kb (".transport1");
+
+madara::knowledge::KnowledgeBase kb ("agent0", settings);
+```
+
+
+---
+
+## Logging Threader Data to KnowledgeBase
+
+MADARA has built-in logging to KBs which you can take advantage of to help debug threading performance. To enable debugging a thread's operation into your KB, you need to use the function `debug_to_kb` on the `Threader` class that you use to launch MADARA threads. 
+
+### Thread Debug Information
+
+```c++
+.threader.hertz=intended thread hertz rate
+.threader.thread0.end_time=last timestamp of the thread executions
+.threader.thread0.executions=number of executions
+.threader.thread0.last_duration=last run duration of a thread
+.threader.thread0.last_start_time=last start timestamp
+.threader.thread0.max_duration=max run duration of a thread
+.threader.thread0.min_duration=min run duration of a thread
+.threader.thread0.start_time=the first timestamp of thread executions
+```
+
+### Thread Debug Example Usage
+
+```c++
+#include "madara/threads/Threader.h"
+
+madara::knowledge::KnowledgeBase kb ("agent0", settings);
+madara::threads::Threader threader (kb);
+threader.debug_to_kb (".threads");
+
+```
+

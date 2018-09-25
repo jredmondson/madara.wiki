@@ -23,6 +23,7 @@ Table of Contents
          * [Example of Logging to STDERR](#example-of-logging-to-stderr)
          * [Example of Logging to Files](#example-of-logging-to-files)
          * [Example of Logging with a Prefix](#example-of-logging-with-a-prefix)
+         * [Example of Logging Levels](#example-of-logging-levels)
    * []()
 
 ----
@@ -148,7 +149,6 @@ My variable is 10. My string is this string
 My variable is 10. My string is this string
 ```
 
-
 ---
 
 ### Example of Logging with a Prefix
@@ -165,7 +165,6 @@ std::string my_file_name = "logger_output.txt";
 // %MGT: get current time in seconds.nanoseconds
 // %MTN: get thread name (discussed more later in thread local)
 // %MTZ: get thread hertz (discussed more later in thread local)
-const char * MADARA_THREAD_HERTZ_ = "%MTZ";
 madara::logger::Logger logger;
 logger.set_timestamp_format ("%x %X: MyProgram: ");
 
@@ -176,4 +175,32 @@ logger.log (madara::logger::LOG_ALWAYS, "My variable is %d. My string is %s",
 **Console Output**
 ```c++
 09/24/18 12:00:05: MyProgram: My variable is 10. My string is this string
+```
+
+---
+
+### Example of Logging Levels
+
+**Code**
+```c++
+#include "madara/logger/Logger.h"
+
+madara::logger::Logger logger;
+logger.set_level (madara::logger::LOG_MAJOR);
+
+logger.log (madara::logger::LOG_ALWAYS, "This message is LOG_ALWAYS (0)\n");
+logger.log (madara::logger::LOG_ERROR, "This message is an error at LOG_ERROR (1)\n");
+logger.log (madara::logger::LOG_WARNING, "This message is LOG_WARNING (2)\n");
+logger.log (madara::logger::LOG_MAJOR, "This message is LOG_MAJOR (3)\n");
+logger.log (madara::logger::LOG_MINOR, "This message is LOG_MINOR (4)\n");
+logger.log (madara::logger::LOG_TRACE, "This message is LOG_TRACE (5)\n");
+logger.log (madara::logger::LOG_DETAILED, "This message is LOG_DETAILED (6)\n");
+```
+
+**Console Output**
+```c++
+This message is LOG_ALWAYS (0)
+This message is an error at LOG_ERROR (1)
+This message is LOG_WARNING (2)
+This message is LOG_MAJOR (3)
 ```

@@ -573,6 +573,32 @@ kb.attach_streamer(std::move(streamer));
 for (int i = 0; i < 100; ++i)
 {
   my_function_call (kb);
+
+  // sleep for 1s, just because (we're just creating some temporal space in the STK)
+  utility.sleep (1.0);
 }
 
 ```
+
+Now, let's run the `stk_inspect` on the stream.stk and see what's inside
+
+```bash
+$MADARA_ROOT/bin/stk_inspect -f stream.stk -k -s stream_data.txt
+``` 
+
+**Console Output**
+```
+Knowledge in Knowledge Base:
+  function_call.begin = 100
+  my_var = 100
+  function_call.end = 100
+```
+
+**Contents of stream_data.txt**
+```
+function_call.begin: 100 updates (@1hz) (@0.008KB/s) (Size: Min 8B, Max 8B)
+my_var: 100 updates (@1hz) (@0.008KB/s) (Size: Min 8B, Max 8B)
+function_call.end: 100 updates (@1hz) (@0.008KB/s) (Size: Min 8B, Max 8B)
+```
+
+The average time to save an integer into the KB ranges between 40 and 100ns, depending on the operating system and hardware. In comparison to the time taken for printing log messages to STDERR or FILES (which can take hundreds of microseconds to even milliseconds), this is extremely fast and efficient. 

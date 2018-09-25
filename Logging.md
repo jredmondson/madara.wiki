@@ -27,6 +27,7 @@ Table of Contents
          * [Example of Logging Levels](#example-of-logging-levels)
    * [Global Loggers](#global-loggers)
    * [Thread Local Loggers](#thread-local-loggers)
+   * [Logging to the KnowledgeBase](#logging-to-the-knowledgebase)
 
 ----
 
@@ -325,9 +326,17 @@ Note that neither thread will print the `LOG_MINOR` event because neither had a 
 
 ---
 
-# Logging with the KB
+# Logging to the KnowledgeBase
 
-While debugging multi-threaded code, you will likely want thread-specific logging to isolate the events within single threads that you are focusing on debugging. To aid in achieving this, `madara::logger::Logger` has a special log level that overrides the levels of the `global_logger` and any custom instances of `madara::logger::Logger`. What this effectively means is that if you use the thread local logger level, it will allow you to have two different log levels: 1) what the thread local logging level specifies in that thread and 2) what every other thread logs at.
+Printing log events to STDERR or files is always expensive. Such log events tend to take between microseconds and milliseconds on any given operating system, and certain types of hardware can make the latency of logging even worse. For instance, on magnetic hard disks, the mechanical heads will cause excessive seek and write times in comparison to SSD hard disks.
+
+So are there other options for logging that are faster? Yes. You can use a KnowledgeBase.
+
+## Serialized Temporal Knowledge
+
+The basis of logging to a `KnowledgeBase` is with checkpoints and serialization of KB states to a binary format. We call a layered series of `KnowledgeBase` checkpoints Serialized Temporal Knowledge (STK). STKs are built from an initial set of knowledge and then as modifications are made to the `KnowledgeBase`, these modifications (merged into a Layer) are added to the saved KnowledgeBase in temporal order. Consequently, a STK is a sequence of Layers with each Layer containing one ore more modifications to knowledge.
+
+There are multiple ways to create a STK, but the recommended way to create a STK is with the `CheckpointStreamer`, as it is the most intuitive, least prone to human error, and requires the least setup and code to keep the stream of updates going to the STK file. The following shows a simple example of saving a STK.
 
 
 

@@ -5,7 +5,7 @@
 
 # Overview
 
-Logging is the process of saving or printing useful information to a console, file, or knowledge base that can be used for later analysis or forensics. Logging is especially useful for debugging problems that occurred during an execution of a MADARA-enabled program. In this wiki, we'll describe how to use `madara::logger::Logger`, the global logger, thread local logging, and also the performance potential of using the KnowledgeBase class itself.
+Logging is the process of saving or printing useful information to a console, file, or knowledge base that can be used for later analysis or forensics. Logging is especially useful for debugging problems that occurred during an execution of a MADARA-enabled program. In this wiki, we'll describe how to use `madara::logger::Logger`, the global logger, custom loggers, thread local logging, and also the performance potential of using the KnowledgeBase class itself.
 
 ![The types of logging in MADARA](https://imgur.com/LfNtBq1.png)
 
@@ -68,26 +68,33 @@ void 	set_timestamp_format (const std::string &format="%x %X: ")
 
 With a custom MADARA logger:
 
+**Code**
 ```c++
 #include "madara/logger/Logger.h"
 
-int my_variable;
+int my_variable = 10;
 std::string my_string = "this string";
 
 // by default, loggers print to stderr
 madara::logger::Logger logger;
-logger.log (madara::logger::LOG_ALWAYS, "My variable is %d. My string is %s",
+logger.log (madara::logger::LOG_ALWAYS, "My variable is %d. My string is %s\n",
   my_variable, my_string.c_str ());
+```
+
+**Console Output**
+```c++
+My variable is 10. My string is this string
 ```
 
 ---
 
 ## Example of Logging to Files
 
+**Code**
 ```c++
 #include "madara/logger/Logger.h"
 
-int my_variable;
+int my_variable = 10;
 std::string my_string = "this string";
 std::string my_file_name = "logger_output.txt";
 
@@ -96,6 +103,46 @@ std::string my_file_name = "logger_output.txt";
 madara::logger::Logger logger;
 logger.add_file (my_file_name);
 
+logger.log (madara::logger::LOG_ALWAYS, "My variable is %d. My string is %s\n",
+  my_variable, my_string.c_str ());
+```
+
+**Console Output**
+```c++
+My variable is 10. My string is this string
+```
+
+**Contents of logger_output.txt**
+```c++
+My variable is 10. My string is this string
+```
+
+
+---
+
+## Example of Logging with a Prefix
+
+**Code**
+```c++
+#include "madara/logger/Logger.h"
+
+int my_variable = 10;
+std::string my_string = "this string";
+std::string my_file_name = "logger_output.txt";
+
+// set_timestamp_format supports anything in strftime and also a few custom symbols:
+// %MGT: get current time in seconds.nanoseconds
+// %MTN: get thread name (discussed more later in thread local)
+// %MTZ: get thread hertz (discussed more later in thread local)
+const char * MADARA_THREAD_HERTZ_ = "%MTZ";
+madara::logger::Logger logger;
+logger.set_timestamp_format ("%x %X: MyProgram: ");
+
 logger.log (madara::logger::LOG_ALWAYS, "My variable is %d. My string is %s",
   my_variable, my_string.c_str ());
+```
+
+**Console Output**
+```c++
+09/24/18 12:00:05: MyProgram: My variable is 10. My string is this string
 ```

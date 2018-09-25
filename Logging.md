@@ -19,7 +19,7 @@ Table of Contents
       * [The Functions Available to the Logger](#the-functions-available-to-the-logger)
       * [Logging Levels](#logging-levels)
          * [The MADARA Log Levels](#the-madara-log-levels)
-      * [Examples of Print-Based Logging](#examples-of-printbased-logging)
+      * [Examples of Print-Based Logging](#examples-of-print-based-logging)
          * [Example of Logging to STDERR](#example-of-logging-to-stderr)
          * [Example of Logging to Files](#example-of-logging-to-files)
    * []()

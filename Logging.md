@@ -31,6 +31,14 @@ Table of Contents
       * [Serialized Temporal Knowledge](#serialized-temporal-knowledge)
          * [Saving Serialized Temporal Knowledge](#saving-serialized-temporal-knowledge)
          * [Inspecting Serialized Temporal Knowledge](#inspecting-serialized-temporal-knowledge)
+      * [Logging Transport Data to KnowledgeBase](#logging-transport-data-to-knowledgebase)
+         * [Transport Debug Information](#transport-debug-information)
+         * [Transport Debug Example Usage](#transport-debug-example-usage)
+      * [Logging Threader Data to KnowledgeBase](#logging-threader-data-to-knowledgebase)
+         * [Thread Debug Information](#thread-debug-information)
+         * [Thread Debug Example Usage](#thread-debug-example-usage)
+      * [Event-Based Transport Filters](#event-based-transport-filters)
+      * [Custom Event and Performance Logging](#custom-event-and-performance-logging)
 
 ----
 
@@ -474,4 +482,15 @@ madara::threads::Threader threader (kb);
 threader.debug_to_kb (".threads");
 
 ```
+
+---
+
+## Event-Based Transport Filters
+
+In addition to the above built-in debugging information, you can also create custom extensions of `madara::transport::AggregateFilters` to save information into the `KnowledgeBase`. To do this, simply use the `madara::knowledge::Variables` interface (the third argument to an `AggregateFilter`'s `filter` method) and set the variables you want to save, as appropriate. See the [Networking wiki](https://github.com/jredmondson/madara/wiki/InteractingWithTheTransport) for more information on `AggregateFilter`. For examples, see the many filters provided by MADARA in the `$MADARA_ROOT/include/madara/filters` directory ([API docs](https://madara.readthedocs.io/en/latest/d0/d23/namespacemadara_1_1filters.html) | [Repo](https://github.com/jredmondson/madara/tree/master/include/madara/filters)).
+
+---
+
+## Custom Event and Performance Logging
+
 

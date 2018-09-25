@@ -19,12 +19,13 @@ Table of Contents
       * [The Functions Available to the Logger](#the-functions-available-to-the-logger)
       * [Logging Levels](#logging-levels)
          * [The MADARA Log Levels](#the-madara-log-levels)
+      * [Efficient Logging Macros](#efficient-logging-macros)
       * [Examples of Print-Based Logging](#examples-of-print-based-logging)
          * [Example of Logging to STDERR](#example-of-logging-to-stderr)
          * [Example of Logging to Files](#example-of-logging-to-files)
          * [Example of Logging with a Prefix](#example-of-logging-with-a-prefix)
          * [Example of Logging Levels](#example-of-logging-levels)
-   * []()
+   * [Global Loggers](#global-loggers)
 
 ----
 

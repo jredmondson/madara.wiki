@@ -386,9 +386,13 @@ kb.set("var2", 3);
 kb.print ();
 ```
 
+---
+
 ### Inspecting Serialized Temporal Knowledge
 
 To read a log of variables saved to a STK, you need to inspect the STK file. Two tools in the MADARA project are useful for inspecting STKs from the command line: `$MADARA_ROOT/bin/karl` and `$MADARA_ROOT/bin/stk_inspect`. Both are compiled as part of a base install of MADARA with `$GAMS_ROOT/scripts/linux/base_install madara` or any combinations with `madara`.
+
+---
 
 **Printing final knowledge with karl**
 ```bash
@@ -401,6 +405,8 @@ Knowledge in Knowledge Base:
   var1 = 2
   var2 = 3
 ```
+
+---
 
 **Inspecting an STK with stk_inspect**
 ```bash

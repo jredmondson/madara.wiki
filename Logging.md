@@ -602,3 +602,8 @@ function_call.end: 100 updates (@1hz) (@0.008KB/s) (Size: Min 8B, Max 8B)
 ```
 
 The average time to save an integer into the KB ranges between 40 and 100ns, depending on the operating system and hardware. In comparison to the time taken for printing log messages to STDERR or FILES (which can take hundreds of microseconds to even milliseconds), this is extremely fast and efficient. 
+
+----
+
+<b>C++ Guide Series</b>\
+[Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance) | Logging

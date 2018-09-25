@@ -523,4 +523,56 @@ In addition to the above built-in debugging information, you can also create cus
 
 ## Custom Event and Performance Logging
 
+Once you start a `CheckpointStream` to a STK file, any variable you create or modify in the `KnowledgeBase` will be logged into the STK file alongside the other knowledge. This means that you can insert debug symbols, almost like your own logging debug state machine that can be read and inspected later with `karl`, `stk_inspect`, or any `KnowledgeBase` replay mechanism such as `madara::knowledge::CheckpointReader` or `madara::knowledge::CheckpointPlayer`.
 
+This may appear more complicated than it is, so let's try to make this clear with an example. Consider the following function with logging information embedded into the KB rather than using print statements.
+
+
+```cpp
+#include "madara/knowledge/KnowledgeBase.h"
+#include "madara/knowledge/CheckpointStreamer.h"
+#include "madara/utility/Utility.h"
+#include "madara/knowledge/containers/Integer"
+
+namespace knowledge = madara::knowledge;
+namespace containers = knowledge::containers;
+namespace utility = madara::utility;
+
+// logging event Integer containers to setup later and use in my_function_call
+containers::Integer function_call_begin;
+containers::Integer function_call_end;
+
+/// create a function that has logging events embedded into the KB
+void my_function_call (knowledge::KnowledgeBase kb)
+{
+  ++function_call_begin;
+
+  // note that we could have used a containers::Integer here
+  // but this is just showing another way of doing this
+  kb.set ("my_var", kb.get ("my_var") + 1, knowledge::EvalSettings::DELAY);
+
+  ++function_call_end;
+}
+
+...
+
+knowledge::KnowledgeBase kb;
+knowledge::CheckpointSettings settings;
+
+// setup two debug logging event integers in the KB
+function_call_begin.set_name ("function_call.begin", kb);
+function_call_end.set_name ("function_call.end", kb);
+
+settings.filename = "stream.stk";
+
+// write up to 100 times per second
+auto streamer = std::make_unique<knowledge::CheckpointStreamer>(std::move(settings), kb, 100);
+kb.attach_streamer(std::move(streamer));
+
+// call the function 100 times to increment var and the begin and end logging events
+for (int i = 0; i < 100; ++i)
+{
+  my_function_call (kb);
+}
+
+```

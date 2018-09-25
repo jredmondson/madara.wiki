@@ -16,8 +16,12 @@ Table of Contents
 
    * [Overview](#overview)
    * [The Basics of Print-based Logging](#the-basics-of-printbased-logging)
-      * [Example of Logging to STDERR](#example-of-logging-to-stderr)
-      * [Example of Logging to Files](#example-of-logging-to-files)
+      * [The Functions Available to the Logger](#the-functions-available-to-the-logger)
+      * [Logging Levels](#logging-levels)
+         * [The MADARA Log Levels](#the-madara-log-levels)
+      * [Examples of Print-Based Logging](#examples-of-printbased-logging)
+         * [Example of Logging to STDERR](#example-of-logging-to-stderr)
+         * [Example of Logging to Files](#example-of-logging-to-files)
    * []()
 
 ----
@@ -28,7 +32,7 @@ Print-based logging is the process of printing useful text-based messages to a c
 
 ---
 
-## The Functions Available on the Logger
+## The Functions Available to the Logger
 
 ```c++
 void 	add_file (const std::string &filename)
@@ -64,7 +68,33 @@ void 	set_timestamp_format (const std::string &format="%x %X: ")
 
 ---
 
-## Example of Logging to STDERR
+## Logging Levels
+
+When you use a custom logger (an instantiation of `madara::logger::Logger` in your program), you can set any levels you want from 0 to INT_MAX. It is recommended that you make your own logger level enumeration and then use this when you are using the `Logger` class. However, you can also use the logging levels provided in the `madara/logger/Logger.h` file.
+
+The important thing to understand about logging levels is that logging events consists of two levels: 1) the level of the event and 2) the maximum event level that your logger is logging at the moment.
+
+### The MADARA Log Levels
+```c++
+enum LogLevels
+{
+  LOG_EMERGENCY = 0,    // emergencies (usually errors that are absolutely necessary) 
+  LOG_ALWAYS = 0,       // events that are always logged, no matter the set level
+  LOG_ERROR = 1,        // error events (DEFAULT LOG LEVEL)
+  LOG_WARNING = 2,      // warning events
+  LOG_MAJOR = 3,        // major events such as results of functions/features
+  LOG_MINOR = 4,        // minor events within functions/features
+  LOG_TRACE = 5,        // trace through functions
+  LOG_DETAILED = 6      // extreme detail
+```
+
+---
+
+## Examples of Print-Based Logging
+
+---
+
+### Example of Logging to STDERR
 
 With a custom MADARA logger:
 
@@ -88,7 +118,7 @@ My variable is 10. My string is this string
 
 ---
 
-## Example of Logging to Files
+### Example of Logging to Files
 
 **Code**
 ```c++
@@ -120,7 +150,7 @@ My variable is 10. My string is this string
 
 ---
 
-## Example of Logging with a Prefix
+### Example of Logging with a Prefix
 
 **Code**
 ```c++

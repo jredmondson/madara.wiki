@@ -409,6 +409,9 @@ Knowledge in Knowledge Base:
 ---
 
 **Inspecting an STK with stk_inspect**
+
+To print out performance and debugging information with STK inspect, do not use the `-s` option to save to a file
+
 ```bash
 $MADARA_ROOT/bin/stk_inspect -f stream.stk -k
 ``` 
@@ -421,6 +424,27 @@ var2: 1 updates (@0.5hz) (@0.004KB/s) (Size: Min 8B, Max 8B)
 Knowledge in Knowledge Base:
   var1 = 2
   var2 = 3
+```
+
+---
+
+For larger STKs, it's much faster to use the `-s` option to save the performance and debugging information to a file
+
+```bash
+$MADARA_ROOT/bin/stk_inspect -f stream.stk -k -s stream_data.txt
+``` 
+
+**Console Output**
+```
+Knowledge in Knowledge Base:
+  var1 = 2
+  var2 = 3
+```
+
+**Contents of stream_data.txt**
+```
+var1: 2 updates (@1hz) (@0.008KB/s) (Size: Min 8B, Max 8B)
+var2: 1 updates (@0.5hz) (@0.004KB/s) (Size: Min 8B, Max 8B)
 ```
 
 ---

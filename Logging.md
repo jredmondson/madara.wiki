@@ -338,7 +338,68 @@ The basis of logging to a `KnowledgeBase` is with checkpoints and serialization 
 
 There are multiple ways to create a STK, but the recommended way to create a STK is with the `CheckpointStreamer`, as it is the most intuitive, least prone to human error, and requires the least setup and code to keep the stream of updates going to the STK file. The following shows a simple example of saving a STK.
 
+### Saving Serialized Temporal Knowledge
 
+The following example shows how to enable streaming of knowledge to a file called stream.stk.
 
+**Saving STKs**
+```cpp
+#include "madara/knowledge/KnowledgeBase.h"
+#include "madara/knowledge/CheckpointStreamer.h"
+#include "madara/utility/Utility.h"
 
+using knowledge = madara::knowledge;
+using utility = madara::utility;
 
+knowledge::KnowledgeBase kb;
+knowledge::CheckpointSettings settings;
+
+settings.filename = "stream.stk";
+
+// write up to 100 times per second
+auto streamer = std::make_unique<knowledge::CheckpointStreamer>(std::move(settings), kb, 100);
+kb.attach_streamer(std::move(streamer));
+
+// write to var1 twice, separated by 1 second.
+kb.set("var1", 1);
+utility::sleep (1.0);
+kb.set("var1", 2);
+kb.set("var2", 3);
+
+// at this point, 2 changes are saved to var1 and 1 change to var2 in the STK
+
+// print the resulting information will only show the current value
+// of var1 (2) and var2 (3)
+kb.print ();
+```
+
+### Inspecting Serialized Temporal Knowledge
+
+Two tools in the MADARA project are useful in inspecting STKs from the command line: `$MADARA_ROOT/bin/karl` and `$MADARA_ROOT/bin/stk_inspect`. Both are compiled as part of a base install of MADARA with `$GAMS_ROOT/scripts/linux/base_install madara` or any combinations with `madara`.
+
+**Printing final knowledge with karl**
+```bash
+$MADARA_ROOT/bin/karl -0b stream.stk -k
+``` 
+
+**Console Output**
+```
+Knowledge in Knowledge Base:
+  var1 = 2
+  var2 = 3
+```
+
+**Inspecting an STK with stk_inspect**
+```bash
+$MADARA_ROOT/bin/stk_inspect -f stream.stk -k
+``` 
+
+**Console Output**
+```
+var1: 2 updates (@1hz) (@0.008KB/s) (Size: Min 8B, Max 8B)
+var2: 1 updates (@0.5hz) (@0.004KB/s) (Size: Min 8B, Max 8B)
+
+Knowledge in Knowledge Base:
+  var1 = 2
+  var2 = 3
+```

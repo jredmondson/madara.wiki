@@ -92,6 +92,32 @@ enum LogLevels
 
 ---
 
+## Efficient Logging Macros
+
+In general, you should never use the `log` method directly on an instance of `madara::logger::Logger` unless the level is LOG_EMERGENCY or LOG_ALWAYS. The reason why is because logging is one of the most expensive operations possible in the MADARA toolset, and when you use `log`, you also use all of its arguments--which almost always includes more expensive function calls that create arguments.
+
+Consider one of the more common printable information: strings. Building a string is expensive, and you may want to do something like this: `logger.log (LOG_MINOR, "My name is %s\n", (first_name + middle_name + last_name).c_str ())`.
+
+If you call `log` like this, what your compiler will do is evaluate each argument in the `log` method and then call the `log` function. The problem is that adding 3 `std::string` variables together can take microseconds, depending on your CPU, and the log level here is only `LOG_MINOR`. If the log level is set to the default of 1 (`LOG_ERROR`), then this operation and the message itself should not be compiled and evaluated. There's no way to really make this happen with `madara::logger::Logger::log`, but there are special macros provided in MADARA that only allow `log` to be evaluated if the log level is appropriate. These logger macros are discussed below:
+
+```c++
+madara_logger_log(logger, level, message, args):
+  // Expand args and log to a logger instance if the level is appropriate
+
+madara_logger_ptr_log(logger_ptr, level, message, args):
+  // Expand args and log to a logger pointer if the level is appropriate
+
+madara_logger_cond_log_ptrs(conditional, logger_ptr, alt_logger_ptr, level, message, args):
+  // Expand args and log to a logger pointer if the condition is true and the level is appropriate.
+  // If the condition is false and the level is appropriate, log to the alternate logger pointer
+
+madara_logger_cond_log(conditional, logger, alt_logger_ptr, level, message, args):
+  // Expand args and log to a logger instance if the condition is true and the level is appropriate.
+  // If the condition is false and the level is appropriate, log to the alternate logger pointer
+```
+
+---
+
 ## Examples of Print-Based Logging
 
 ---
@@ -204,3 +230,10 @@ This message is an error at LOG_ERROR (1)
 This message is LOG_WARNING (2)
 This message is LOG_MAJOR (3)
 ```
+
+---
+
+# Global Loggers
+
+MADARA provides a global logger at `madara::logger::global_logger` that is used for all MADARA-related logging events to all configured targets. 
+

@@ -27,7 +27,7 @@ Table of Contents
       * [KaRL can be called directly from your applications](#karl-can-be-called-directly-from-your-applications)
       * [KaRL can be called from the interpreter](#karl-can-be-called-from-the-interpreter)
       * [KaRL interpreter can load and save from binary knowledge base checkpoints](#karl-interpreter-can-load-and-save-from-binary-knowledge-base-checkpoints)
-      * [KaRL can be load configuration files containing command flags](#KaRl-Configuration-Files)
+      * [KaRL can be load configuration files containing command flags](#KaRL-Configuration-Files)
 
    * [Examples](#examples)
    * [More Information](#more-information)

@@ -170,7 +170,7 @@ To print the contents of what we saved in `my_data.kb` and `my_new_data.kb`, we 
 Consequently, use `-sb` or `--save-binary` to save knowledge as binary. Use `-0b` or `--init-bin` to load knowledge as binary.
 
 ----
-## KaRl Configuration Files
+## KaRL Configuration Files
 
 Introduction:
 

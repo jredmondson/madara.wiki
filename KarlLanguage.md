@@ -27,7 +27,7 @@ Table of Contents
       * [KaRL can be called directly from your applications](#karl-can-be-called-directly-from-your-applications)
       * [KaRL can be called from the interpreter](#karl-can-be-called-from-the-interpreter)
       * [KaRL interpreter can load and save from binary knowledge base checkpoints](#karl-interpreter-can-load-and-save-from-binary-knowledge-base-checkpoints)
-      * [KaRL can be load configuration files containing command flags](#KaRL-Configuration-Files)
+      * [KaRL can load configuration files containing command flags](#KaRL-can-load-configuration-files-containing-command-flags)
 
    * [Examples](#examples)
    * [More Information](#more-information)
@@ -170,7 +170,7 @@ To print the contents of what we saved in `my_data.kb` and `my_new_data.kb`, we 
 Consequently, use `-sb` or `--save-binary` to save knowledge as binary. Use `-0b` or `--init-bin` to load knowledge as binary.
 
 ----
-## KaRL Configuration Files
+## KaRL can load configuration files containing command flags
 
 Introduction:
 

@@ -182,15 +182,22 @@ Example Usage:
 
 Example command usage
 
-''karl -cf karl.cfg''
-''karl -config-file karl.cfg''
-''karl -l 10 -ky -l 2 --debug -cf ../karl.cfg -w 5''
-''karl -l 10 -ky -l 2 -cf ../karl.cfg -w 5 -a''
+karl -cf karl.cfg
 
-Example config files''
-''File 1''
+karl -config-file karl.cfg
+
+karl -l 10 -ky -l 2 --debug -cf ../karl.cfg -w 5
+
+karl -l 10 -ky -l 2 -cf ../karl.cfg -w 5 -a
+
+Example config files
+
+File 1
+
 --save-binary ../kb1.bin
+
 --queue-length 256
+
 -ky
 --debug
 -ls 256

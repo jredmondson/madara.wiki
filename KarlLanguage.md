@@ -176,12 +176,20 @@ Consequently, use `-sb` or `--save-binary` to save knowledge as binary. Use `-0b
 Introduction:
 
 Welcome.
-We are proud to introduce the ability of KaRL to be able toad a series of commands view configuration files. These files are simple ascii text files with one command line flag and it's parameter if it has one per line in the file.
+We are proud to introduce the ability of KaRL to be able load a series of commands view configuration files. These files are simple ascii text files with one command line flag and it's parameter if it has one per line in the file.
+
 Example Usage:
 
 Example command usage
-karl -l 10 -ky -l 2 --debug -cf ../karl.cfg -w 5
-karl -l 10 -ky -l 2 -cf ../karl.cfg -w 5 -a
+
+''karl -cf karl.cfg
+''karl -config-file karl.cfg
+''karl -l 10 -ky -l 2 --debug -cf ../karl.cfg -w 5
+''karl -l 10 -ky -l 2 -cf ../karl.cfg -w 5 -a
+
+Example config files
+
+
 
 ----
 

@@ -175,7 +175,11 @@ Consequently, use `-sb` or `--save-binary` to save knowledge as binary. Use `-0b
 
 Introduction:
 
+Welcome.
+
 Example Usage:
+
+Example.
 
 ----
 

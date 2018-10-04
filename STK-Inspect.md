@@ -4,6 +4,18 @@ There are several ways to save knowledge when your agent runs. You can save as t
 
 ---
 
+Table of Contents
+=================
+
+   * [The STK Inspect Tool](#the-stk-inspect-tool)
+   * [The Command Line Options](#the-command-line-options)
+   * [Required Parameters](#required-parameters)
+   * [Batch Mode](#batch-mode)
+      * [Available Commands](#available-commands)
+   * [Interactive Mode](#interactive-mode)
+
+---
+
 # The Command Line Options
 
 ```

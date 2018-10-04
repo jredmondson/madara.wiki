@@ -31,7 +31,7 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 
 # Universal Tools
 
-[Debugging with Karl](Debugging-With-Karl) | [Madara File Service](MadaraFileService) | [Bundles](Mabundle)
+[Debugging with Karl](Debugging-With-Karl) | [STK Inspect](STK-Inspect) | [Madara File Service](MadaraFileService) | [Bundles](Mabundle)
 
 ***
 

@@ -461,3 +461,19 @@ extern "C" void madara_register_test_types(void)
 ```
 
 Compiled as a shared library, this would allow Java and Python to load and use the `Point` type in their port of `Any`.
+
+# Registering in MADARA tools
+
+Tools like `stk_inspect` and `karl` can be configured to load and register Capnp types for usage in inspecting variables and values. To use these tools for Capnp types, we use the following and in the following order:
+
+```
+-ni <schema directory>:  the schema directory to find a capnp type`
+-n <tag:type>:          the tag is the type name as registered in a MADARA knowledge base. The type is the name of the Capnp type as defined in a schema file.
+-nf <schema directory>/<type file>: the schema file to load
+```
+
+An example loading:
+
+```
+stk_inspect -ni $GAMS_ROOT/src/gams/types -n Imu:Imu -nf $GAMS_ROOT/src/gams/types/Imu.capnp
+```

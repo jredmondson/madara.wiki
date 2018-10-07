@@ -39,6 +39,8 @@ Table of Contents
   [-s|--save file]         save the results to a file
 ```
 
+---
+
 # Required Parameters
 
 The only required parameter is `-f` or `--stk-file`, which specifies the file you want to analyze. Everything else is a decorator on how the file will be analyzed or stepped through.

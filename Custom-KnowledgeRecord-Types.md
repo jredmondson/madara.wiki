@@ -19,6 +19,7 @@ Table of Contents
       * [Cereal Serialization](#cereal-serialization)
       * [Cap'n Proto Serialization](#capn-proto-serialization)
       * [Packaging Custom Native Types](#packaging-custom-native-types)
+   * [Registering in MADARA tools](#registering-in-MADARA-tools)
 
 # Supported Types
 

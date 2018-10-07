@@ -43,6 +43,8 @@ Table of Contents
 
 The only required parameter is `-f` or `--stk-file`, which specifies the file you want to analyze. Everything else is a decorator on how the file will be analyzed or stepped through.
 
+---
+
 # Batch Mode
 
 You can use `-b` to read events from the command line in the format `<seconds offset>:<command>`, which can be chained together with other `-b` events on the command line to form a long list of batch events. These events can be added in any order, and the `seconds offset` is a double which can specify arbitrary second precision. The `stk_inspect` tool will sort batch events by `seconds offset` to enforce the appropriate calling order.

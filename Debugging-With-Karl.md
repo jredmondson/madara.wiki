@@ -13,6 +13,7 @@ Table of Contents
    * [Shaping what is Printed](#shaping-what-is-printed)
    * [Saving Data](#saving-data)
    * [Loading Data](#loading-data)
+   * [Registering Capnproto Types](#registering-capnproto-types)
    * [Executing Logic](#executing-logic)
       * [Periodically Executing Logic](#periodically-executing-logic)
    * [Keeping Track of Originator Stats](#keeping-track-of-originator-stats)
@@ -100,6 +101,24 @@ To load data in text formats, you can use the following:
 By default all variables are loaded. You can shape what variable prefixes you want to load with the `-lcp` option. This option is similar to `-scp`. As an example, if you'd like to just print the variables that start with `agent.0` contained in a saved knowledge base, you could do the following:
 
 ```$MADARA_ROOT/bin/karl -lcp 'agent.0' -0b test.kb -k```
+
+---
+
+# Registering Capnproto Types
+
+`karl` can be configured to load and register Capnp types for usage in inspecting variables and values. To use these tools for Capnp types, we use the following and in the following order:
+
+```
+-ni <schema directory>:  the schema directory to find a capnp type`
+-n <tag:type>:          the tag is the type name as registered in a MADARA knowledge base. The type is the name of the Capnp type as defined in a schema file.
+-nf <schema directory>/<type file>: the schema file to load
+```
+
+An example loading:
+
+```
+karl -ni $GAMS_ROOT/src/gams/types -n Imu:Imu -nf $GAMS_ROOT/src/gams/types/Imu.capnp
+```
 
 ---
 

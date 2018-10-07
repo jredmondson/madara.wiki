@@ -13,6 +13,7 @@ Table of Contents
    * [Batch Mode](#batch-mode)
       * [Available Commands](#available-commands)
    * [Interactive Mode](#interactive-mode)
+   * [Registering Capnproto Types](#registering-capnproto-types)
 
 ---
 
@@ -24,7 +25,7 @@ Table of Contents
   [-f|--stk-file file]     STK file to load and analyze
   [-h|--help]              print help menu (i.e., this menu)
   [-c|--check logic]       logic to evaluate to check stats.
-  [-cf|--check-file file]  KaRL file with check. See -c for options
+  [-chf|--check-file file] KaRL file with check. See -c for options
   [-k|--print-knowledge]   print final knowledge
   [-kp|--print-prefix pfx] filter prints by prefix. Can be multiple.
   [-ks|--print-stats]      print stats knowledge base contents
@@ -74,6 +75,8 @@ The above will print all stats for all variables about hertz rates, updates, etc
            shell: enter an interactive shell
 ```
 
+---
+
 # Interactive Mode
 
 If you provide a batch command of `shell`, it will enter you into an interactive shell that allows you to run [individual commands](#available-commands). For instance, if you were to do the following:
@@ -81,3 +84,21 @@ If you provide a batch command of `shell`, it will enter you into an interactive
 `stk_inspect -f my_saved_knowledge.stk -ns -b "5: shell"`
 
 Then this would love your custom `my_saved_knowledge.stk` file with no printed summaries at the end and launch into an interactive shell at 5s into the playback of the STK. The interactive shell will prompt you for a command with `What would you like to do? (help for usage info):`, and you can input any [individual commands](#available-commands) from batch mode.
+
+---
+
+# Registering Capnproto Types
+
+`stk_inspect` can be configured to load and register Capnp types for usage in inspecting variables and values. To use these tools for Capnp types, we use the following and in the following order:
+
+```
+-ni <schema directory>:  the schema directory to find a capnp type`
+-n <tag:type>:          the tag is the type name as registered in a MADARA knowledge base. The type is the name of the Capnp type as defined in a schema file.
+-nf <schema directory>/<type file>: the schema file to load
+```
+
+An example loading:
+
+```
+stk_inspect -ni $GAMS_ROOT/src/gams/types -n Imu:Imu -nf $GAMS_ROOT/src/gams/types/Imu.capnp
+```

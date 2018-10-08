@@ -19,6 +19,7 @@ Table of Contents
    * [Keeping Track of Originator Stats](#keeping-track-of-originator-stats)
       * [Reducing Stats Printouts](#reducing-stats-printouts)
       * [A note about originator strings](#a-note-about-originator-strings)
+   * [Argument Parameter Files](#argument-parameter-files)
 
 ---
 
@@ -298,3 +299,16 @@ agent.0.sandbox.projects.file.new_file.out.size:
 By default, if no host is specified when creating knowledge base transports, the underlying KB will generate a UUID to uniquely identify itself to other KBs. This unique identifier is used to distinguish hosts for the purpose of dropping messages and some authentication activities. These strings can be a max of 64 chars long, and default terminal windows are 80 columns wide. If you are having trouble understanding the output of the Originator Stats printouts, you can either grow your terminal wider than 80 columns, or you can change the hostname of your agents to something short, unique and useful.
 
 For instance, the Madara File Service (MFS) can be started with a hostname via its `-o` option. A reasonably unique identifier for an instance of MFS might be `<servername>.mfs`. To create an instance of mfs like this, you can call mfs on the command line with `$MADARA_ROOT/bin/mfs -o "server1.mfs"`
+
+---
+
+# Argument Parameter Files
+
+Argument parameters can be tedious, especially when needing to load many Capnproto type schemas or when repeating commonly used parameters. The `karl` command line tool helps to alleviate this through parameter files, which can be passed through the command line with the `-cf` or `--config-file` option or by populating a default file at `$HOME/.madara/karl.cfg` with the parameters of your choosing. The parameter files are separated by newlines for each flag or argument and parameter pairing. For instance, the following is a valid parameter file:
+
+```
+-k
+-l 3
+```
+
+Which would instruct karl to print final knowledge and also set the logging level to 3 (LOG_MAJOR). The file could be saved to `$HOME/.madara/karl.cfg` and these options would always be loaded on every invocation of karl. If you wanted to only load the file conditionally, you would save the file at a preferred location and then pass the configuration file in with `-cf` or `--config-file`

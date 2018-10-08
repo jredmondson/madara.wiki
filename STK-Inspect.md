@@ -112,11 +112,11 @@ stk_inspect -ni $GAMS_ROOT/src/gams/types -n Imu:Imu -nf $GAMS_ROOT/src/gams/typ
 
 # Argument Parameter Files
 
-Argument parameters can be tedious, especially when needing to load many Capnproto type schemas or when repeating commonly used parameters. The `karl` command line tool helps to alleviate this through parameter files, which can be passed through the command line with the `-cf` or `--config-file` option or by populating a default file at `$HOME/.madara/karl.cfg` with the parameters of your choosing. The parameter files are separated by newlines for each flag or argument and parameter pairing. For instance, the following is a valid parameter file:
+Argument parameters can be tedious, especially when needing to load many Capnproto type schemas or when repeating commonly used parameters. The `stk_inspect` command line tool helps to alleviate this through parameter files, which can be passed through the command line with the `-cf` or `--config-file` option or by populating a default file at `$HOME/.madara/stk_inspect.cfg` with the parameters of your choosing. The parameter files are separated by newlines for each flag or argument and parameter pairing. For instance, the following is a valid parameter file:
 
 ```
 -k
 -l 3
 ```
 
-Which would instruct karl to print final knowledge and also set the logging level to 3 (LOG_MAJOR). The file could be saved to `$HOME/.madara/karl.cfg` and these options would always be loaded on every invocation of karl. If you wanted to only load the file conditionally, you would save the file at a preferred location and then pass the configuration file in with `-cf` or `--config-file`
+Which would instruct karl to print final knowledge and also set the logging level to 3 (LOG_MAJOR). The file could be saved to `$HOME/.madara/stk_inspect.cfg` and these options would always be loaded on every invocation of `stk_inspect`. If you wanted to only load the file conditionally, you would save the file at a preferred location and then pass the configuration file in with `-cf` or `--config-file`

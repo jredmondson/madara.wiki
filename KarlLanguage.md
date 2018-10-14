@@ -216,7 +216,7 @@ File 3
 ``-t 12``<br/>
 ``--wait 1``<br/>
 ``-0f $(MADARA_ROOT)/scripts/linux/test_config_files_init.karl``<br/>
---wait 1
+``--wait 1``<br/>
 ``-i $(MADARA_ROOT)/scripts/linux/test_config_files.karl``<br/>
 ``-k``<br/>
 

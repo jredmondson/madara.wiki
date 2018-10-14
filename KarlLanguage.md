@@ -209,15 +209,16 @@ File 2
 ``-w 10``<br/>
 
 File 3
--l 2
--f ../logfile1.txt
--a
--t 12
+
+``-l 2``<br/>
+``-f ../logfile1.txt``<br/>
+``-a``<br/>
+``-t 12``<br/>
+``--wait 1``<br/>
+``-0f $(MADARA_ROOT)/scripts/linux/test_config_files_init.karl``<br/>
 --wait 1
--0f $(MADARA_ROOT)/scripts/linux/test_config_files_init.karl
---wait 1
--i $(MADARA_ROOT)/scripts/linux/test_config_files.karl
--k
+``-i $(MADARA_ROOT)/scripts/linux/test_config_files.karl``<br/>
+``-k``<br/>
 
 ----
 

@@ -27,7 +27,7 @@ Table of Contents
       * [KaRL can be called directly from your applications](#karl-can-be-called-directly-from-your-applications)
       * [KaRL can be called from the interpreter](#karl-can-be-called-from-the-interpreter)
       * [KaRL interpreter can load and save from binary knowledge base checkpoints](#karl-interpreter-can-load-and-save-from-binary-knowledge-base-checkpoints)
-      * [KaRL can load configuration files containing command flags](#karl-can-load-configuration-files-containing-command-flags)
+      * [KaRL interpreter can load configuration files containing command flags](#karl-interpreter-can-load-configuration-files-containing-command-flags)
 
    * [Examples](#examples)
    * [More Information](#more-information)
@@ -171,12 +171,12 @@ Consequently, use `-sb` or `--save-binary` to save knowledge as binary. Use `-0b
 
 ----
 
-## KaRL can load configuration files containing command flags
+## KaRL interpreter can load configuration files containing command flags
 
 Introduction:
 
 Welcome.
-We are proud to introduce the ability of KaRL to be able load a series of commands view configuration files. These files are simple ascii text files with one command line flag and it's parameter if it has one per line in the file.
+We are proud to introduce the ability of KaRL interpreter to be able load a series of commands via configuration files. These files are simple ascii text files with one command line flag and it's parameter if it has one per line in the file.
 
 **Example Usage:**
 
@@ -207,6 +207,17 @@ File 2
 ``-w 2``<br/>
 ``-cf ../karl.cfg``<br/>
 ``-w 10``<br/>
+
+File 3
+-l 2
+-f ../logfile1.txt
+-a
+-t 12
+--wait 1
+-0f $(MADARA_ROOT)/scripts/linux/test_config_files_init.karl
+--wait 1
+-i $(MADARA_ROOT)/scripts/linux/test_config_files.karl
+-k
 
 ----
 

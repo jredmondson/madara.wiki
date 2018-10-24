@@ -49,3 +49,8 @@ Features we would like to see
 
 ### NativeDoubleVector
 - Built-in methods to convert the `NativeDoubleVector` to common used types like `std::vector<double>` and similar
+- `KB` Helper method to get QoS Transport Settings for KnowledgeBase. 
+- `KB` Recursively free all memory in KnowledgeBase. Eg: retrieve all the data from KB and free up the resources before freeing up KnowledgeBase.
+* `Any` If we set any incorrect values in Any type, there's no JNI exception, instead the JVM crashes. I suggest to throw Exception or error message instead of crash.
+* `Any` Long and Integer types in Any are mixed. We have toInteger which returns long, no method to retrieve "integer". No method toLong. 
+* `Any` Java APIs for Any type uses "fluent" programming, e.g.: Any.at(...).assign(...). Each method calls makes a JNI call. Hence two JNI calls are made one each for at() and assign() method call. Instead this should be enhanced to do in one JNI call. Every JNI call costs and it might cause performance overheads.

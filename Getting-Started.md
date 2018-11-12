@@ -72,6 +72,8 @@ The only time you need to redo the args is if you need to change MADARA or GAMS 
 
 There are three solid ways to make a MADARA or GAMS application with all of the libraries and dependencies linked appropriately. The first way is to use the [MADARA Project Generator](MADARA-Project-Generator) script to generate a custom MADARA project with makefiles to help you build projects and add threads, transports, or filters. The second way is the `$GAMS_ROOT/scripts/projects/gpc.pl` script to generate a custom controller with a MakefileProjectCreator build system that can target builds to Windows, Linux, and Apple. However, this can also create a lot of scaffolding and command arguments that you don't need. The third common option is to create a custom application and Makefile yourself (for Linux) or a Visual Studio project (Windows).
 
+---
+
 # Method 1: mpg.pl generation
 
 This method is covered more extensively in the [MADARA Project Generator](MADARA-Project-Generator) wiki. Essentially, the `mpg.pl` is a script that generates make files and MADARA objects/applications according to parameters that you specify on the command line. To create and execute an example application, you can do the following (assuming you have installed MADARA and set your environment variables appropriately with LD_LIBRARY_PATH, especially).

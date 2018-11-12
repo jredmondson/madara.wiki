@@ -51,6 +51,23 @@ The following is the `begin` and `end` lines inside of a generated application t
 
 Anything within the `begin/end thread creation` will be overwritten whenever the application is modified with calls to `mpg.pl`. Anything outside of this thread creation section is safe to modify. `mpg.pl` will not overwrite anything outside of its marked generation sections in an application (what you specify with `--app` from the command line).
 
+By default, all apps can be configured with existing or new filters, threads, or transports by simply noting the objects you are interested in using in an app. So, when you specify a thread and a new app, the app source will be modified to include the thread header and will also launch the thread inside of the app's [Threader](https://github.com/jredmondson/madara/wiki/WorkingWithThreads#3-understanding-threader) at a user-controllable hertz rate (from the command line of your app).
+
+---
+
+# About Generated Files
+
+The `mpg.pl` tool generates new files that can be compiled into executable code. The location of these files is relative to the path set with `--path` when invoking the tool. The following shows where generated code can be found. All files in these folders are editable and future invocations of the tool will not harm your changes outside of the `begin/end` sections in the application files (found at the top level of the `$path/src` directory).
+
+```
+$path/src            application source files live here. Modify this file to change the main program.
+$path/src/filters    source files for on-receive or on-send filters that react to network events.
+$path/src/threads    source files for threads that can be run with the MADARA Threader for managing qos in threads
+$path/src/transports source files for transports, including generated send code and a custom receive thread
+```
+
+Each app in `$path/src` includes some useful command line options, which you can print out with `$path/bin/$app -h`.
+
 ---
 
 # Examples

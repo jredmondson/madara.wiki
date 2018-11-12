@@ -61,5 +61,51 @@ new_project/bin/publisher &
 new_project/bin/subscriber
 ```
 
+## Generating an App with a Thread
+
+```bash
+$MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher --thread NewThread
+```
+You can compile and run the publisher with the following:
+
+```bash
+new_project/action.sh compile
+new_project/bin/publisher
+```
+
+## Generating an App with a Transport
+
+```bash
+$MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher --thread NewTransport
+```
+You can compile and run the publisher with the following:
+
+```bash
+new_project/action.sh compile
+new_project/bin/publisher
+```
 
 
+## Generating an App with a Send Filter
+
+```bash
+$MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher --send NewSendFilter
+```
+You can compile and run the publisher with the following:
+
+```bash
+new_project/action.sh compile
+new_project/bin/publisher
+```
+
+## Generating an App with a Receive Filter
+
+```bash
+$MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app subscriber --receive NewReceiveFilter
+```
+You can compile and run the subscriber with the following:
+
+```bash
+new_project/action.sh compile
+new_project/bin/subscriber
+```

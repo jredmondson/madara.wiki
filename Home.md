@@ -1,11 +1,11 @@
 Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource Allocation project!
 
-[Main Page](http://madara.ai) | [Getting Started](Getting-Started) | [Installation](Installation) | [Youtube Tutorials](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3)
+[Main Page](http://madara.ai) | [Getting Started](Getting-Started) | [Installation](Installation) | [Youtube Tutorials](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3) | [Generating Apps](MADARA-Project-Generator)
 
 ***
 
 # C++
-[API Docs](http://madara.readthedocs.io/) | [Getting Started](Getting-Started)
+[API Docs](http://madara.readthedocs.io/) | [Getting Started](Getting-Started) | [Generating Apps](MADARA-Project-Generator)
 
 **C++ Programming Guide**:\
 [Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) ([Data Sharing](KnowledgeBase-Data-Sharing), [Custom Types](Custom-KnowledgeRecord-Types)) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance) | [Debugging Applications](Debugging-With-Karl) | [Logging](Logging)
@@ -31,7 +31,7 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 
 # Universal Tools
 
-[Debugging with Karl](Debugging-With-Karl) | [STK Inspect](STK-Inspect) | [Madara File Service](MadaraFileService) | [Bundles](Mabundle)
+[Debugging with Karl](Debugging-With-Karl) | [STK Inspect](STK-Inspect) | [Madara File Service](MadaraFileService) | [Bundles](Mabundle) | [MADARA Project Generator](MADARA-Project-Generator)
 
 ***
 

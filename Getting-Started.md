@@ -82,6 +82,8 @@ new_project/action.sh compile
 new_project/bin/publisher
 ```
 
+---
+
 # Method 2: gpc.pl generation
 
 The `gpc.pl` generator should have the most up-to-date generation and compilation process. It is covered in various places including the [Youtube Tutorial Series](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3), created by SEI at CMU.

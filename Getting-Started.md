@@ -13,9 +13,9 @@ Table of Contents
       * [Update Example](#update-example)
       * [Update with Last Args](#update-with-last-args)
    * [Creating Your First C++ Program](#creating-your-first-c-program)
-   * [Method 1: mpg.pl generation](#method-1-mpgpl-generation)
-   * [Method 2: gpc.pl generation](#method-2-gpcpl-generation)
-   * [Method 3: Custom Makefiles and Projects](#method-3-custom-makefiles-and-projects)
+      * [Method 1: mpg.pl generation](#method-1-mpgpl-generation)
+      * [Method 2: gpc.pl generation](#method-2-gpcpl-generation)
+      * [Method 3: Custom Makefiles and Projects](#method-3-custom-makefiles-and-projects)
       * [MADARA-only Projects](#madara-only-projects)
 
 ----

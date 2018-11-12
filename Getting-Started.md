@@ -12,9 +12,10 @@ Table of Contents
       * [Installation Example](#installation-example)
       * [Update Example](#update-example)
       * [Update with Last Args](#update-with-last-args)
-   * [Creating Your First C   Program](#creating-your-first-c-program)
-   * [Method 1: gpc.pl generation](#method-1-gpcpl-generation)
-   * [Method 2: Custom Makefiles and Projects](#method-2-custom-makefiles-and-projects)
+   * [Creating Your First C++ Program](#creating-your-first-c-program)
+   * [Method 1: mpg.pl generation](#method-1-mpgpl-generation)
+   * [Method 2: gpc.pl generation](#method-2-gpcpl-generation)
+   * [Method 3: Custom Makefiles and Projects](#method-3-custom-makefiles-and-projects)
       * [MADARA-only Projects](#madara-only-projects)
 
 ----
@@ -69,9 +70,19 @@ The only time you need to redo the args is if you need to change MADARA or GAMS 
 
 # Creating Your First C++ Program
 
-There are two solid ways to make a MADARA or GAMS application with all of the libraries and dependencies linked appropriately. The first way is to use the `$GAMS_ROOT/scripts/projects/gpc.pl` script to generate a custom controller with a MakefileProjectCreator build system that can target builds to Windows, Linux, and Apple. However, this can also create a lot of scaffolding and command arguments that you don't need. The second common option is to create a custom application and Makefile yourself (for Linux) or a Visual Studio project (Windows).
+There are three solid ways to make a MADARA or GAMS application with all of the libraries and dependencies linked appropriately. The first way is to use the [MADARA Project Generator](MADARA-Project-Generator) script to generate a custom MADARA project with makefiles to help you build projects and add threads, transports, or filters. The second way is the `$GAMS_ROOT/scripts/projects/gpc.pl` script to generate a custom controller with a MakefileProjectCreator build system that can target builds to Windows, Linux, and Apple. However, this can also create a lot of scaffolding and command arguments that you don't need. The third common option is to create a custom application and Makefile yourself (for Linux) or a Visual Studio project (Windows).
 
-# Method 1: gpc.pl generation
+# Method 1: mpg.pl generation
+
+This method is covered more extensively in the [MADARA Project Generator](MADARA-Project-Generator) wiki. Essentially, the `mpg.pl` is a script that generates make files and MADARA objects/applications according to parameters that you specify on the command line. To create and execute an example application, you can do the following (assuming you have installed MADARA and set your environment variables appropriately with LD_LIBRARY_PATH, especially).
+
+```
+$MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher
+new_project/action.sh compile
+new_project/bin/publisher
+```
+
+# Method 2: gpc.pl generation
 
 The `gpc.pl` generator should have the most up-to-date generation and compilation process. It is covered in various places including the [Youtube Tutorial Series](https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3), created by SEI at CMU.
 
@@ -91,7 +102,7 @@ For information on how to change your project/workspace to accommodate other lib
 
 ----
 
-# Method 2: Custom Makefiles and Projects
+# Method 3: Custom Makefiles and Projects
 
 
 ## MADARA-only Projects

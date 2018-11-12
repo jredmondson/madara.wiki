@@ -10,6 +10,7 @@ Table of Contents
    * [Overview](#overview)
    * [Usage](#usage)
    * [Generation Process](#generation-process)
+   * [About Generated Files](#about-generated-files)
    * [Examples](#examples)
       * [Generating an App](#generating-an-app)
       * [Generating Multiple Apps](#generating-multiple-apps)

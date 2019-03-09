@@ -55,5 +55,29 @@ It is highly recommended that for Windows, you use the GAMS Windows build script
 
 `$GAMS_ROOT/scripts/windows/base_build.bat prereqs madara`
 
+For best results, load the environment file saved to your HOME/.gams/env.bat or more preferably, save these environment variables permanently to your profile. We outline an example process for this in the next section.
+
+## Set Environment Variables
+
+You're going to want to set a few environment variables in order to refer to MADARA and GAMS in your installation. Most of them are required for your installation and programs to function correctly.
+
+On Windows, to change environment variables, you need to do the following. First, click your Start Menu, right click on "Computer", and then right click "Properties". This is shown in the image below.
+
+![Click Properties from your Computer](http://i.imgur.com/fXDJVpP.png)
+
+Click the "Environment Variables" button, and then set your environment variables in the User section. You can set them in the System section if you want other users to be able to develop GAMS applications. Here are the variables you need to setup.
+
+* MADARA_ROOT needs to be set to the directory MADARA is downloaded to (e.g., %PROJECTS_DIR%\madara)
+* GAMS_ROOT needs to be set to the directory GAMS is downloaded to (e.g., %PROJECTS_DIR%\gams)
+* PATH will need to have %ACE_ROOT%\lib;%ACE_ROOT%\bin;%MADARA_ROOT%\lib;%GAMS_ROOT%\lib added to it either in User or System
+* VREP_ROOT needs to be set to the directory where you can see the vrep executable
+
+And this is what the resulting Environment Variables dialog might look like:
+
+![Example Environment Variables setup](http://i.imgur.com/574VCbg.png)
+
+**IMPORTANT**: the MADARA_ROOT and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %MADARA_ROOT% or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
+
+Do remember that if you are including VREP support, then VREP_ROOT will also need to be set appropriately.
 
 

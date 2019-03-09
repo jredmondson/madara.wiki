@@ -15,8 +15,10 @@ Table of Contents
 
 It is highly recommended that for Ubuntu Linux, you use the [GAMS Linux build scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts). They have been designed to make MADARA installation on Linux as easy as possible. For instance, if you download and use the GAMS scripts, you can essentially build all of MADARA with the following:
 
-`git clone https://github.com/jredmondson/gams.git
-gams/scripts/linux/base_build.sh prereqs madara`
+```bash
+git clone https://github.com/jredmondson/gams.git
+gams/scripts/linux/base_build.sh prereqs madara
+```
 
 We can potentially update this Wiki to advise how to do this by hand, but right now, we advise building MADARA using the GAMS build scripts. Don't forget to include the `prereqs` option on first installation or usage of new features to install feature prerequisites with apt-get install.
 
@@ -28,7 +30,8 @@ To get a list of all features that can be enabled in the build script, pass `hel
 
 It is highly recommended that for Mac, you use the [GAMS Mac build scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts). They have been designed to make MADARA installation on Mac as easy as possible. For instance, if you download and use the GAMS scripts, you can essentially build all of MADARA with the following (after installing Homebrew on Mac):
 
-```git clone https://github.com/jredmondson/gams.git
+```bash
+git clone https://github.com/jredmondson/gams.git
 gams/scripts/mac/base_build.sh prereqs madara
 ```
 
@@ -56,8 +59,10 @@ To install on Windows, you should understand that the old build instructions at 
 
 It is highly recommended that for Windows, you use the GAMS Windows build script (`base_build.bat`). We have tried to design this script to be as useful and intuitive as possible (as close as we can get a Windows installation process to download and install most dependencies).
 
-`git clone https://github.com/jredmondson/gams.git
-gams\scripts\windows\base_build.bat prereqs madara`
+```bash
+git clone https://github.com/jredmondson/gams.git
+gams\scripts\windows\base_build.bat prereqs madara
+```
 
 For best results, load the environment file saved to your HOME/.gams/env.bat or more preferably, save these environment variables permanently to your profile. We outline an example process for this in the next section.
 

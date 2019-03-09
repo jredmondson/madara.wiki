@@ -51,42 +51,9 @@ To install on Windows, you should understand that the old build instructions at 
 
 ## Windows Build
 
-```bash
-:: Open up the Visual Studio Command Line for building. For VS 2017, it can be invoked with the following:
-"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"
+It is highly recommended that for Windows, you use the GAMS Windows build script (`base_build.bat`). We have tried to design this script to be as useful and intuitive as possible (as close as we can get a Windows installation process to download and install most dependencies).
 
-:: Build the system module for Boost. The following will build debug and release versions of 32 bit and 64 bit Boost
-cd %BOOST_ROOT%
-.\bootstrap.bat
-.\b2 --with-system
+`$GAMS_ROOT/scripts/windows/base_build.bat prereqs madara`
 
-:: set environment variables for BOOST locally but these should really be set in your computer's user or system
-:: environment variables
-set BOOST_ROOT=c:\code\boost\boost_1_67_0
-set BOOST_STATIC_LIB_PREFIX=lib
-set PROJECTS_ROOT=C:\code
-set MADARA_ROOT=%PROJECTS_ROOT%\madara
-set MPC_ROOT=%PROJECTS_ROOT%\MPC
-set PATH=%PATH%:%MPC_ROOT%/bin:%BOOST_ROOT%/stage/lib:%MADARA_ROOT%/lib:
-
-:: Download MPC (the build system we're currently using for MADARA)
-git clone https://github.com/DOCGroup/MPC.git %PROJECTS_ROOT%\MPC
-
-:: Do a git clone of MADARA into a directory you want MADARA installed into
-git clone -b master --single-branch https://github.com/jredmondson/madara %PROJECTS_ROOT%\madara
-
-:: Generate MADARA build files with whatever features you want for the toolset you want to build with
-:: toolset recommendations: vs2017 or vc14 (VS 2015)
-:: See the default features file at %MADARA_ROOT%\default.features for all supported features
-cd %MADARA_ROOT%
-%MPC_ROOT%\mwc.pl -type vs2017 -features tests=1 MADARA.mwc
-MADARA.sln
-
-:: The above should open MADARA.sln. It is recommended that you build the main MADARA project in Debug and Release
-:: and that you build all tests for Release. All projects should likely be 64 bit on the target. Building for 32 bit
-:: will require setting %BOOST_ARCH% to x32 on the command line BEFORE you call mwc.pl above. Also, definitely
-:: enable Multi-processor Compilation. This will use all of your processor cores to compile.
-
-```
 
 

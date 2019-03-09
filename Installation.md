@@ -53,7 +53,7 @@ To install on Windows, you should understand that the old build instructions at 
 
 It is highly recommended that for Windows, you use the GAMS Windows build script (`base_build.bat`). We have tried to design this script to be as useful and intuitive as possible (as close as we can get a Windows installation process to download and install most dependencies).
 
-`$GAMS_ROOT/scripts/windows/base_build.bat prereqs madara`
+`%GAMS_ROOT%/scripts/windows/base_build.bat prereqs madara`
 
 For best results, load the environment file saved to your HOME/.gams/env.bat or more preferably, save these environment variables permanently to your profile. We outline an example process for this in the next section.
 

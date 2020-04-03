@@ -2,7 +2,7 @@
 
 As for 3.3.0, this tool and associated features are deprecated. We specifically removed this due to complications with Boost long term support and the requirement of boost filesystem, which was causing issues with moving to UE4 as a simulation environment for GAMS. If you are interested in this feature, let us know, and we will try to prioritize its reinclusion. However, there is no planned resurrection for this tool at the moment.
 
-[This tol lives in v3.2.3](https://github.com/jredmondson/madara/tree/v3.2.3-final), at the latest.
+[This tool lives in v3.2.3](https://github.com/jredmondson/madara/tree/v3.2.3-final), at the latest.
 
 ---
 

@@ -1,3 +1,11 @@
+# TOOL DEPRECATED
+
+As for 3.3.0, this tool and associated features are deprecated. We specifically removed this due to complications with Boost long term support and the requirement of boost filesystem, which was causing issues with moving to UE4 as a simulation environment for GAMS. If you are interested in this feature, let us know, and we will try to prioritize its reinclusion. However, there is no planned resurrection for this tool at the moment.
+
+[This tol lives in v3.2.3](https://github.com/jredmondson/madara/tree/v3.2.3-final), at the latest.
+
+---
+
 # The Madara Bundler
 
 To aid in transferring files between robotic agents, especially mission forensics, MADARA includes a specification for a bundle format that may contain numerous KBs, STKs, media files, documentation, binaries, scripts, and any other number of files that you may want to transfer as a single file. We base our bundle format on the [Frictionless Data Format](https://frictionlessdata.io/specs/data-package/). Mabundle is available in the master branch.

@@ -21,7 +21,7 @@ For most users, the cmake system is the easiest and allows for easy integration 
 
 # Cmake
 
-Cmake is pretty remarkably simply to use for Linux installations on Ubuntu 18+. Here's the process.
+Cmake is relatively easy to install on Ubuntu 18+. Here's the process.
 
 ```
 sudo apt-get install libboost-all-dev git

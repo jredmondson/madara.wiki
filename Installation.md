@@ -29,7 +29,7 @@ git clone https://github.com/jredmondson/madara.git
 madara/scripts/linux/cmake.sh
 ```
 
-This will install MADARA and some core useful tools like karl and mpg.pl into the /usr/local space. You can check out the [cmake.sh](https://raw.githubusercontent.com/jredmondson/madara/master/scripts/linux/cmake.sh) and if you understand cmake, you can tweak this is more interesting ways than from the defaults.
+This will install MADARA and some core useful tools like karl and mpg.pl into the /usr/local space. You can check out the [cmake.sh](https://raw.githubusercontent.com/jredmondson/madara/master/scripts/linux/cmake.sh) and if you understand cmake, you can tweak this in more interesting ways than from the defaults.
 
 # MPC Build System
 

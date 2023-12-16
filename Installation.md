@@ -13,7 +13,27 @@ Table of Contents
 
 # Linux
 
-It is highly recommended that for Ubuntu Linux, you use the [GAMS Linux build scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts). They have been designed to make MADARA installation on Linux as easy as possible. For instance, if you download and use the GAMS scripts, you can essentially build all of MADARA with the following:
+There are two options for Linux installation.
+1. Using cmake to install into `/usr/local`
+1. Using the MPC build system which provides a lot of flexibility
+
+For most users, the cmake system is the easiest and allows for easy integration into find_package with the popular cmake system. For that reason, it's the recommended method of installing MADARA for collaborative AI and knowledge sharing.
+
+# Cmake
+
+Cmake is pretty remarkably simply to use for Linux installations on Ubuntu 18+. Here's the process.
+
+```
+sudo apt-get install libboost-all-dev git
+git clone https://github.com/jredmondson/madara.git
+madara/scripts/linux/cmake.sh
+```
+
+This will install MADARA and some core useful tools like karl and mpg.pl into the /usr/local space. You can check out the [cmake.sh](https://raw.githubusercontent.com/jredmondson/madara/master/scripts/linux/cmake.sh) and if you understand cmake, you can tweak this is more interesting ways than from the defaults.
+
+# MPC Build System
+
+MADARA and derivative projects like GAMS were historically built with a portable build system called MPC that allowed us to target many different platforms (Linux/Windows/Android/etc.) You can still use these. They work well and are currently maintained, primarily within the GAMS repository via the [GAMS Linux build scripts](https://github.com/jredmondson/gams/wiki/GAMS-Installation#linux-build-scripts). They have been designed to make MADARA installation on Linux as easy as possible. For instance, if you download and use the GAMS scripts, you can essentially build all of MADARA with the following:
 
 ```bash
 git clone https://github.com/jredmondson/gams.git

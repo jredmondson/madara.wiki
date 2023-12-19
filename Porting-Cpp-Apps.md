@@ -208,7 +208,7 @@ int main(int argc, char ** argv) {
     // THREAD SAFE UPDATE
     {
       // Can also use madara::knowledge::ContextGuard in the same way
-      std::lock_guard(kb);
+      std::lock_guard guard(kb);
 
       data.pose.latitude = (double)i;
       data.pose.longitude = (double)i;

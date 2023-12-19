@@ -137,7 +137,7 @@ int main(int argc, char ** argv) {
 
   // let's broadcast to the world
   madara::transport::QoSTransportSettings transport;
-  settings.hosts.push_back ("192.168.1.255:15000");
+  settings.hosts.push_back ("192.168.0.255:15000");
   settings.type = Madara::Transport::BROADCAST;
 
   // we'll call ourselves agent.0  

@@ -247,13 +247,16 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g")
 # Add the project root directory to the include directories
 include_directories(${PROJECT_ROOT})
 
+# Find MADARA (only successful if you build install MADARA using scripts/linux/cmake.sh or similar)
 find_package(madara REQUIRED)
 
 add_executable(my_app
     ${PROJECT_ROOT}/src/my_app.cpp
 )
 
+# Link your my_app.cpp to the MADARA lib
 target_link_libraries(my_app PRIVATE madara)
 
+# Feel free to add whatever standard you want to use for compilation (11, 14, 17, etc.)
 set_property(TARGET ${TARGET_NAME} PROPERTY CXX_STANDARD 14)
 ```

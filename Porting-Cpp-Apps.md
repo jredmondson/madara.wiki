@@ -90,9 +90,9 @@ namespace data {
        **/
       PoseData(madara::knowledge::KnowledgeBase & kb, const std::string & prefix = "agent.0")
         : latitude(prefix + ".latitude", 0.0, kb),
-        : latitude(prefix + ".longitude", 0.0, kb),
-        : latitude(prefix + ".altitude", 0.0, kb),
-        : latitude(prefix + ".heading", 0.0, kb)
+        : longitude(prefix + ".longitude", 0.0, kb),
+        : altitude(prefix + ".altitude", 0.0, kb),
+        : heading(prefix + ".heading", 0.0, kb)
       {
         
       }

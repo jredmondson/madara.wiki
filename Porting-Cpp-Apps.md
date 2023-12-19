@@ -229,3 +229,7 @@ int main(int argc, char ** argv) {
 
 The only change here is that we have added a scope to the data.pose.* updates that will use STL lock_guard to lock the Knowledge Base. You'll be able to exclusively lock the kb against any updates from the network or from local threads trying to make their own updates and provide a safe update process to prevent race conditions (e.g., a thread wrote a different latitude, but you wrote the longitude, altitude, and heading changes, resulting in an inconsistent state for the robot). With this simple guard addition, you're update process is thread-safe.
 
+## Updating CMake Processes
+
+To update your CMake to include MADARA, you just need to add `find_package(madara REQUIRED)`, which should find the installation in `/usr/local` if you've installed MADARA. You then simply need to add `target_link_libraries(app_name PRIVATE madara)` in your cmake file for each executable or library that is linking to MADARA and it will setup your include directories and libraries correctly.
+

@@ -123,6 +123,7 @@ What we've done is initialized the RobotData structure to point to locations ins
 
 # Interacting with your MADARA Data Structure
 
+**my_app.cpp**
 ```
 #include <chrono>
 #include <thread>
@@ -233,3 +234,26 @@ The only change here is that we have added a scope to the data.pose.* updates th
 
 To update your CMake to include MADARA, you just need to add `find_package(madara REQUIRED)`, which should find the installation in `/usr/local` if you've installed MADARA. You then simply need to add `target_link_libraries(app_name PRIVATE madara)` in your cmake file for each executable or library that is linking to MADARA and it will setup your include directories and libraries correctly.
 
+An example CMakeLists.txt file in the project root might look like this:
+
+```
+cmake_minimum_required(VERSION 3.5)
+project(my_app)
+
+# Set the path to your project root directory
+set(PROJECT_ROOT ${CMAKE_SOURCE_DIR})
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g")
+
+# Add the project root directory to the include directories
+include_directories(${PROJECT_ROOT})
+
+find_package(madara REQUIRED)
+
+add_executable(my_app
+    ${PROJECT_ROOT}/src/my_app.cpp
+)
+
+target_link_libraries(my_app PRIVATE madara)
+
+set_property(TARGET ${TARGET_NAME} PROPERTY CXX_STANDARD 14)
+```

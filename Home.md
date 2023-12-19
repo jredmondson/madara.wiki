@@ -5,7 +5,7 @@ Welcome to the documentation for the Multi-Agent Distributed Adaptive Resource A
 ***
 
 # C++
-[API Docs](http://madara.readthedocs.io/) | [Getting Started](Getting-Started) | [Generating Apps](MADARA-Project-Generator)
+[API Docs](http://madara.readthedocs.io/) | [Getting Started](Getting-Started) | [Generating Apps](MADARA-Project-Generator) | [Porting Apps](Porting-Cpp-Apps)
 
 **C++ Programming Guide**:\
 [Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) ([Data Sharing](KnowledgeBase-Data-Sharing), [Custom Types](Custom-KnowledgeRecord-Types)) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance) | [Debugging Applications](Debugging-With-Karl) | [Logging](Logging)

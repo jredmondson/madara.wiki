@@ -172,4 +172,60 @@ Pretty straightforward. We set up a transport, attach it to a knowledge base, up
 
 # Interacting with your MADARA Data Structure
 
+## Thread-Safe Data Updates
+
+The Knowledge Base is thread-safe, but that doesn't mean your code is. If you have multiple threads that might update your position or latitude/longitude/altitude, for instance via sensor fusion techniques where multiple sensors are updating this, then you probably want to put a mutex guard around sections of the code that should be consistently updated together. We can do this with a very small addition to the code
+
+
+```
+#include <chrono>
+#include <thread>
+
+#include "data/RobotData.h"
+#include "madara/knowledge/KnowledgeBase.h"
+
+int main(int argc, char ** argv) {
+  // MADARA has many constructors but we'll just manually set the transport later
+  // as it is easier to show how to extend it for command line parsing
+  madara::knowledge::KnowledgeBase kb;
+
+  // let's broadcast to the world
+  madara::transport::QoSTransportSettings transport;
+  settings.hosts.push_back ("192.168.0.255:15000");
+  settings.type = Madara::Transport::BROADCAST;
+
+  // we'll call ourselves agent.0  
+  std::string agent_id = "agent.0";
+
+  // attach this transport to the kb
+  kb.attach_transport(agent_id, transport);
+
+  // create the robot data structure and set up what we'll update
+  data::RobotData data(kb, agent_id);
+
+  // let's just move in a diagonal line in 3D and update the world every second for 4 seconds
+  for (int i = 0; i < 4; ++i) {
+    // THREAD SAFE UPDATE
+    {
+      // Can also use madara::knowledge::ContextGuard in the same way
+      std::lock_guard(kb);
+
+      data.pose.latitude = (double)i;
+      data.pose.longitude = (double)i;
+      data.pose.altitude = (double)i;
+      data.pose.heading = (double)i * 90; // turn in a full circle over 4 seconds
+    }
+
+    // send an update to the world
+    kb.send_modifieds();
+
+    // sleep for one second between updating and sending data
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+  }
+
+  return 0;
+}
+```
+
+The only change here is that we have added a scope to the data.pose.* updates that will use STL lock_guard to lock the Knowledge Base. You'll be able to exclusively lock the kb against any updates from the network or from local threads trying to make their own updates and provide a safe update process to prevent race conditions (e.g., a thread wrote a different latitude, but you wrote the longitude, altitude, and heading changes, resulting in an inconsistent state for the robot). With this simple guard addition, you're update process is thread-safe.
 

@@ -89,10 +89,10 @@ namespace data {
        * @param   kb        the knowledge base to update
        **/
       PoseData(madara::knowledge::KnowledgeBase & kb, const std::string & prefix = "agent.0")
-        : latitude(prefix + ".latitude", 0.0, kb),
-        : longitude(prefix + ".longitude", 0.0, kb),
-        : altitude(prefix + ".altitude", 0.0, kb),
-        : heading(prefix + ".heading", 0.0, kb)
+        : latitude(prefix + ".latitude", kb, 0.0),
+        : longitude(prefix + ".longitude", kb, 0.0),
+        : altitude(prefix + ".altitude", kb, 0.0),
+        : heading(prefix + ".heading", kb, 0.0)
       {
         
       }

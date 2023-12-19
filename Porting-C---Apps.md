@@ -46,6 +46,8 @@ And then you use that data structure everywhere. You pass this data structure ar
 // data/RobotData.h
 #pragma once
 
+#include "madara/knowledge/containers/Double.h"
+
 namespace data {
   class PoseData {
     public:
@@ -75,6 +77,8 @@ We've essentially replaced the C++ primitive `double` with `madara::knowledge::c
 
 // data/RobotData.h
 #pragma once
+
+#include "madara/knowledge/containers/Double.h"
 
 namespace data {
   class PoseData {
@@ -117,5 +121,55 @@ namespace data {
 
 What we've done is initialized the RobotData structure to point to locations inside the Knowledge Base with a prefix of "agent.0" by default but this is configurable. So, if we want to do a multi-agent system, we just pass a unique name in to each agent (e.g., at the command line or in a config file), and then each robot will update its pose data and send that to other agents.
 
+# Interacting with your MADARA Data Structure
+
+```
+#include <chrono>
+#include <thread>
+
+#include "data/RobotData.h"
+#include "madara/knowledge/KnowledgeBase.h"
+
+int main(int argc, char ** argv) {
+  // MADARA has many constructors but we'll just manually set the transport later
+  // as it is easier to show how to extend it for command line parsing
+  madara::knowledge::KnowledgeBase kb;
+
+  // let's broadcast to the world
+  madara::transport::QoSTransportSettings transport;
+  settings.hosts.push_back ("192.168.1.255:15000");
+  settings.type = Madara::Transport::BROADCAST;
+
+  // we'll call ourselves agent.0  
+  std::string agent_id = "agent.0";
+
+  // attach this transport to the kb
+  kb.attach_transport(agent_id, transport);
+
+  // create the robot data structure and set up what we'll update
+  data::RobotData data(kb, agent_id);
+
+  // let's just move in a diagonal line in 3D and update the world every second for 4 seconds
+  for (int i = 0; i < 4; ++i) {
+    data.pose.latitude = (double)i;
+    data.pose.longitude = (double)i;
+    data.pose.altitude = (double)i;
+    data.pose.heading = (double)i * 90; // turn in a full circle over 4 seconds
+
+    // send an update to the world
+    kb.send_modifieds();
+
+    // sleep for one second between updating and sending data
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+  }
+
+  return 0;
+}
+
+```
+
+Pretty straightforward. We set up a transport, attach it to a knowledge base, update some data, send all the modifieds cumulatively to the world, and then wait for a second before updating.
+
+# Interacting with your MADARA Data Structure
 
 

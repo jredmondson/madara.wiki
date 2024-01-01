@@ -24,9 +24,8 @@ For most users, the cmake system is the easiest and allows for easy integration 
 Cmake is relatively easy to install on Ubuntu 18+. Here's the process.
 
 ```
-sudo apt-get install libboost-all-dev git
 git clone https://github.com/jredmondson/madara.git
-madara/scripts/linux/cmake.sh
+madara/scripts/cmake.sh prereqs
 ```
 
 This will install MADARA and some core useful tools like karl and mpg.pl into the /usr/local space. You can check out the [cmake.sh](https://raw.githubusercontent.com/jredmondson/madara/master/scripts/linux/cmake.sh) and if you understand cmake, you can tweak this in more interesting ways than from the defaults.

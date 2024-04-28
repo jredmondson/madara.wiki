@@ -86,7 +86,7 @@ $MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher
 You can compile the publisher app and run it with the following:
 
 ```bash
-new_project/action.sh compile
+new_project/build.sh
 new_project/bin/publisher
 ```
 ---
@@ -99,7 +99,7 @@ $MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher --app su
 You can compile the publisher and subscriber and run them with the following:
 
 ```bash
-new_project/action.sh compile
+new_project/build.sh
 new_project/bin/publisher &
 new_project/bin/subscriber
 ```
@@ -114,7 +114,7 @@ $MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher --thread
 You can compile and run the publisher with the following:
 
 ```bash
-new_project/action.sh compile
+new_project/build.sh
 new_project/bin/publisher
 ```
 
@@ -128,7 +128,7 @@ $MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher --thread
 You can compile and run the publisher with the following:
 
 ```bash
-new_project/action.sh compile
+new_project/build.sh
 new_project/bin/publisher
 ```
 
@@ -142,7 +142,7 @@ $MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app publisher --send N
 You can compile and run the publisher with the following:
 
 ```bash
-new_project/action.sh compile
+new_project/build.sh
 new_project/bin/publisher
 ```
 
@@ -156,6 +156,6 @@ $MADARA_ROOT/scripts/projects/mpg.pl --path new_project --app subscriber --recei
 You can compile and run the subscriber with the following:
 
 ```bash
-new_project/action.sh compile
+new_project/build.sh
 new_project/bin/subscriber
 ```

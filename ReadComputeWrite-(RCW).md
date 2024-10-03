@@ -1,3 +1,8 @@
+<b>C++ Guide Series</b>\
+[Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | RCW | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance) | [Logging](Logging)
+
+----
+
 # Summary
 
 RCW is a powerful paradigm for writing multithreaded code that is fast, efficient, and race-condition free when it comes to working with the thread-safe knowledge base. In this wiki, we'll explain why RCW is necessary, what it provides developers, and how to effectively use RCW tools like Staged containers in MADARA.
@@ -85,3 +90,8 @@ gps.set(agent_0_position);
 ```
 
 The double vector is slightly more complicated than other classes like Integer, Double, and String because it can have multiple elements. There are faster ways to do the above if you only update one of many elements in a vector (e.g., an image feature embedding). Only update the elements you need to update, whenever possible.
+
+----
+
+<b>C++ Guide Series</b>\
+[Architecture](MadaraArchitecture) | [Knowledge Base](InteractingWithTheKnowledgeBase) | [Networking](InteractingWithTheTransport) | [Containers](KnowledgeContainers) | RCW | [Threads](WorkingWithThreads) | [Optimizations](OptimizingKaRL) | [KaRL](KarlLanguage) | [Encryption](Encryption) | [Checkpointing](Checkpointing) | [Knowledge Performance](KnowledgePerformance) | [Logging](Logging)

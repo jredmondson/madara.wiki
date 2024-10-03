@@ -67,3 +67,21 @@ We currently support a few base RCW classes that simplify RCW mechanics.
 
 Each of these contains a read() and write() method and an internal local variable which is extremely fast to use.
 
+# All Containers Can Be RCW
+
+All containers and variables in MADARA can be made into RCW phases. To do this, simply consider the following example with NativeDoubleVector:
+
+```
+// read phase
+madara::knowledge::containers::NativeDoubleVector gps("agent.0.position", knowledge);
+std::vector agent_0_position = gps.to_doubles();
+
+// compute phase
+agent_0_position[0] = 55.5555;
+agent_0_position[1] = 11.1111;
+
+// write phase
+gps.set(agent_0_position);
+```
+
+The double vector is slightly more complicated than other classes like Integer, Double, and String because it can have multiple elements. There are faster ways to do the above if you only update one of many elements in a vector (e.g., an image feature embedding). Only update the elements you need to update, whenever possible.

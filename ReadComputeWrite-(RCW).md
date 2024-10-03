@@ -46,8 +46,6 @@ agent_1.can_collide.write() // note another process owns this variable
 The result of the above would be that you would not only overwrite your own GPS read thread's position updates, but also agent 1's position updates, and it's own collision logic.
 
 **Correct RCW**
-
-**Incorrect RCW**
 ```
 agent_0.gps.read()
 agent_1.gps.read()
@@ -59,5 +57,13 @@ agent_0.can_collide.write() // literally the only proper RCW write
 
 The above is how you assure that the GPS values are local and unchangeable to your current computation by any external entity. If your thread is what is supposed to keep track of collision likelihood for agent_0, then the only data product that makes sense for writing is the can_collide boolean check above.
 
+# RCW Classes
 
+We currently support a few base RCW classes that simplify RCW mechanics.
+
+* IntegerStaged
+* DoubleStaged
+* StringStaged
+
+Each of these contains a read() and write() method and an internal local variable which is extremely fast to use.
 

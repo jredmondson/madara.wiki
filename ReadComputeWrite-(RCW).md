@@ -79,7 +79,7 @@ All containers and variables in MADARA can be made into RCW phases. To do this, 
 ```
 // read phase
 madara::knowledge::containers::NativeDoubleVector gps("agent.0.position", knowledge);
-std::vector agent_0_position = gps.to_doubles();
+std::vector<double> agent_0_position = gps.to_doubles();
 
 // compute phase
 agent_0_position[0] = 55.5555;
